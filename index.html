@@ -6,432 +6,185 @@
   <title>واژه‌نامه حرفه‌ای | آرشیو کلمات انگلیسی</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* ----- RESET & GLOBAL ----- */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       background: radial-gradient(circle at 20% 10%, #121218 0%, #08080c 90%);
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #e0e0e8;
-      line-height: 1.5;
-      padding: 1.5rem;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: background 0.2s;
+      color: #e0e0e8; line-height: 1.5; padding: 1.5rem; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
     }
-
     .archive-container { max-width: 1400px; width: 100%; margin: 0 auto; }
-
-    /* ----- HEADER ----- */
     .archive-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #2a2a33;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #2a2a33;
     }
-
     .archive-header h1 {
-      font-weight: 500;
-      font-size: 1.9rem;
-      letter-spacing: -0.5px;
-      color: #f0f0f8;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      font-weight: 500; font-size: 1.9rem; letter-spacing: -0.5px; color: #f0f0f8;
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
     }
-
-    .archive-header h1 i {
-      color: #8b8bff;
-      font-size: 2rem;
-      filter: drop-shadow(0 0 8px rgba(120, 120, 255, 0.4));
-    }
-
+    .archive-header h1 i { color: #8b8bff; font-size: 2rem; filter: drop-shadow(0 0 8px rgba(120,120,255,0.4)); }
     .badge {
-      background: #1e1e2a;
-      border: 1px solid #2e2e3e;
-      border-radius: 30px;
-      padding: 0.4rem 1.2rem;
-      font-size: 0.85rem;
-      color: #a0a0c0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      background: #1e1e2a; border: 1px solid #2e2e3e; border-radius: 30px;
+      padding: 0.4rem 1.2rem; font-size: 0.85rem; color: #a0a0c0;
+      display: flex; align-items: center; gap: 0.5rem;
     }
-
     .badge i { font-size: 0.8rem; color: #8b8bff; }
-
-    /* ----- SECTIONS HOME VIEW ----- */
     .sections-view { display: block; animation: fadeIn 0.3s ease; }
-
     .sections-view h2 {
-      font-weight: 500;
-      font-size: 1.3rem;
-      color: #c0c0e0;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      font-weight: 500; font-size: 1.3rem; color: #c0c0e0; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.6rem;
     }
-
     .sections-view h2 i { color: #8b8bff; }
-
     .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.2rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem;
     }
-
     .section-card {
       background: linear-gradient(145deg, #13131d, #0e0e16);
-      border: 1px solid #26263a;
-      border-radius: 24px;
-      padding: 1.8rem 1.5rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.6);
+      border: 1px solid #26263a; border-radius: 24px; padding: 1.8rem 1.5rem;
+      cursor: pointer; transition: all 0.25s ease; display: flex; flex-direction: column;
+      gap: 0.8rem; position: relative; overflow: hidden;
+      box-shadow: 0 10px 25px -12px rgba(0,0,0,0.6);
     }
-
     .section-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, #6b6bff, #8b8bff, #6b6bff);
-      opacity: 0;
-      transition: opacity 0.25s;
+      opacity: 0; transition: opacity 0.25s;
     }
-
     .section-card:hover {
-      border-color: #4a4a7a;
-      transform: translateY(-4px);
-      box-shadow: 0 20px 30px -15px #000000, 0 0 0 1px rgba(107, 107, 255, 0.2);
+      border-color: #4a4a7a; transform: translateY(-4px);
+      box-shadow: 0 20px 30px -15px #000, 0 0 0 1px rgba(107,107,255,0.2);
     }
-
     .section-card:hover::before { opacity: 1; }
-
     .section-card-icon {
-      width: 52px; height: 52px;
-      border-radius: 16px;
+      width: 52px; height: 52px; border-radius: 16px;
       background: linear-gradient(135deg, #2a2a5a, #1f1f40);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      color: #8b8bff;
-      border: 1px solid #3a3a60;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: #8b8bff; border: 1px solid #3a3a60;
     }
-
-    .section-card-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-
+    .section-card-title { font-size: 1.15rem; font-weight: 600; color: #fff; line-height: 1.3; }
     .section-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      color: #8b8bac;
-      margin-top: 0.2rem;
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;
+      color: #8b8bac; margin-top: 0.2rem;
     }
-
     .section-card-meta i { color: #6b6bff; font-size: 0.75rem; }
-
     .section-card-arrow {
-      position: absolute;
-      bottom: 1.5rem;
-      left: 1.5rem;
-      color: #4a4a7a;
-      font-size: 0.9rem;
-      transition: all 0.25s;
+      position: absolute; bottom: 1.5rem; left: 1.5rem; color: #4a4a7a;
+      font-size: 0.9rem; transition: all 0.25s;
     }
-
-    .section-card:hover .section-card-arrow {
-      color: #8b8bff;
-      transform: translateX(-4px);
-    }
-
-    /* ----- WORDS VIEW ----- */
+    .section-card:hover .section-card-arrow { color: #8b8bff; transform: translateX(-4px); }
     .words-view { display: none; animation: fadeIn 0.3s ease; }
     .words-view.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .back-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding: 0.9rem 1.2rem;
-      background: #0d0d14;
-      border: 1px solid #23232f;
-      border-radius: 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 1rem; margin-bottom: 1.5rem; padding: 0.9rem 1.2rem;
+      background: #0d0d14; border: 1px solid #23232f; border-radius: 20px;
     }
-
     .back-btn {
-      background: #16161f;
-      border: 1px solid #2a2a3a;
-      border-radius: 40px;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.85rem;
-      color: #b0b0d0;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: inherit;
+      background: #16161f; border: 1px solid #2a2a3a; border-radius: 40px;
+      padding: 0.6rem 1.2rem; font-size: 0.85rem; color: #b0b0d0; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; font-family: inherit;
     }
-
     .back-btn:hover { background: #1c1c2a; border-color: #4a4a7a; color: #fff; }
     .back-btn i { color: #8b8bff; }
-
     .current-section-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #f0f0f8;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      font-size: 1.1rem; font-weight: 600; color: #f0f0f8;
+      display: flex; align-items: center; gap: 0.5rem;
     }
-
     .current-section-title i { color: #8b8bff; }
-
     .current-section-title .count-pill {
-      background: #2a2a40;
-      padding: 0.15rem 0.6rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      color: #a0a0d0;
-      font-weight: 400;
+      background: #2a2a40; padding: 0.15rem 0.6rem; border-radius: 20px;
+      font-size: 0.75rem; color: #a0a0d0; font-weight: 400;
     }
-
-    /* ----- SEARCH & FILTER BAR ----- */
     .search-section {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+      align-items: center; justify-content: space-between;
     }
-
     .search-wrapper { flex: 1 1 300px; position: relative; }
-
     .search-wrapper i {
-      position: absolute;
-      left: 1.2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #6b6b85;
-      font-size: 1rem;
-      pointer-events: none;
+      position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%);
+      color: #6b6b85; font-size: 1rem; pointer-events: none;
     }
-
     #searchInput {
-      width: 100%;
-      padding: 0.9rem 1rem 0.9rem 3rem;
-      background: #13131c;
-      border: 1px solid #262632;
-      border-radius: 60px;
-      color: #f0f0f8;
-      font-size: 1rem;
-      font-weight: 400;
-      outline: none;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      width: 100%; padding: 0.9rem 1rem 0.9rem 3rem; background: #13131c;
+      border: 1px solid #262632; border-radius: 60px; color: #f0f0f8; font-size: 1rem;
+      outline: none; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
-
     #searchInput::placeholder { color: #5a5a72; font-weight: 300; letter-spacing: 0.3px; }
-
-    #searchInput:focus {
-      border-color: #6b6bff;
-      background: #0f0f18;
-      box-shadow: 0 0 0 3px rgba(107, 107, 255, 0.15);
-    }
-
+    #searchInput:focus { border-color: #6b6bff; background: #0f0f18; box-shadow: 0 0 0 3px rgba(107,107,255,0.15); }
     .filter-badge { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-
     .filter-btn {
-      background: #13131c;
-      border: 1px solid #262632;
-      border-radius: 40px;
-      padding: 0.5rem 1rem;
-      font-size: 0.8rem;
-      color: #b0b0d0;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: inherit;
+      background: #13131c; border: 1px solid #262632; border-radius: 40px;
+      padding: 0.5rem 1rem; font-size: 0.8rem; color: #b0b0d0; cursor: pointer;
+      transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem; font-family: inherit;
     }
-
     .filter-btn i { font-size: 0.7rem; color: #8b8bff; }
-    .filter-btn.active { background: #1f1f30; border-color: #6b6bff; color: #ffffff; }
+    .filter-btn.active { background: #1f1f30; border-color: #6b6bff; color: #fff; }
     .filter-btn:hover { background: #1a1a26; }
-
-    /* ----- WORD GRID ----- */
     .word-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
-      margin-top: 0.5rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem; margin-top: 0.5rem;
     }
-
     .word-card {
-      background: #111118;
-      border: 1px solid #23232f;
-      border-radius: 24px;
-      padding: 1.5rem;
-      transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+      background: #111118; border: 1px solid #23232f; border-radius: 24px;
+      padding: 1.5rem; transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.6);
     }
-
     .word-card:hover {
-      border-color: #3d3d60;
-      box-shadow: 0 20px 25px -12px #000000, 0 0 0 1px rgba(107, 107, 255, 0.15);
+      border-color: #3d3d60; box-shadow: 0 20px 25px -12px #000, 0 0 0 1px rgba(107,107,255,0.15);
       transform: translateY(-3px);
     }
-
     .word-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.9rem;
-      gap: 0.5rem;
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 0.9rem; gap: 0.5rem;
     }
-
     .word-title {
-      font-size: 1.6rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      line-height: 1.2;
-      word-break: break-word;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em;
+      color: #fff; line-height: 1.2; word-break: break-word;
     }
-
     .word-fa {
-      font-size: 1rem;
-      color: #b0b0ff;
-      background: #1a1a2a;
-      padding: 0.3rem 0.9rem;
-      border-radius: 40px;
-      font-weight: 500;
-      direction: rtl;
-      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-      border: 1px solid #2f2f4a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 50%;
+      font-size: 1rem; color: #b0b0ff; background: #1a1a2a; padding: 0.3rem 0.9rem;
+      border-radius: 40px; font-weight: 500; direction: rtl;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; border: 1px solid #2f2f4a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%;
     }
-
     .word-synonyms {
-      font-size: 0.85rem;
-      color: #aaaac8;
-      margin-bottom: 0.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.5rem;
-      align-items: baseline;
-      background: #0d0d14;
-      padding: 0.6rem 0.8rem;
-      border-radius: 16px;
-      border: 1px solid #20202b;
+      font-size: 0.85rem; color: #aaaac8; margin-bottom: 0.75rem;
+      display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: baseline;
+      background: #0d0d14; padding: 0.6rem 0.8rem; border-radius: 16px; border: 1px solid #20202b;
     }
-
     .word-synonyms strong {
-      color: #7d7daa;
-      font-weight: 500;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin-right: 0.3rem;
+      color: #7d7daa; font-weight: 500; font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.3px; margin-right: 0.3rem;
     }
-
     .synonym-tag {
-      background: #1b1b28;
-      padding: 0.1rem 0.5rem;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      color: #c6c6e8;
-      border: 1px solid #2e2e40;
+      background: #1b1b28; padding: 0.1rem 0.5rem; border-radius: 30px;
+      font-size: 0.75rem; color: #c6c6e8; border: 1px solid #2e2e40;
     }
-
     .word-def {
-      font-size: 0.9rem;
-      color: #b6b6d6;
-      line-height: 1.55;
-      margin-top: 0.25rem;
-      padding-top: 0.5rem;
-      border-top: 1px dashed #272735;
-      flex: 1;
+      font-size: 0.9rem; color: #b6b6d6; line-height: 1.55; margin-top: 0.25rem;
+      padding-top: 0.5rem; border-top: 1px dashed #272735; flex: 1;
     }
-
     .word-def i { color: #6b6b9a; margin-right: 0.3rem; font-size: 0.75rem; }
-
     .card-footer {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 0.9rem;
-      font-size: 0.7rem;
-      color: #4e4e6a;
-      gap: 0.6rem;
+      display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap;
+      margin-top: 0.9rem; font-size: 0.7rem; color: #4e4e6a; gap: 0.6rem;
     }
-
     .card-footer span { display: flex; align-items: center; gap: 0.25rem; }
-
     .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 4rem 2rem;
-      background: #0d0d14;
-      border-radius: 40px;
-      border: 1px dashed #2a2a38;
-      color: #6b6b8a;
-      font-size: 1.2rem;
+      grid-column: 1 / -1; text-align: center; padding: 4rem 2rem;
+      background: #0d0d14; border-radius: 40px; border: 1px dashed #2a2a38;
+      color: #6b6b8a; font-size: 1.2rem;
     }
-
     .empty-state i { font-size: 3rem; margin-bottom: 1rem; color: #3a3a55; }
-
     .word-count-info {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #4e4e6e;
-      margin: 1.2rem 0 0.5rem;
-      letter-spacing: 0.4px;
+      text-align: center; font-size: 0.8rem; color: #4e4e6e;
+      margin: 1.2rem 0 0.5rem; letter-spacing: 0.4px;
     }
-
-    /* ----- SCROLLBAR ----- */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0a0a0f; }
     ::-webkit-scrollbar-thumb { background: #2b2b3a; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f5a; }
-
-    /* responsive */
     @media (max-width: 700px) {
       body { padding: 1rem; }
       .archive-header h1 { font-size: 1.4rem; }
@@ -440,7 +193,6 @@
       .word-fa { font-size: 0.8rem; padding: 0.2rem 0.7rem; }
       .section-card { padding: 1.5rem 1.2rem; }
     }
-
     @media (max-width: 480px) {
       .word-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
       .word-fa { max-width: 100%; white-space: normal; text-align: left; }
@@ -449,7 +201,6 @@
 </head>
 <body>
   <div class="archive-container">
-    <!-- HEADER -->
     <header class="archive-header">
       <h1>
         <i class="fas fa-archive"></i> 
@@ -460,13 +211,11 @@
       </div>
     </header>
 
-    <!-- ===== SECTIONS HOME VIEW ===== -->
     <div class="sections-view" id="sectionsView">
       <h2><i class="fas fa-folder-open"></i> بخش‌ها را انتخاب کنید</h2>
       <div class="sections-grid" id="sectionsGrid"></div>
     </div>
 
-    <!-- ===== WORDS VIEW ===== -->
     <div class="words-view" id="wordsView">
       <div class="back-bar">
         <button class="back-btn" id="backBtn">
@@ -474,7 +223,6 @@
         </button>
         <div class="current-section-title" id="currentSectionTitle"></div>
       </div>
-
       <div class="search-section">
         <div class="search-wrapper">
           <i class="fas fa-search"></i>
@@ -486,7 +234,6 @@
           <button class="filter-btn" data-filter="recent"><i class="fas fa-clock"></i> اخیر</button>
         </div>
       </div>
-
       <div class="word-grid" id="wordGrid"></div>
       <div class="word-count-info" id="countInfo"></div>
     </div>
@@ -495,13 +242,17 @@
   <script>
     (function() {
       // ============================================================
-      // 1. DATA — دو بخش مجزا
+      // SECTION NAMES
       // ============================================================
       const SEC_COLLOQUIAL = "Colloquial English 4 & 5";
       const SEC_WORKBOOK_5B = "Workbook 5B";
+      const SEC_P46_47 = "Pages 46-47";
+      const SEC_P48_49 = "Pages 48-49";
+      const SEC_P50_51 = "Pages 50-51";
+      const SEC_P52_53 = "Pages 52-53";
 
       const rawData = [
-        // ==================== بخش: Colloquial English 4 & 5 ====================
+        // ==================== Colloquial English 4 & 5 ====================
         { word: "Forgiven", fa: "بخشیده‌شده", syn: "pardoned, excused, absolved, forgiven", def: "Having been pardoned or excused for a mistake or wrongdoing.", section: SEC_COLLOQUIAL },
         { word: "Turned up", fa: "ظاهر شد، حاضر شد؛ بالا بردن (صدا/دما)", syn: "arrived, appeared, showed up, increased", def: "Arrived or appeared at a place; also to increase the level of something.", section: SEC_COLLOQUIAL },
         { word: "Instead of", fa: "به جای، به عوضِ", syn: "in place of, rather than, as an alternative to", def: "As an alternative to; in place of something or someone.", section: SEC_COLLOQUIAL },
@@ -547,7 +298,7 @@
         { word: "Revision", fa: "مرور، بازبینی، تجدیدنظر", syn: "review, edit, amendment, modification", def: "The act of reviewing, changing, or improving something; studying again for an exam.", section: SEC_COLLOQUIAL },
         { word: "Bearable", fa: "تحمل‌پذیر، قابل تحمل", syn: "tolerable, endurable, manageable, sustainable", def: "Able to be endured or tolerated; not too difficult to bear.", section: SEC_COLLOQUIAL },
 
-        // ==================== بخش: Workbook 5B ====================
+        // ==================== Workbook 5B ====================
         { word: "Unhappy", fa: "ناراضی، غمگین، ناخشنود", syn: "sad, miserable, dissatisfied, displeased, gloomy", def: "Feeling sad or not satisfied with a situation.", section: SEC_WORKBOOK_5B },
         { word: "Expand", fa: "گسترش دادن، توسعه دادن، بزرگ‌تر شدن", syn: "enlarge, extend, grow, broaden, increase", def: "To become larger in size, number, or amount; to make something larger.", section: SEC_WORKBOOK_5B },
         { word: "In line", fa: "هم‌راستا، مطابق، در صف", syn: "consistent, in accordance, aligned, in agreement", def: "In agreement with something; consistent with a rule, standard, or expectation.", section: SEC_WORKBOOK_5B },
@@ -594,7 +345,172 @@
         { word: "Go for", fa: "تلاش کردن برای، انتخاب کردن، حمله کردن", syn: "pursue, choose, attempt, attack", def: "To try to get or achieve something; to choose something.", section: SEC_WORKBOOK_5B },
         { word: "Leads to", fa: "منجر می‌شود به، باعث می‌شود", syn: "results in, causes, brings about, triggers", def: "Causes something to happen; results in a particular outcome.", section: SEC_WORKBOOK_5B },
         { word: "Fragmentation", fa: "چندپارگی، تکه‌تکه شدن، پراکندگی", syn: "division, splitting, disintegration, breakdown", def: "The process of breaking into smaller pieces or parts; division.", section: SEC_WORKBOOK_5B },
-        { word: "Decline", fa: "کاهش، افت، رد کردن", syn: "decrease, drop, refuse, deteriorate, fall", def: "To decrease in amount or quality; to politely refuse.", section: SEC_WORKBOOK_5B }
+        { word: "Decline", fa: "کاهش، افت، رد کردن", syn: "decrease, drop, refuse, deteriorate, fall", def: "To decrease in amount or quality; to politely refuse.", section: SEC_WORKBOOK_5B },
+
+        // ==================== Pages 46-47 ====================
+        { word: "Concentrate", fa: "تمرکز کردن", syn: "focus, pay attention, apply oneself", def: "To focus all one's attention on something.", section: SEC_P46_47 },
+        { word: "Multitask", fa: "چندکاره بودن، چند کار را همزمان انجام دادن", syn: "do several things at once, juggle tasks", def: "To perform multiple tasks at the same time.", section: SEC_P46_47 },
+        { word: "Jogging together", fa: "با هم دویدن (آهسته)", syn: "running together, jogging in company", def: "Running at a slow pace together with others.", section: SEC_P46_47 },
+        { word: "Alternative", fa: "جایگزین، بدیل", syn: "option, choice, substitute, other", def: "One of two or more available possibilities.", section: SEC_P46_47 },
+        { word: "Hands-free", fa: "بدون استفاده از دست", syn: "hands-off, device-free, cordless", def: "Designed to be used without the hands.", section: SEC_P46_47 },
+        { word: "Efficiency", fa: "کارایی، بازدهی", syn: "productivity, effectiveness, competence", def: "The state of achieving maximum productivity with minimum wasted effort.", section: SEC_P46_47 },
+        { word: "Satisfaction", fa: "رضایت، خشنودی", syn: "contentment, fulfillment, gratification", def: "The feeling of pleasure from achieving or getting something.", section: SEC_P46_47 },
+        { word: "Mindfulness", fa: "ذهن‌آگاهی، حضور ذهن", syn: "awareness, attentiveness, consciousness", def: "The quality of being conscious or aware of something in the present moment.", section: SEC_P46_47 },
+        { word: "Multitasking", fa: "چندکارگی، انجام همزمان چند کار", syn: "multi-tasking, juggling tasks", def: "The practice of doing multiple tasks simultaneously.", section: SEC_P46_47 },
+        { word: "Occurrence", fa: "رخداد، وقوع، اتفاق", syn: "event, incident, happening, instance", def: "An incident or event that takes place.", section: SEC_P46_47 },
+        { word: "Bumping", fa: "برخورد کردن، تصادم کردن", syn: "colliding, hitting, knocking", def: "Knocking or colliding against something.", section: SEC_P46_47 },
+        { word: "Enormous", fa: "عظیم، بسیار بزرگ", syn: "huge, massive, immense, vast", def: "Very large in size, quantity, or extent.", section: SEC_P46_47 },
+        { word: "Referred", fa: "ارجاع داده شد، اشاره شد", syn: "mentioned, alluded, directed, pointed", def: "Mentioned or directed attention to something.", section: SEC_P46_47 },
+        { word: "Response", fa: "پاسخ، واکنش", syn: "reply, reaction, answer, feedback", def: "A reaction or reply to something.", section: SEC_P46_47 },
+        { word: "Adding", fa: "اضافه کردن، افزودن", syn: "including, supplementing, appending", def: "Including or joining something to increase or extend.", section: SEC_P46_47 },
+        { word: "Ingredients", fa: "مواد اولیه، اجزا", syn: "components, elements, constituents", def: "The components or substances that make up something.", section: SEC_P46_47 },
+        { word: "Require", fa: "نیاز داشتن، مستلزم بودن", syn: "need, demand, call for, necessitate", def: "To need or demand something as necessary.", section: SEC_P46_47 },
+        { word: "Related", fa: "مرتبط، مربوط", syn: "connected, associated, linked, pertinent", def: "Connected with or belonging to something.", section: SEC_P46_47 },
+        { word: "Capable", fa: "توانا، قادر", syn: "able, competent, skilled, qualified", def: "Having the ability or skill to do something.", section: SEC_P46_47 },
+        { word: "Process", fa: "فرایند، پردازش کردن", syn: "procedure, method, operation, handle", def: "A series of actions to achieve a result; to handle or deal with.", section: SEC_P46_47 },
+        { word: "Clogged", fa: "مسدود شده، گرفته", syn: "blocked, jammed, obstructed, congested", def: "Blocked or obstructed by something.", section: SEC_P46_47 },
+        { word: "Visual", fa: "بصری، دیداری", syn: "optical, seen, visible, graphic", def: "Relating to seeing or sight.", section: SEC_P46_47 },
+        { word: "Overloaded", fa: "بیش از حد بارگذاری شده", syn: "overburdened, overwhelmed, overworked", def: "Having too much of something to deal with.", section: SEC_P46_47 },
+        { word: "Moments by moments", fa: "لحظه به لحظه", syn: "moment by moment, gradually, progressively", def: "Happening or changing continuously from one moment to the next.", section: SEC_P46_47 },
+        { word: "Awareness", fa: "آگاهی، توجه", syn: "consciousness, knowledge, perception", def: "Knowledge or perception of a situation or fact.", section: SEC_P46_47 },
+        { word: "Surrounding", fa: "اطراف، پیرامون", syn: "encircling, nearby, ambient, environment", def: "All around a particular place or thing.", section: SEC_P46_47 },
+        { word: "Distracted", fa: "حواس‌پرت، منحرف‌شده", syn: "inattentive, unfocused, diverted", def: "Unable to concentrate because of something.", section: SEC_P46_47 },
+        { word: "Attention", fa: "توجه، دقت", syn: "focus, concentration, notice, heed", def: "The act of concentrating on something.", section: SEC_P46_47 },
+        { word: "Equipped", fa: "مجهز، تجهیز شده", syn: "furnished, supplied, outfitted, provided", def: "Provided with the necessary items or skills.", section: SEC_P46_47 },
+        { word: "Demanding", fa: "سخت‌گیر، پرتوقع، طاقت‌فرسا", syn: "challenging, tough, exacting, taxing", def: "Requiring much effort, skill, or attention.", section: SEC_P46_47 },
+        { word: "Training", fa: "آموزش، تمرین", syn: "instruction, education, coaching, practice", def: "The process of teaching or learning a skill.", section: SEC_P46_47 },
+        { word: "Attitudes", fa: "نگرش‌ها، طرز فکرها", syn: "views, perspectives, mindsets, outlooks", def: "Ways of thinking or feeling about something.", section: SEC_P46_47 },
+        { word: "Towards", fa: "به سمت، نسبت به", syn: "toward, in the direction of, regarding", def: "In the direction of or in relation to.", section: SEC_P46_47 },
+        { word: "Invoices", fa: "صورتحساب‌ها، فاکتورها", syn: "bills, statements, receipts, accounts", def: "Documents listing goods or services and the amount owed.", section: SEC_P46_47 },
+        { word: "Engaged", fa: "مشغول، درگیر", syn: "occupied, involved, absorbed, committed", def: "Busy or occupied with something.", section: SEC_P46_47 },
+        { word: "Efficient", fa: "کارآمد، مؤثر", syn: "effective, productive, competent, capable", def: "Achieving maximum productivity with minimum wasted effort.", section: SEC_P46_47 },
+        { word: "Beneficial", fa: "سودمند، مفید", syn: "advantageous, helpful, favorable, useful", def: "Resulting in good; favorable or advantageous.", section: SEC_P46_47 },
+        { word: "Considered to be", fa: "در نظر گرفته می‌شود که", syn: "regarded as, thought to be, deemed", def: "Regarded or thought of in a particular way.", section: SEC_P46_47 },
+        { word: "Claims to", fa: "ادعا می‌کند که", syn: "asserts, maintains, states, alleges", def: "States or asserts something as true.", section: SEC_P46_47 },
+        { word: "It appears that", fa: "به نظر می‌رسد که", syn: "it seems that, apparently, it looks like", def: "Used to say that something seems to be true.", section: SEC_P46_47 },
+        { word: "Confirmed", fa: "تأیید شده", syn: "verified, validated, established, proven", def: "Established as true or valid.", section: SEC_P46_47 },
+        { word: "Appropriate", fa: "مناسب، شایسته", syn: "suitable, proper, fitting, apt", def: "Suitable or proper in the circumstances.", section: SEC_P46_47 },
+        { word: "Seeks", fa: "جستجو می‌کند، دنبال می‌کند", syn: "looks for, pursues, searches for, tries", def: "Attempts to find or obtain something.", section: SEC_P46_47 },
+
+        // ==================== Pages 48-49 ====================
+        { word: "Freak out", fa: "دیوانه شدن، از کوره در رفتن", syn: "panic, lose control, go crazy, flip out", def: "To become extremely agitated or lose control.", section: SEC_P48_49 },
+        { word: "Have time left", fa: "زمان باقی‌مانده داشتن", syn: "have remaining time, have time remaining", def: "To still have some time available before something ends.", section: SEC_P48_49 },
+        { word: "Run out of time", fa: "وقت تمام کردن، فرصت نداشتن", syn: "have no time left, be out of time", def: "To have no more time available.", section: SEC_P48_49 },
+        { word: "Typical", fa: "معمولی، نمونه", syn: "usual, standard, ordinary, characteristic", def: "Representative or usual of a particular type.", section: SEC_P48_49 },
+        { word: "Weekday", fa: "روز کاری (دوشنبه تا جمعه)", syn: "workday, working day, business day", def: "Any day of the week except Saturday and Sunday.", section: SEC_P48_49 },
+        { word: "Short on time", fa: "کم‌وقت، با وقت کم", syn: "pressed for time, rushed, time-poor", def: "Having very little time available.", section: SEC_P48_49 },
+        { word: "Give yourself more time", fa: "به خودت وقت بیشتری بده", syn: "allow yourself more time, make extra time", def: "To allocate additional time for yourself.", section: SEC_P48_49 },
+        { word: "Save you time", fa: "در وقت شما صرفه‌جویی می‌کند", syn: "help you save time, be time-saving", def: "To help reduce the time needed for something.", section: SEC_P48_49 },
+        { word: "Kill time", fa: "وقت کشتن، وقت را تلف کردن", syn: "pass time, waste time, while away time", def: "To spend time doing something while waiting.", section: SEC_P48_49 },
+        { word: "Take your time", fa: "وقتت را بگیر، عجله نکن", syn: "don't rush, go slowly, take it easy", def: "To do something without hurry.", section: SEC_P48_49 },
+        { word: "Taking up a lot of your time", fa: "وقت زیادی از شما می‌گیرد", syn: "consuming much of your time, time-consuming", def: "Using a large amount of your time.", section: SEC_P48_49 },
+        { word: "On time", fa: "سر وقت، به‌موقع", syn: "punctually, at the right time, promptly", def: "At the planned or expected time; not late.", section: SEC_P48_49 },
+        { word: "With time to spare", fa: "با وقت اضافه", syn: "with extra time, ahead of schedule", def: "With some time remaining before a deadline.", section: SEC_P48_49 },
+        { word: "Time on your hands", fa: "وقت آزاد داشتن", syn: "free time, spare time, leisure", def: "To have extra free time available.", section: SEC_P48_49 },
+
+        // ==================== Pages 50-51 ====================
+        { word: "Previous", fa: "قبلی، پیشین", syn: "earlier, prior, former, preceding", def: "Existing or occurring before in time or order.", section: SEC_P50_51 },
+        { word: "Admits", fa: "اعتراف می‌کند، پذیرا می‌شود", syn: "confesses, acknowledges, concedes", def: "Accepts or acknowledges the truth of something.", section: SEC_P50_51 },
+        { word: "Occasional", fa: "گاه‌به‌گاه، اتفاقی", syn: "infrequent, sporadic, intermittent", def: "Happening from time to time; not regular.", section: SEC_P50_51 },
+        { word: "Jealousy", fa: "حسادت، رشک", syn: "envy, resentment, covetousness", def: "A feeling of envy towards someone else's advantages.", section: SEC_P50_51 },
+        { word: "Consequences", fa: "پیامدها، عواقب", syn: "results, effects, outcomes, repercussions", def: "The results or effects of an action or condition.", section: SEC_P50_51 },
+        { word: "Extension", fa: "تمدید، گسترش", syn: "prolongation, expansion, enlargement", def: "The act of extending or being extended.", section: SEC_P50_51 },
+        { word: "Appear", fa: "ظاهر شدن، به نظر رسیدن", syn: "seem, emerge, show up, look", def: "To come into sight or seem to be.", section: SEC_P50_51 },
+        { word: "Distinguish", fa: "تشخیص دادن، تمایز قائل شدن", syn: "differentiate, tell apart, discriminate", def: "To recognize or point out a difference.", section: SEC_P50_51 },
+        { word: "Calibrate", fa: "کالیبره کردن، تنظیم دقیق", syn: "adjust, fine-tune, regulate, standardize", def: "To adjust precisely for a particular function.", section: SEC_P50_51 },
+        { word: "Provider", fa: "تأمین‌کننده، ارائه‌دهنده", syn: "supplier, source, furnisher, giver", def: "A person or organization that provides something.", section: SEC_P50_51 },
+        { word: "Commodity", fa: "کالا، متاع", syn: "goods, product, merchandise, article", def: "A raw material or product that can be bought and sold.", section: SEC_P50_51 },
+        { word: "Traded-in", fa: "معاوضه شده، تحویل داده شده (برای معامله)", syn: "exchanged, swapped, turned in", def: "Given as part of a transaction for something new.", section: SEC_P50_51 },
+        { word: "Middle-aged", fa: "میان‌سال", syn: "of middle age, mature", def: "In the middle period of life, typically 45–65.", section: SEC_P50_51 },
+        { word: "Dropout", fa: "ترک‌تحصیل‌کرده، انصرافی", syn: "quitter, school-leaver, deserter", def: "A person who has left school or a course before finishing.", section: SEC_P50_51 },
+        { word: "Determined", fa: "مصمم، قاطع", syn: "resolute, firm, persistent, decided", def: "Having made a firm decision and being resolved.", section: SEC_P50_51 },
+        { word: "Financial", fa: "مالی", syn: "monetary, fiscal, economic, pecuniary", def: "Relating to money or how money is managed.", section: SEC_P50_51 },
+        { word: "Prospects", fa: "چشم‌اندازها، آینده‌های احتمالی", syn: "outlooks, possibilities, chances, opportunities", def: "The possibility of future success or achievement.", section: SEC_P50_51 },
+        { word: "Aspiration", fa: "آرزو، بلندپروازی", syn: "ambition, goal, desire, dream, hope", def: "A strong hope or desire to achieve something.", section: SEC_P50_51 },
+        { word: "Better-educated", fa: "تحصیل‌کرده‌تر", syn: "more educated, better-schooled", def: "Having received a higher level of education.", section: SEC_P50_51 },
+        { word: "Persist", fa: "اصرار کردن، پافشاری کردن", syn: "continue, persevere, insist, endure", def: "To continue firmly in an opinion or course of action.", section: SEC_P50_51 },
+        { word: "Marriage", fa: "ازدواج، پیوند زناشویی", syn: "wedlock, matrimony, union, wedded life", def: "The legally recognized union of two people.", section: SEC_P50_51 },
+        { word: "Supplement", fa: "مکمل، تکمیل کردن", syn: "addition, complement, extra, augment", def: "Something added to complete or enhance something.", section: SEC_P50_51 },
+        { word: "Employments", fa: "اشتغال‌ها، کارها", syn: "jobs, occupations, work, positions", def: "The state of having paid work; occupations.", section: SEC_P50_51 },
+        { word: "Concludes", fa: "نتیجه می‌گیرد، به پایان می‌رساند", syn: "ends, finishes, deduces, decides", def: "Brings to an end or arrives at a judgment.", section: SEC_P50_51 },
+        { word: "Logical", fa: "منطقی", syn: "rational, reasonable, sensible, sound", def: "According to the rules of logic; reasonable.", section: SEC_P50_51 },
+        { word: "Statistics", fa: "آمار، آمارگیری", syn: "data, figures, numbers, metrics", def: "Numerical facts collected and analyzed.", section: SEC_P50_51 },
+        { word: "Matrimonial", fa: "زناشویی، مربوط به ازدواج", syn: "marital, conjugal, wedded", def: "Relating to marriage.", section: SEC_P50_51 },
+        { word: "Revealed", fa: "آشکار شد، فاش شد", syn: "disclosed, exposed, uncovered, shown", def: "Made known or visible.", section: SEC_P50_51 },
+        { word: "Afford to", fa: "توان مالی داشتن برای", syn: "be able to pay for, manage to, have the means", def: "To have enough money or resources to do something.", section: SEC_P50_51 },
+        { word: "Creatures", fa: "موجودات، جانداران", syn: "beings, animals, organisms, living things", def: "Living beings, especially animals.", section: SEC_P50_51 },
+        { word: "Retire", fa: "بازنشسته شدن", syn: "stop working, step down, withdraw", def: "To leave one's job and stop working, usually due to age.", section: SEC_P50_51 },
+        { word: "Nannies", fa: "پرستاران کودک، دایه‌ها", syn: "childminders, au pairs, governesses", def: "People employed to care for children.", section: SEC_P50_51 },
+        { word: "Tend to", fa: "گرایش داشتن به، تمایل داشتن به", syn: "be inclined to, usually do, be likely to", def: "To be likely to do something or have a certain quality.", section: SEC_P50_51 },
+        { word: "Regard", fa: "در نظر گرفتن، احترام", syn: "consider, view, esteem, respect", def: "To consider or think of in a particular way; esteem.", section: SEC_P50_51 },
+        { word: "Disapproving", fa: "مخالف، ناپسنددان", syn: "critical, condemning, objecting", def: "Showing that one does not approve of something.", section: SEC_P50_51 },
+        { word: "Partly", fa: "تا حدی، قسمتی", syn: "partially, somewhat, in part, to some degree", def: "To some extent; not completely.", section: SEC_P50_51 },
+        { word: "Child-rearing", fa: "تربیت کودک، پرورش فرزند", syn: "parenting, upbringing, childcare", def: "The process of bringing up children.", section: SEC_P50_51 },
+        { word: "Unfortunately", fa: "متأسفانه", syn: "regrettably, sadly, unluckily", def: "Used to say that something is regrettable.", section: SEC_P50_51 },
+        { word: "Circle", fa: "دایره، حلقه؛ دور زدن", syn: "ring, loop, encircle, surround", def: "A round shape; a group with shared interests.", section: SEC_P50_51 },
+        { word: "Bloke", fa: "مرد، یارو (بریتانیایی عامیانه)", syn: "guy, man, fellow, chap", def: "A man (informal British English).", section: SEC_P50_51 },
+        { word: "Proud of", fa: "افتخار کردن به، سرافراز از", syn: "pleased with, satisfied with, honored by", def: "Feeling deep satisfaction about someone or something.", section: SEC_P50_51 },
+        { word: "Reluctant", fa: "بی‌میل، کراهت‌دار", syn: "unwilling, hesitant, disinclined", def: "Unwilling and hesitant to do something.", section: SEC_P50_51 },
+        { word: "Doomed", fa: "محکوم به شکست، نفرین‌شده", syn: "condemned, fated, cursed, destined to fail", def: "Likely to have an unfortunate and inescapable outcome.", section: SEC_P50_51 },
+        { word: "Inner", fa: "درونی، داخلی", syn: "internal, inside, interior, inward", def: "Situated inside or further in; internal.", section: SEC_P50_51 },
+        { word: "Conflict", fa: "تعارض، کشمکش", syn: "clash, dispute, struggle, disagreement", def: "A serious disagreement or argument.", section: SEC_P50_51 },
+        { word: "Guilt", fa: "احساس گناه، تقصیر", syn: "remorse, shame, culpability, contrition", def: "A feeling of having done wrong or failed.", section: SEC_P50_51 },
+        { word: "Bring up", fa: "بزرگ کردن، تربیت کردن؛ مطرح کردن", syn: "raise, rear, nurture, mention", def: "To care for a child until adulthood; to mention a topic.", section: SEC_P50_51 },
+        { word: "Bankrupt", fa: "ورشکسته، مفلس", syn: "insolvent, ruined, broke, failed", def: "Declared unable to pay one's debts.", section: SEC_P50_51 },
+        { word: "Insane", fa: "دیوانه، مجنون", syn: "crazy, mad, deranged, lunatic", def: "In a state of mind that prevents normal perception or behavior.", section: SEC_P50_51 },
+        { word: "Juggling", fa: "همزمان چند کار را انجام دادن، شعبده‌بازی", syn: "managing, balancing, handling multiple tasks", def: "Managing multiple tasks or responsibilities simultaneously.", section: SEC_P50_51 },
+        { word: "Domestic", fa: "خانگی، داخلی", syn: "household, home, internal, family", def: "Relating to the running of a home or family.", section: SEC_P50_51 },
+        { word: "Nervous", fa: "عصبی، مضطرب", syn: "anxious, jittery, uneasy, tense", def: "Easily agitated or alarmed; anxious.", section: SEC_P50_51 },
+        { word: "Glamorous", fa: "پرزرق‌وبرق، جذاب", syn: "attractive, stylish, elegant, alluring", def: "Having an exciting and attractive quality.", section: SEC_P50_51 },
+        { word: "Wealthy", fa: "ثروتمند", syn: "rich, affluent, prosperous, well-off", def: "Having a great deal of money; rich.", section: SEC_P50_51 },
+        { word: "Deadlines", fa: "مهلت‌ها، موعدهای نهایی", syn: "due dates, time limits, cutoffs", def: "The latest times by which something must be done.", section: SEC_P50_51 },
+        { word: "Collide", fa: "برخورد کردن، تصادم کردن", syn: "crash, clash, hit, conflict", def: "To hit or strike against something forcefully.", section: SEC_P50_51 },
+        { word: "High flying", fa: "بلندپرواز، موفق", syn: "ambitious, successful, thriving", def: "Very successful or ambitious, especially in one's career.", section: SEC_P50_51 },
+        { word: "Suspect", fa: "مظنون؛ گمان کردن", syn: "suppose, believe, doubt, distrust", def: "To believe something is likely; a person thought to be guilty.", section: SEC_P50_51 },
+        { word: "Littered with", fa: "پر از، مملو از", syn: "filled with, scattered with, strewn with", def: "Covered or filled with many things, often untidily.", section: SEC_P50_51 },
+        { word: "Chartered", fa: "دارای مجوز رسمی، اجاره‌ای", syn: "licensed, certified, authorized, hired", def: "Officially authorized or hired for a specific purpose.", section: SEC_P50_51 },
+        { word: "Sourest", fa: "ترش‌ترین، بدخلق‌ترین", syn: "most sour, most bitter, most unpleasant", def: "Superlative of sour; most acidic or most unpleasant.", section: SEC_P50_51 },
+        { word: "Justify", fa: "توجیه کردن، موجه ساختن", syn: "defend, explain, warrant, vindicate", def: "To show or prove to be right or reasonable.", section: SEC_P50_51 },
+        { word: "Mortgage", fa: "وام مسکن، رهن", syn: "home loan, loan, pledge", def: "A loan to buy property, secured against that property.", section: SEC_P50_51 },
+        { word: "Contentment", fa: "خشنودی، رضایت", syn: "satisfaction, happiness, serenity, peace", def: "A state of happiness and satisfaction.", section: SEC_P50_51 },
+        { word: "Handbag", fa: "کیف دستی", syn: "purse, bag, clutch", def: "A small bag carried by women for personal items.", section: SEC_P50_51 },
+
+        // ==================== Pages 52-53 ====================
+        { word: "Tight-fisted", fa: "خسیس، تنگ‌دست", syn: "stingy, miserly, mean, close-fisted", def: "Very unwilling to spend money; stingy.", section: SEC_P52_53 },
+        { word: "Lives beyond daily means", fa: "فراتر از توان مالی روزانه زندگی می‌کند", syn: "spends more than one earns, overspends", def: "Lives in a way that costs more than one can afford.", section: SEC_P52_53 },
+        { word: "Grant", fa: "کمک‌هزینه، اعطا کردن", syn: "award, subsidy, give, bestow", def: "A sum of money given for a purpose; to give or allow.", section: SEC_P52_53 },
+        { word: "Shares", fa: "سهام، اوراق بهادار", syn: "stocks, equities, portions, stakes", def: "Units of ownership in a company.", section: SEC_P52_53 },
+        { word: "Stock market", fa: "بازار بورس، بازار سهام", syn: "stock exchange, equity market, share market", def: "A place where shares of companies are bought and sold.", section: SEC_P52_53 },
+        { word: "Chargers very high fees", fa: "هزینه‌های بسیار بالایی دریافت می‌کند", syn: "has very high charges, demands high fees", def: "Requires payment of very high fees.", section: SEC_P52_53 },
+        { word: "Make ends meet", fa: "گذران زندگی کردن، با درآمد کم سر کردن", syn: "manage financially, get by, survive", def: "To have just enough money to cover basic expenses.", section: SEC_P52_53 },
+        { word: "Donation", fa: "کمک مالی، اهدا", syn: "contribution, gift, donation, offering", def: "Something given voluntarily, especially money, to help.", section: SEC_P52_53 },
+        { word: "Charity", fa: "خیریه، نیکوکاری", syn: "nonprofit, philanthropy, benevolent organization", def: "An organization set up to help those in need.", section: SEC_P52_53 },
+        { word: "Executive", fa: "مدیر ارشد، اجرایی", syn: "manager, director, administrator, official", def: "A senior manager in an organization.", section: SEC_P52_53 },
+        { word: "Promoting", fa: "ترویج کردن، ارتقا دادن", syn: "advocating, encouraging, advertising, advancing", def: "Supporting or actively encouraging something.", section: SEC_P52_53 },
+        { word: "Raising", fa: "جمع‌آوری کردن، بالا بردن", syn: "collecting, increasing, elevating, gathering", def: "Collecting or bringing together; lifting up.", section: SEC_P52_53 },
+        { word: "Funds", fa: "بودجه، وجوه", syn: "money, capital, finances, resources", def: "Sums of money available for a purpose.", section: SEC_P52_53 },
+        { word: "Non-profit", fa: "غیرانتفاعی", syn: "not-for-profit, charitable, nonprofit", def: "Organized for a purpose other than making profit.", section: SEC_P52_53 },
+        { word: "Initiatives", fa: "ابتکارها، طرح‌ها", syn: "programs, schemes, projects, enterprises", def: "New plans or strategies to solve a problem.", section: SEC_P52_53 },
+        { word: "Poverty", fa: "فقر، تنگدستی", syn: "destitution, hardship, penury, neediness", def: "The state of being extremely poor.", section: SEC_P52_53 },
+        { word: "Currency", fa: "واحد پول، ارز", syn: "money, cash, legal tender, coinage", def: "A system of money in general use in a country.", section: SEC_P52_53 },
+        { word: "Consultants", fa: "مشاوران", syn: "advisers, experts, specialists, counselors", def: "People who provide expert advice in a particular field.", section: SEC_P52_53 },
+        { word: "Entrepreneur", fa: "کارآفرین", syn: "businessperson, founder, innovator, self-starter", def: "A person who sets up a business, taking on financial risks.", section: SEC_P52_53 },
+        { word: "Pioneering", fa: "پیشگام، نوآورانه", syn: "innovative, groundbreaking, trailblazing", def: "Introducing new ideas or methods; innovative.", section: SEC_P52_53 },
+        { word: "Concepts", fa: "مفاهیم، ایده‌ها", syn: "ideas, notions, theories, principles", def: "Abstract ideas or general notions.", section: SEC_P52_53 },
+        { word: "Microcredit", fa: "اعتبار خرد، وام کوچک", syn: "micro-loan, small credit, microfinance", def: "Very small loans given to people in poverty to start businesses.", section: SEC_P52_53 },
+        { word: "Loans", fa: "وام‌ها، قرض‌ها", syn: "advances, credits, borrowings", def: "Sums of money lent that are expected to be paid back.", section: SEC_P52_53 },
+        { word: "Microfinance", fa: "تأمین مالی خرد", syn: "microcredit, small-scale finance", def: "Financial services, including small loans, for low-income people.", section: SEC_P52_53 },
+        { word: "Qualify", fa: "واجد شرایط شدن، صلاحیت داشتن", syn: "be eligible, meet requirements, entitle", def: "To meet the necessary conditions or standards.", section: SEC_P52_53 },
+        { word: "Rated", fa: "ارزیابی شده، رتبه‌بندی شده", syn: "evaluated, graded, ranked, assessed", def: "Assessed or graded according to quality or performance.", section: SEC_P52_53 },
+        { word: "Aid", fa: "کمک، امداد", syn: "assistance, help, support, relief", def: "Help or support, especially financial or material.", section: SEC_P52_53 },
+        { word: "Collateral", fa: "وثیقه، ضمانت", syn: "security, guarantee, pledge, assurance", def: "Something pledged as security for repayment of a loan.", section: SEC_P52_53 },
+        { word: "Peer", fa: "همتا، هم‌شأن", syn: "equal, fellow, colleague, counterpart", def: "A person of the same age, status, or ability.", section: SEC_P52_53 },
+        { word: "Cantina", fa: "کانتین، بوفه", syn: "canteen, cafeteria, snack bar", def: "A small place selling food and drinks, often in a workplace.", section: SEC_P52_53 },
+        { word: "Resource", fa: "منبع، منبع مالی/طبیعی", syn: "asset, reserve, supply, means", def: "A stock or supply of money, materials, or assets.", section: SEC_P52_53 },
+        { word: "Embroider", fa: "گلدوزی کردن", syn: "stitch, decorate, sew, embellish", def: "To decorate fabric with needlework.", section: SEC_P52_53 },
+        { word: "Sari", fa: "ساری (لباس سنتی هندی)", syn: "traditional Indian dress, saree", def: "A traditional garment worn by women in South Asia.", section: SEC_P52_53 },
+        { word: "Amass", fa: "جمع کردن، انباشتن", syn: "accumulate, gather, collect, hoard", def: "To gather together or accumulate a large amount.", section: SEC_P52_53 },
+        { word: "Middleman", fa: "واسطه، دلال", syn: "intermediary, broker, go-between, agent", def: "A person who buys from producers and sells to retailers.", section: SEC_P52_53 }
       ];
 
       const words = rawData.map((item, index) => ({
@@ -605,7 +521,7 @@
       }));
 
       // ============================================================
-      // 2. DOM
+      // DOM
       // ============================================================
       const sectionsView = document.getElementById('sectionsView');
       const wordsView = document.getElementById('wordsView');
@@ -624,7 +540,7 @@
       let allSections = [];
 
       // ============================================================
-      // 3. UTILITIES
+      // UTILITIES
       // ============================================================
       function toPersianNumber(num) {
         const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -640,7 +556,7 @@
       }
 
       // ============================================================
-      // 4. SECTIONS HOME
+      // SECTIONS HOME
       // ============================================================
       function renderSectionsHome() {
         if (allSections.length === 0) {
@@ -676,7 +592,7 @@
       }
 
       // ============================================================
-      // 5. OPEN / CLOSE
+      // OPEN / CLOSE
       // ============================================================
       function openSection(sectionName) {
         currentSection = sectionName;
@@ -710,7 +626,7 @@
       backBtn.addEventListener('click', closeSection);
 
       // ============================================================
-      // 6. RENDER WORDS
+      // RENDER WORDS
       // ============================================================
       function renderWords() {
         if (!currentSection) return;
@@ -779,7 +695,7 @@
       }
 
       // ============================================================
-      // 7. EVENTS
+      // EVENTS
       // ============================================================
       let searchTimeout;
       searchInput.addEventListener('input', (e) => {
@@ -800,7 +716,7 @@
       });
 
       // ============================================================
-      // 8. PUBLIC API
+      // PUBLIC API
       // ============================================================
       window.addWordsToArchive = function(newWordsArray, sectionName) {
         if (!Array.isArray(newWordsArray)) return;
@@ -827,13 +743,13 @@
       };
 
       // ============================================================
-      // 9. INIT
+      // INIT
       // ============================================================
       refreshSections();
       updateTotalCount();
       renderSectionsHome();
 
-      console.log('✅ آرشیو آماده است — دو بخش فعال:');
+      console.log('✅ آرشیو آماده است — بخش‌ها:');
       allSections.forEach(s => {
         const c = words.filter(w => w.section === s).length;
         console.log(`   📁 ${s} — ${c} کلمه`);
