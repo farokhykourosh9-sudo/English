@@ -10,7 +10,7 @@
     body {
       background: radial-gradient(circle at 20% 10%, #121218 0%, #08080c 90%);
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #e0e0e8; line-height: 1.5; padding: 1.5rem; min-height: 100vh;
+      color: #e0e0e8; line-height: 1.6; padding: 1.5rem; min-height: 100vh;
       display: flex; flex-direction: column; align-items: center;
     }
     .archive-container { max-width: 1400px; width: 100%; margin: 0 auto; }
@@ -60,6 +60,10 @@
       background: linear-gradient(135deg, #2a2a5a, #1f1f40);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.4rem; color: #8b8bff; border: 1px solid #3a3a60;
+    }
+    .section-card.type-text .section-card-icon {
+      background: linear-gradient(135deg, #4a2a5a, #2f1f40);
+      color: #c78bff; border-color: #5a3a70;
     }
     .section-card-title { font-size: 1.15rem; font-weight: 600; color: #fff; line-height: 1.3; }
     .section-card-meta {
@@ -181,6 +185,63 @@
       text-align: center; font-size: 0.8rem; color: #4e4e6e;
       margin: 1.2rem 0 0.5rem; letter-spacing: 0.4px;
     }
+    /* ===== TEXT VIEW (for translation sections) ===== */
+    .text-view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .text-view.active { display: block; }
+    .text-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .text-line {
+      background: #111118;
+      border: 1px solid #23232f;
+      border-radius: 18px;
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .text-line:hover {
+      border-color: #3d3d60;
+      box-shadow: 0 10px 20px -12px #000, 0 0 0 1px rgba(107,107,255,0.1);
+    }
+    .text-line .en {
+      color: #e8e8f8;
+      font-size: 1rem;
+      line-height: 1.6;
+      direction: ltr;
+      text-align: left;
+    }
+    .text-line .fa {
+      color: #b0b0ff;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      padding-top: 0.5rem;
+      border-top: 1px dashed #2a2a3a;
+    }
+    .text-line.speaker {
+      background: linear-gradient(145deg, #15151f, #101018);
+      border-color: #2f2f4a;
+    }
+    .text-line.speaker .en {
+      color: #8b8bff;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .text-line.speaker .fa {
+      color: #a0a0e0;
+      font-weight: 600;
+    }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0a0a0f; }
     ::-webkit-scrollbar-thumb { background: #2b2b3a; border-radius: 10px; }
@@ -192,6 +253,9 @@
       .word-title { font-size: 1.3rem; }
       .word-fa { font-size: 0.8rem; padding: 0.2rem 0.7rem; }
       .section-card { padding: 1.5rem 1.2rem; }
+      .text-line { padding: 1rem; }
+      .text-line .en { font-size: 0.92rem; }
+      .text-line .fa { font-size: 0.88rem; }
     }
     @media (max-width: 480px) {
       .word-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
@@ -216,6 +280,7 @@
       <div class="sections-grid" id="sectionsGrid"></div>
     </div>
 
+    <!-- WORD LIST VIEW -->
     <div class="words-view" id="wordsView">
       <div class="back-bar">
         <button class="back-btn" id="backBtn">
@@ -237,6 +302,17 @@
       <div class="word-grid" id="wordGrid"></div>
       <div class="word-count-info" id="countInfo"></div>
     </div>
+
+    <!-- TEXT VIEW (translation sections) -->
+    <div class="text-view" id="textView">
+      <div class="back-bar">
+        <button class="back-btn" id="backBtnText">
+          <i class="fas fa-arrow-right"></i> بازگشت به بخش‌ها
+        </button>
+        <div class="current-section-title" id="currentTextTitle"></div>
+      </div>
+      <div class="text-content" id="textContent"></div>
+    </div>
   </div>
 
   <script>
@@ -251,7 +327,13 @@
       const SEC_P48_49 = "Pages 48-49";
       const SEC_P50_51 = "Pages 50-51";
       const SEC_P52_53 = "Pages 52-53";
+      const SEC_TRANS_521 = "ترجمه 5.21";
+      const SEC_TRANS_522 = "ترجمه 5.22";
+      const SEC_TRANS_523 = "ترجمه 5.23";
 
+      // ============================================================
+      // VOCABULARY DATA
+      // ============================================================
       const rawData = [
         // ==================== Colloquial English 4 & 5 ====================
         { word: "Forgiven", fa: "بخشیده‌شده", syn: "pardoned, excused, absolved, forgiven", def: "Having been pardoned or excused for a mistake or wrongdoing.", section: SEC_COLLOQUIAL },
@@ -320,7 +402,7 @@
         { word: "Plumber", fa: "لوله‌کش", syn: "pipe fitter, repairman, tradesman", def: "A person who fits and repairs water pipes and heating systems.", section: SEC_WORKBOOK_5A },
         { word: "Genuinely", fa: "واقعاً، صادقانه", syn: "truly, sincerely, honestly, authentically", def: "In a truthful or sincere manner.", section: SEC_WORKBOOK_5A },
         { word: "Secretly", fa: "مخفیانه، پنهانی", syn: "covertly, privately, quietly, surreptitiously", def: "In a way that is kept hidden or concealed.", section: SEC_WORKBOOK_5A },
-        { word: "Absence", fa: "غياب، نبود، فقدان", syn: "lack, nonexistence, shortage, missing", def: "The state of being away or not present.", section: SEC_WORKBOOK_5A },
+        { word: "Absence", fa: "غیاب، نبود، فقدان", syn: "lack, nonexistence, shortage, missing", def: "The state of being away or not present.", section: SEC_WORKBOOK_5A },
         { word: "Essential", fa: "ضروری، اساسی", syn: "necessary, vital, crucial, fundamental", def: "Absolutely necessary; extremely important.", section: SEC_WORKBOOK_5A },
         { word: "Convention", fa: "کنوانسیون، عرف، قرارداد", syn: "custom, tradition, agreement, norm", def: "A way in which something is usually done; an agreement.", section: SEC_WORKBOOK_5A },
         { word: "Regardless", fa: "بدون توجه، صرف‌نظر از", syn: "anyway, in any case, irrespective", def: "Without regard or consideration for; despite.", section: SEC_WORKBOOK_5A },
@@ -543,6 +625,93 @@
         { word: "Middleman", fa: "واسطه، دلال", syn: "intermediary, broker, go-between, agent", def: "A person who buys from producers and sells to retailers.", section: SEC_P52_53 }
       ];
 
+      // ============================================================
+      // TEXT SECTIONS (ترجمه‌ها)
+      // ============================================================
+      const textSections = {
+        [SEC_TRANS_521]: [
+          { speaker: true, en: "Interviewer: In your experience, what are the main causes of stress?", fa: "مصاحبه‌کننده: بر اساس تجربه شما، دلایل اصلی استرس چیست؟" },
+          { en: "Jordan: My clients and audiences tell me that their big stressors are, uh, too much to do, too little time, uh, money stressors, commuting is a big stressor.", fa: "جردن: مراجعان و مخاطبانم به من می‌گویند که استرس‌زاهای بزرگ آن‌ها عبارتند از: کارهای خیلی زیاد، زمان خیلی کم، استرس‌های مالی، و رفت‌وآمد یک استرس‌زای بزرگ است." },
+          { en: "I think that the opportunities to be stressed are everywhere.", fa: "من فکر می‌کنم که فرصت‌های استرس داشتن همه‌جا وجود دارند." },
+          { speaker: true, en: "I: Do you think life is more stressful now than it was, say, 20 years ago?", fa: "مصاحبه‌کننده: آیا فکر می‌کنید زندگی الان پراسترس‌تر از مثلاً ۲۰ سال پیش است؟" },
+          { en: "J: I think that today there are many more opportunities to be stressed, there are many more distractions, especially ones that are technology-driven.", fa: "جردن: من فکر می‌کنم امروزه فرصت‌های بسیار بیشتری برای استرس داشتن وجود دارد. عوامل حواس‌پرتی بسیار بیشتری وجود دارند، به‌ویژه عواملی که ناشی از فناوری هستند." },
+          { en: "And I'm a big fan of technology, we can use technology to help us reduce stress...", fa: "و من طرفدار پر و پاقرص فناوری هستم، ما می‌توانیم از فناوری برای کمک به کاهش استرس‌مان استفاده کنیم..." },
+          { en: "...but when you have emails coming in and text messages left and right, and Twitter feeds and Facebook messages, and, uh TV, and the kids and a job, and maybe school...", fa: "...اما وقتی ایمیل‌هایی دریافت می‌کنید و پیامک‌ها از هر طرف می‌آیند، و فیدهای توییتر و پیام‌های فیسبوک، و تلویزیون، و بچه‌ها و یک شغل، و شاید مدرسه..." },
+          { en: "...it really divides our attention and it produces a stress response that is often ongoing, continuous within us.", fa: "...این واقعاً توجه ما را تقسیم می‌کند و واکنش استرسی ایجاد می‌کند که اغلب درون ما مداوم و پیوسته است." },
+          { en: "And all of that stuff can take away the time to just relax, uh, take a walk, not think about who's trying to communicate with us, and not needing to be on all of the time.", fa: "و تمام این چیزها می‌توانند زمانی را که برای فقط استراحت کردن لازم است از ما بگیرند، قدم زدن، فکر نکردن به اینکه چه کسی سعی دارد با ما ارتباط برقرار کند، و نیازی به همیشه در دسترس بودن نداشتن." },
+          { en: "So, uh, so I think there are just more chances to be stressed today, uh, and therefore we need to really pay more attention to reducing stress.", fa: "بنابراین، فکر می‌کنم امروزه فقط شانس‌های بیشتری برای استرس داشتن وجود دارد، و در نتیجه ما واقعاً باید توجه بیشتری به کاهش استرس داشته باشیم." },
+          { speaker: true, en: "I: Can you tell us something about the effects of stress on the body and mind?", fa: "مصاحبه‌کننده: آیا می‌توانید کمی در مورد اثرات استرس بر بدن و ذهن برای ما بگویید؟" },
+          { en: "J: Stress impacts the body because it produces wear and tear...", fa: "جردن: استرس بر بدن تأثیر می‌گذارد زیرا فرسودگی ایجاد می‌کند..." },
+          { en: "...and when we are constantly stressed, our organs, our immune system, become the punching bags of our stress response.", fa: "...و وقتی ما دائماً استرس داریم، اندام‌های ما و سیستم ایمنی بدن ما، تبدیل به کیسه بوکس (هدف ضربات) واکنش استرسی ما می‌شوند." },
+          { en: "Stress is really important, and, in fact, it can be a lifesaver, but when it kicks into action all the time, it, uh, has a corrosive effect on us.", fa: "استرس واقعاً مهم است و در واقع می‌تواند نجات‌دهنده زندگی باشد، اما وقتی دائماً فعال می‌شود، تأثیر مخرب روی ما دارد." },
+          { en: "So, for example, our immune systems are weakened when we are under a lot of stress, and especially for a long period of time.", fa: "بنابراین، به عنوان مثال، سیستم ایمنی بدن ما زمانی که تحت استرس زیادی هستیم، به‌ویژه برای یک دوره طولانی، تضعیف می‌شود." },
+          { en: "When our immune systems are weaker, it opens us up to be more susceptible to illnesses in the environment.", fa: "وقتی سیستم ایمنی بدن ما ضعیف‌تر است، باعث می‌شود ما بیشتر مستعد ابتلا به بیماری‌های موجود در محیط باشیم." },
+          { en: "Uh, stress contributes to high blood pressure, which contributes to heart problems and stroke.", fa: "استرس به فشار خون بالا کمک می‌کند، که آن هم به مشکلات قلبی و سکته مغزی منجر می‌شود." },
+          { en: "Stress impacts our sleep, so when we get stressed during the day it often makes it more difficult for us to fall asleep at night or to stay asleep or to have a quality night's sleep...", fa: "استرس بر خواب ما تأثیر می‌گذارد، بنابراین وقتی در طول روز استرس داریم، اغلب شب‌ها برایمان سخت‌تر می‌شود که بخوابیم یا خواب بمانیم یا خواب با کیفیتی داشته باشیم..." },
+          { en: "...and if we don't get a good night's sleep, then we are tired the next day, which makes us more stressed in many cases...", fa: "...و اگر خواب خوبی در شب نداشته باشیم، روز بعد خسته هستیم، که در بسیاری از موارد ما را پراسترس‌تر می‌کند..." },
+          { en: "...so it becomes a stress–poor-sleep cycle that is stressful and tiring.", fa: "...بنابراین به یک چرخه «استرس و خواب ضعیف» تبدیل می‌شود که پراسترس و خسته‌کننده است." },
+          { en: "So these are all reasons to really pay attention to our stress levels and to take action to reduce the stress.", fa: "بنابراین این‌ها همه دلایلی هستند برای اینکه واقعاً به سطح استرس خود توجه کنیم و برای کاهش استرس دست به اقدام بزنیم." }
+        ],
+        [SEC_TRANS_522]: [
+          { speaker: true, en: "Interviewer: How can you help people deal with stress and how long does it take to find a solution?", fa: "مصاحبه‌کننده: چگونه می‌توانید به مردم کمک کنید تا با استرس کنار بیایند و پیدا کردن یک راه‌حل چقدر طول می‌کشد؟" },
+          { en: "Jordan: The great thing about stress management is that it's like a salad bar.", fa: "جردن: نکته عالی در مورد مدیریت استرس این است که مانند یک میز سالاد است." },
+          { en: "There are 30 different choices on a salad bar and some of us like most of the things that are offered, but some of us don't like everything...", fa: "در یک میز سالاد ۳۰ انتخاب مختلف وجود دارد و برخی از ما بیشتر چیزهایی که ارائه می‌شود را دوست داریم، اما برخی از ما همه چیز را دوست نداریم..." },
+          { en: "...but we get to choose what works for us and what we enjoy.", fa: "...اما ما می‌توانیم انتخاب کنیم چه چیزی برای ما کار می‌کند و از چه چیزی لذت می‌بریم." },
+          { en: "Same thing with stress management—there are more than 30 different ways you can manage stress, there are probably, uh, 30 million and counting...", fa: "در مورد مدیریت استرس هم همین‌طور است—بیش از ۳۰ روش مختلف برای مدیریت استرس وجود دارد، احتمالاً ۳۰ میلیون و همچنان در حال افزایش است..." },
+          { en: "...and we should pick the techniques, many of them easy and simple and fun, that we like, and therefore we'll be more likely to use them on an ongoing basis.", fa: "...و ما باید تکنیک‌هایی را انتخاب کنیم، که بسیاری از آن‌ها آسان، ساده و سرگرم‌کننده هستند، که ما دوستشان داریم، و بنابراین احتمال بیشتری دارد که به طور مستمر از آن‌ها استفاده کنیم." },
+          { en: "So stress management can take as little as ten seconds.", fa: "بنابراین مدیریت استرس می‌تواند فقط ده ثانیه طول بکشد." },
+          { en: "You can look at a beautiful picture that you took on your last vacation, you can put it on your computer screen, you can put it next to your bed, you can put it on your desk...", fa: "شما می‌توانید به یک عکس زیبا که در آخرین تعطیلات خود گرفته‌اید نگاه کنید، می‌توانید آن را روی صفحه کامپیوتر خود قرار دهید، می‌توانید آن را کنار تختتان بگذارید، می‌توانید آن را روی میز کارتان بگذارید..." },
+          { en: "...and just focusing on that photo of the ocean or a mountain or a beach can alleviate stressed feelings immediately.", fa: "...و فقط تمرکز کردن روی آن عکس از اقیانوس یا کوه یا ساحل می‌تواند فوراً احساسات استرسی را تسکین دهد." },
+          { en: "We can do one-minute breathing exercises, we can exercise, we can take a ten-minute walk around the block, we can meditate each day.", fa: "ما می‌توانیم تمرینات تنفسی یک‌دقیقه‌ای انجام دهیم، می‌توانیم ورزش کنیم، می‌توانیم ده دقیقه دور محله قدم بزنیم، می‌توانیم هر روز مدیتیشن کنیم." },
+          { en: "So there are many different ways to prevent and reduce the stress that we're experiencing. The key is to do it on a regular basis.", fa: "بنابراین راه‌های مختلف زیادی برای پیشگیری و کاهش استرسی که تجربه می‌کنیم وجود دارد. کلید کار این است که آن را به طور منظم انجام دهید." },
+          { speaker: true, en: "I: Are the solutions to stress physical, mental, or both?", fa: "مصاحبه‌کننده: آیا راه‌حل‌های استرس فیزیکی هستند، ذهنی، یا هر دو؟" },
+          { en: "J: Stress management involves both the mind and the body, they make great partners when we're trying to feel better and to cut down on the stress that we're experiencing.", fa: "جردن: مدیریت استرس هم شامل ذهن و هم بدن می‌شود، آن‌ها زمانی که سعی می‌کنیم احساس بهتری داشته باشیم و استرسی که تجربه می‌کنیم را کاهش دهیم، شرکای عالی‌ای هستند." },
+          { en: "I once worked in a school where a student identified his stressor as riding on the subway.", fa: "من یک بار در مدرسه‌ای کار می‌کردم که دانش‌آموزی عامل استرس خود را سوار شدن به مترو تشخیص داده بود." },
+          { en: "He felt very stressed going to school every day and very stressed when it was time to go home...", fa: "او هر روز برای رفتن به مدرسه احساس استرس زیادی می‌کرد و هنگام بازگشت به خانه هم بسیار پراسترس بود..." },
+          { en: "...because the subway made him feel very closed in and like he wanted to escape, he couldn't stand the, the crowds.", fa: "...زیرا مترو باعث می‌شد احساس خفگی کند و انگار می‌خواست فرار کند، او طاقت جمعیت را نداشت." },
+          { en: "And then we opened up to the rest of the group and we asked them for different ways that this student might think about this stressor...", fa: "و سپس ما این موضوع را با بقیه گروه مطرح کردیم و از آن‌ها راه‌های مختلفی پرسیدیم که این دانش‌آموز ممکن است درباره این عامل استرس‌زا فکر کند..." },
+          { en: "...and different ways that he might act to try and reduce it.", fa: "...و راه‌های مختلفی که او ممکن است برای تلاش و کاهش آن عمل کند." },
+          { en: "And the group came up with all sorts of great possibilities, including that he ride in a different car, in the first car or the last car...", fa: "و گروه همه نوع احتمالات عالی را مطرح کردند، از جمله اینکه او سوار واگن دیگری شود، در واگن اول یا واگن آخر..." },
+          { en: "...because it's often less crowded compared to the center car, which is where he always used to ride.", fa: "...زیرا اغلب در مقایسه با واگن مرکزی (که او همیشه سوار آن می‌شد) شلوغی کمتری دارد." },
+          { en: "And he liked that idea, and I heard from the principal of the school a few weeks later that he in fact had started riding in the first car...", fa: "و او آن ایده را دوست داشت، و چند هفته بعد از مدیر مدرسه شنیدم که او در واقع شروع به سوار شدن در واگن اول کرده بود..." },
+          { en: "...and for the first time in his subway-taking life, he didn't feel stressed, he didn't feel anxious, because the car was less crowded and he felt so much better.", fa: "...و برای اولین بار در زندگی مترو سوار شدنش، احساس استرس نداشت، احساس اضطراب نداشت، زیرا واگن شلوغی کمتری داشت و او احساس بسیار بهتری داشت." },
+          { en: "And you might think, \"Well, that's such an easy answer, why didn't he think of that himself?\"", fa: "و ممکن است فکر کنید: «خب، این که پاسخ خیلی آسانی است، چرا خودش به آن فکر نکرد؟»" },
+          { en: "The truth is, and I think we all identify with this, we get into very fixed ways, habits almost, of thinking and acting...", fa: "حقیقت این است، و فکر می‌کنم همه ما با این موضوع همذات‌پنداری می‌کنیم، که ما به روش‌های بسیار ثابت، تقریباً عادت‌های فکری و رفتاری فرو می‌رویم..." },
+          { en: "...because we, we deal with our stressors and have dealt with them in similar ways for a long, long time, so we lose the perspective...", fa: "...زیرا ما برای مدت طولانی و بسیار طولانی با استرس‌زاهای خود به روش‌های مشابه برخورد کرده‌ایم، بنابراین دیدگاه خود را از دست می‌دهیم..." },
+          { en: "...we don't take as much time to think about how we could deal with our stressors in different ways.", fa: "...زمان زیادی را صرف فکر کردن درباره اینکه چگونه می‌توانیم به روش‌های مختلف با استرس‌زاهای خود برخورد کنیم، نمی‌کنیم." },
+          { en: "So this is an example of how the mind and body and actions and thoughts can work together to really make a big difference in the way we feel.", fa: "بنابراین این مثالی است از اینکه چگونه ذهن و بدن و اعمال و افکار می‌توانند با هم کار کنند تا واقعاً تفاوت بزرگی در احساس ما ایجاد کنند." }
+        ],
+        [SEC_TRANS_523]: [
+          { speaker: true, en: "Interviewer: Are some age groups more susceptible to stress than others?", fa: "مصاحبه‌کننده: آیا برخی از گروه‌های سنی بیشتر از بقیه مستعد استرس هستند؟" },
+          { en: "Jordan: Stress is a very democratic occurrence, so older people are stressed, college students are stressed, babies get stressed, 30-somethings get stressed, men are stressed, women are stressed...", fa: "جردن: استرس یک اتفاق بسیار دموکراتیک است (بین همه یکسان است)، بنابراین افراد مسن استرس دارند، دانشجویان استرس دارند، نوزادان استرس می‌گیرند، افراد سی‌ساله استرس دارند، مردان استرس دارند، زنان استرس دارند..." },
+          { en: "...so, uh, it's hard to say if one group is more stressed than another.", fa: "...بنابراین سخت است گفت که آیا یک گروه بیشتر از گروه دیگر استرس دارند." },
+          { speaker: true, en: "I: What makes students stressed? How does stress affect their lives or their studies, and what are the most stressful times in a typical student's life?", fa: "مصاحبه‌کننده: چه چیزی باعث استرس دانشجویان می‌شود؟ استرس چگونه بر زندگی یا تحصیل آن‌ها تأثیر می‌گذارد، و پراسترس‌ترین زمان‌ها در زندگی یک دانشجوی معمولی چه زمانی است؟" },
+          { en: "J: College, and being a student can be really fun and exciting and rewarding.", fa: "جردن: دانشگاه و دانشجو بودن می‌تواند واقعاً سرگرم‌کننده، هیجان‌انگیز و ارزشمند باشد." },
+          { en: "There are also a lot of stressors associated with it: there's the studying, there's the pressure to do well on exams so that you can get a better job and perhaps make more money.", fa: "همچنین استرس‌زاهای زیادی با آن همراه است: درس خواندن وجود دارد، فشار برای عملکرد خوب در امتحانات وجود دارد تا بتوانید شغل بهتری پیدا کنید و شاید پول بیشتری دربیاورید." },
+          { en: "You are in a different environment that doesn't have the same support that you used to have, especially if you were back home.", fa: "شما در محیط متفاوتی هستید که همان حمایتی را که قبلاً داشتید (به‌ویژه اگر در خانه بودید) ندارد." },
+          { en: "Uh, there is the social stress of needing to meet new people...", fa: "یک استرس اجتماعی برای نیاز به ملاقات با افراد جدید وجود دارد..." },
+          { en: "...and also for a lot of young people, especially those in their teens and twenties, we see a lot of mental, uh, health issues arise...", fa: "...و همچنین برای بسیاری از جوانان، به‌ویژه کسانی که در نوجوانی و بیست‌سالگی هستند، شاهد بروز بسیاری از مشکلات سلامت روان هستیم..." },
+          { en: "...and there's a greater need to get help for, uh, them while in school, but if you're not with your usual support network it's even more challenging sometimes to do so.", fa: "...و نیاز بیشتری به دریافت کمک برای آن‌ها در دوران دانشگاه وجود دارد، اما اگر با شبکه حمایتی معمول خود نباشید، گاهی اوقات انجام این کار چالش‌برانگیزتر است." },
+          { en: "Stress makes it difficult to study, to focus, to concentrate.", fa: "استرس مطالعه کردن، تمرکز کردن و دقت کردن را دشوار می‌کند." },
+          { en: "When you're sitting down to take an exam and you studied really hard for the exam, and then all of a sudden, you're having trouble remembering what you studied...", fa: "وقتی برای شرکت در یک امتحان می‌نشینید و برای امتحان خیلی سخت درس خوانده‌اید، و سپس ناگهان در به یاد آوردن آنچه مطالعه کرده‌اید دچار مشکل می‌شوید..." },
+          { en: "...stress can play a big role in making it more difficult for us to recall information.", fa: "...استرس می‌تواند نقش بزرگی در سخت‌تر کردن بازیابی اطلاعات برای ما ایفا کند." },
+          { en: "If you're doing a presentation, public speaking, that can be very stressful for a lot of students as well as professionals. In fact, still, public speaking is feared more than death by most people.", fa: "اگر در حال ارائه دادن یا صحبت در جمع هستید، این می‌تواند برای بسیاری از دانشجویان و همچنین متخصصان بسیار پراسترس باشد. در واقع، هنوز هم صحبت در جمع برای بیشتر مردم ترسناک‌تر از مرگ است." },
+          { en: "Then there's the financial stress of being in school, not only, uh, not having a lot of money to spend on things that you want to do, fun activities...", fa: "سپس استرس مالی تحصیل وجود دارد، نه تنها نداشتن پول زیاد برای خرج کردن روی چیزهایی که می‌خواهید انجام دهید (فعالیت‌های سرگرم‌کننده)..." },
+          { en: "...but what awaits you when you graduate, which for many, uh, students is a lot of financial, uh, stress and loans to repay.", fa: "...بلکه آنچه پس از فارغ‌التحصیلی در انتظار شماست، که برای بسیاری از دانشجویان به معنای استرس مالی زیاد و وام‌هایی است که باید بازپرداخت شوند." },
+          { en: "So being a student—great fun, and also can provide a lot of—great stress.", fa: "بنابراین دانشجو بودن—بسیار سرگرم‌کننده، و همچنین می‌تواند استرس زیادی را به همراه داشته باشد." },
+          { speaker: true, en: "I: You set up Stressbusters as an anti-stress program for students. Can you tell us something about it and how it works?", fa: "مصاحبه‌کننده: شما برنامه \"استرس‌باسترز\" (استرس‌شکن‌ها) را به عنوان یک برنامه ضد استرس برای دانشجویان راه‌اندازی کردید. می‌توانید کمی در مورد آن و نحوه کارکردش برای ما بگویید؟" },
+          { en: "J: We train teams of students to provide five-minute free back rubs at events all over campus, all year long...", fa: "جردن: ما تیم‌هایی از دانشجویان را آموزش می‌دهیم تا در رویدادهای سراسر محوطه دانشگاه، در طول سال، ماساژ پشت رایگان پنج دقیقه‌ای ارائه دهند..." },
+          { en: "...and people on campus come to the events, and not only do they get an amazing stress-relieving back rub...", fa: "...و افراد در دانشگاه به این رویدادها می‌آیند، و نه تنها یک ماساژ پشت شگفت‌انگیز کاهش‌دهنده استرس دریافت می‌کنند..." },
+          { en: "...but they also learn about other stress reduction and wellness resources on campus that we train our students to provide.", fa: "...بلکه در مورد سایر منابع کاهش استرس و سلامت در دانشگاه که ما دانشجویانمان را برای ارائه آن‌ها آموزش داده‌ایم، یاد می‌گیرند." },
+          { en: "And we have seen incredible reductions in feelings of stress, tension, anxiety, lowering of feelings of being overwhelmed, from before someone has the Stressbusters experience to after.", fa: "و ما کاهش باورنکردنی در احساس استرس، تنش، اضطراب و کاهش احساس غرق شدن (تحت فشار بیش از حد بودن) را از قبل از اینکه کسی تجربه استرس‌باسترز را داشته باشد تا بعد از آن، مشاهده کرده‌ایم." },
+          { en: "We also find students telling us that they're better able to cope with their stressors...", fa: "همچنین متوجه می‌شویم که دانشجویان به ما می‌گویند که بهتر می‌توانند با استرس‌زاهای خود کنار بیایند..." },
+          { en: "...and they're better able to complete the tasks that they have at hand after they have one of our Stressbusters experiences.", fa: "...و بهتر می‌توانند وظایفی را که در دست دارند پس از داشتن یکی از تجربیات استرس‌باسترز ما به پایان برسانند." }
+        ]
+      };
+
+      // ============================================================
+      // WORDS (for vocabulary sections)
+      // ============================================================
       const words = rawData.map((item, index) => ({
         ...item,
         id: index,
@@ -555,6 +724,7 @@
       // ============================================================
       const sectionsView = document.getElementById('sectionsView');
       const wordsView = document.getElementById('wordsView');
+      const textView = document.getElementById('textView');
       const sectionsGrid = document.getElementById('sectionsGrid');
       const grid = document.getElementById('wordGrid');
       const searchInput = document.getElementById('searchInput');
@@ -562,7 +732,10 @@
       const countInfo = document.getElementById('countInfo');
       const filterBtns = document.querySelectorAll('.filter-btn');
       const backBtn = document.getElementById('backBtn');
+      const backBtnText = document.getElementById('backBtnText');
       const currentSectionTitle = document.getElementById('currentSectionTitle');
+      const currentTextTitle = document.getElementById('currentTextTitle');
+      const textContent = document.getElementById('textContent');
 
       let currentSection = null;
       let currentFilter = 'all';
@@ -578,11 +751,18 @@
       }
 
       function refreshSections() {
-        allSections = [...new Set(words.map(w => w.section))].sort();
+        const vocabSections = [...new Set(words.map(w => w.section))];
+        const textSecs = Object.keys(textSections);
+        // ترتیب: اول بخش‌های ترجمه، بعد واژگان
+        allSections = [...textSecs, ...vocabSections.sort()];
       }
 
       function updateTotalCount() {
         totalCountSpan.textContent = toPersianNumber(words.length) + ' کلمه';
+      }
+
+      function isTextSection(name) {
+        return name in textSections;
       }
 
       // ============================================================
@@ -601,14 +781,24 @@
 
         let html = '';
         allSections.forEach(sec => {
-          const count = words.filter(w => w.section === sec).length;
+          const isText = isTextSection(sec);
+          let count, metaLabel, iconClass;
+          if (isText) {
+            count = textSections[sec].length;
+            metaLabel = `${toPersianNumber(count)} جمله`;
+            iconClass = 'fa-file-lines';
+          } else {
+            count = words.filter(w => w.section === sec).length;
+            metaLabel = `${toPersianNumber(count)} کلمه`;
+            iconClass = 'fa-folder';
+          }
           html += `
-            <div class="section-card" data-section="${sec}">
-              <div class="section-card-icon"><i class="fas fa-folder"></i></div>
+            <div class="section-card ${isText ? 'type-text' : ''}" data-section="${sec}">
+              <div class="section-card-icon"><i class="fas ${iconClass}"></i></div>
               <div class="section-card-title">${sec}</div>
               <div class="section-card-meta">
-                <i class="fas fa-book"></i>
-                <span>${toPersianNumber(count)} کلمه</span>
+                <i class="fas ${isText ? 'fa-align-right' : 'fa-book'}"></i>
+                <span>${metaLabel}</span>
               </div>
               <i class="fas fa-arrow-left section-card-arrow"></i>
             </div>
@@ -626,10 +816,20 @@
       // ============================================================
       function openSection(sectionName) {
         currentSection = sectionName;
+        sectionsView.style.display = 'none';
+
+        if (isTextSection(sectionName)) {
+          openTextView(sectionName);
+        } else {
+          openWordsView(sectionName);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openWordsView(sectionName) {
         currentFilter = 'all';
         searchQuery = '';
         searchInput.value = '';
-
         filterBtns.forEach(b => b.classList.remove('active'));
         document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
 
@@ -639,27 +839,49 @@
           <span class="count-pill">${toPersianNumber(count)} کلمه</span>
         `;
 
-        sectionsView.style.display = 'none';
+        textView.classList.remove('active');
         wordsView.classList.add('active');
-
         renderWords();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openTextView(sectionName) {
+        const data = textSections[sectionName];
+        currentTextTitle.innerHTML = `
+          <i class="fas fa-file-lines"></i> ${sectionName}
+          <span class="count-pill">${toPersianNumber(data.length)} جمله</span>
+        `;
+
+        let html = '';
+        data.forEach(line => {
+          html += `
+            <div class="text-line ${line.speaker ? 'speaker' : ''}">
+              <div class="en">${line.en}</div>
+              <div class="fa">${line.fa}</div>
+            </div>
+          `;
+        });
+        textContent.innerHTML = html;
+
+        wordsView.classList.remove('active');
+        textView.classList.add('active');
       }
 
       function closeSection() {
         currentSection = null;
         wordsView.classList.remove('active');
+        textView.classList.remove('active');
         sectionsView.style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       backBtn.addEventListener('click', closeSection);
+      backBtnText.addEventListener('click', closeSection);
 
       // ============================================================
       // RENDER WORDS
       // ============================================================
       function renderWords() {
-        if (!currentSection) return;
+        if (!currentSection || isTextSection(currentSection)) return;
 
         let filtered = words.filter(w => w.section === currentSection);
 
@@ -769,7 +991,7 @@
         refreshSections();
         updateTotalCount();
         renderSectionsHome();
-        if (currentSection) renderWords();
+        if (currentSection && !isTextSection(currentSection)) renderWords();
       };
 
       // ============================================================
@@ -781,8 +1003,12 @@
 
       console.log('✅ آرشیو آماده است — بخش‌ها:');
       allSections.forEach(s => {
-        const c = words.filter(w => w.section === s).length;
-        console.log(`   📁 ${s} — ${c} کلمه`);
+        if (isTextSection(s)) {
+          console.log(`   📄 ${s} — ${textSections[s].length} جمله (ترجمه)`);
+        } else {
+          const c = words.filter(w => w.section === s).length;
+          console.log(`   📁 ${s} — ${c} کلمه`);
+        }
       });
     })();
   </script>
