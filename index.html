@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +29,60 @@
       display: flex; align-items: center; gap: 0.5rem;
     }
     .badge i { font-size: 0.8rem; color: #8b8bff; }
-    .sections-view { display: block; animation: fadeIn 0.3s ease; }
+
+    /* ===== نمای انتخاب سطح ===== */
+    .levels-view { display: block; animation: fadeIn 0.3s ease; }
+    .levels-view h2 {
+      font-weight: 500; font-size: 1.3rem; color: #c0c0e0; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .levels-view h2 i { color: #8b8bff; }
+    .levels-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; max-width: 900px; margin: 0 auto;
+    }
+    .level-card {
+      background: linear-gradient(145deg, #13131d, #0e0e16);
+      border: 1px solid #26263a; border-radius: 28px; padding: 2.2rem 1.8rem;
+      cursor: pointer; transition: all 0.25s ease; display: flex; flex-direction: column;
+      gap: 0.9rem; position: relative; overflow: hidden; align-items: center; text-align: center;
+      box-shadow: 0 10px 25px -12px rgba(0,0,0,0.6);
+    }
+    .level-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #6b6bff, #8b8bff, #6b6bff);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .level-card:hover {
+      border-color: #4a4a7a; transform: translateY(-5px);
+      box-shadow: 0 20px 35px -15px #000, 0 0 0 1px rgba(107,107,255,0.25);
+    }
+    .level-card:hover::before { opacity: 1; }
+    .level-icon {
+      width: 72px; height: 72px; border-radius: 22px;
+      background: linear-gradient(135deg, #2a2a5a, #1f1f40);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #8b8bff; border: 1px solid #3a3a60;
+    }
+    .level-card.new-level .level-icon {
+      background: linear-gradient(135deg, #5a3a2a, #40291f);
+      color: #ffb86b; border-color: #70503a;
+    }
+    .level-card.new-level::before {
+      background: linear-gradient(90deg, #ffb86b, #ffd28b, #ffb86b);
+    }
+    .level-card.new-level:hover { border-color: #7a5a3a; }
+    .level-title { font-size: 1.5rem; font-weight: 700; color: #fff; }
+    .level-sub { font-size: 0.9rem; color: #ffb86b; font-weight: 500; margin-top: -0.4rem; }
+    .level-meta {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;
+      color: #8b8bac; margin-top: 0.3rem;
+    }
+    .level-meta i { color: #8b8bff; font-size: 0.8rem; }
+    .level-card.new-level .level-meta i { color: #ffb86b; }
+
+    /* ===== نمای بخش‌ها ===== */
+    .sections-view { display: none; animation: fadeIn 0.3s ease; }
     .sections-view h2 {
       font-weight: 500; font-size: 1.3rem; color: #c0c0e0; margin-bottom: 1.5rem;
       display: flex; align-items: center; gap: 0.6rem;
@@ -76,6 +129,8 @@
       font-size: 0.9rem; transition: all 0.25s;
     }
     .section-card:hover .section-card-arrow { color: #8b8bff; transform: translateX(-4px); }
+
+    /* ===== نمای کلمات ===== */
     .words-view { display: none; animation: fadeIn 0.3s ease; }
     .words-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -106,13 +161,14 @@
     }
     .search-wrapper { flex: 1 1 300px; position: relative; }
     .search-wrapper i {
-      position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%);
+      position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%);
       color: #6b6b85; font-size: 1rem; pointer-events: none;
     }
     #searchInput {
-      width: 100%; padding: 0.9rem 1rem 0.9rem 3rem; background: #13131c;
+      width: 100%; padding: 0.9rem 3rem 0.9rem 1rem; background: #13131c;
       border: 1px solid #262632; border-radius: 60px; color: #f0f0f8; font-size: 1rem;
       outline: none; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      font-family: inherit;
     }
     #searchInput::placeholder { color: #5a5a72; font-weight: 300; letter-spacing: 0.3px; }
     #searchInput:focus { border-color: #6b6bff; background: #0f0f18; box-shadow: 0 0 0 3px rgba(107,107,255,0.15); }
@@ -144,7 +200,7 @@
     }
     .word-title {
       font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em;
-      color: #fff; line-height: 1.2; word-break: break-word;
+      color: #fff; line-height: 1.2; word-break: break-word; direction: ltr;
     }
     .word-fa {
       font-size: 1rem; color: #b0b0ff; background: #1a1a2a; padding: 0.3rem 0.9rem;
@@ -159,17 +215,17 @@
     }
     .word-synonyms strong {
       color: #7d7daa; font-weight: 500; font-size: 0.75rem;
-      text-transform: uppercase; letter-spacing: 0.3px; margin-right: 0.3rem;
+      text-transform: uppercase; letter-spacing: 0.3px; margin-left: 0.3rem;
     }
     .synonym-tag {
       background: #1b1b28; padding: 0.1rem 0.5rem; border-radius: 30px;
-      font-size: 0.75rem; color: #c6c6e8; border: 1px solid #2e2e40;
+      font-size: 0.75rem; color: #c6c6e8; border: 1px solid #2e2e40; direction: ltr;
     }
     .word-def {
       font-size: 0.9rem; color: #b6b6d6; line-height: 1.55; margin-top: 0.25rem;
-      padding-top: 0.5rem; border-top: 1px dashed #272735; flex: 1;
+      padding-top: 0.5rem; border-top: 1px dashed #272735; flex: 1; direction: ltr; text-align: left;
     }
-    .word-def i { color: #6b6b9a; margin-right: 0.3rem; font-size: 0.75rem; }
+    .word-def i { color: #6b6b9a; margin-left: 0.3rem; font-size: 0.75rem; }
     .card-footer {
       display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap;
       margin-top: 0.9rem; font-size: 0.7rem; color: #4e4e6a; gap: 0.6rem;
@@ -180,72 +236,43 @@
       background: #0d0d14; border-radius: 40px; border: 1px dashed #2a2a38;
       color: #6b6b8a; font-size: 1.2rem;
     }
-    .empty-state i { font-size: 3rem; margin-bottom: 1rem; color: #3a3a55; }
+    .empty-state i { font-size: 3rem; margin-bottom: 1rem; color: #3a3a55; display: block; }
     .word-count-info {
       text-align: center; font-size: 0.8rem; color: #4e4e6e;
       margin: 1.2rem 0 0.5rem; letter-spacing: 0.4px;
     }
-    /* ===== TEXT VIEW (for translation sections) ===== */
-    .text-view {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
+
+    /* ===== نمای متن ===== */
+    .text-view { display: none; animation: fadeIn 0.3s ease; }
     .text-view.active { display: block; }
     .text-content {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
+      max-width: 1000px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1.2rem;
     }
     .text-line {
-      background: #111118;
-      border: 1px solid #23232f;
-      border-radius: 18px;
-      padding: 1.2rem 1.4rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+      background: #111118; border: 1px solid #23232f; border-radius: 18px;
+      padding: 1.2rem 1.4rem; transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 0.6rem;
     }
     .text-line:hover {
       border-color: #3d3d60;
       box-shadow: 0 10px 20px -12px #000, 0 0 0 1px rgba(107,107,255,0.1);
     }
-    .text-line .en {
-      color: #e8e8f8;
-      font-size: 1rem;
-      line-height: 1.6;
-      direction: ltr;
-      text-align: left;
-    }
+    .text-line .en { color: #e8e8f8; font-size: 1rem; line-height: 1.6; direction: ltr; text-align: left; }
     .text-line .fa {
-      color: #b0b0ff;
-      font-size: 0.95rem;
-      line-height: 1.75;
-      direction: rtl;
-      text-align: right;
+      color: #b0b0ff; font-size: 0.95rem; line-height: 1.75; direction: rtl; text-align: right;
       font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-      padding-top: 0.5rem;
-      border-top: 1px dashed #2a2a3a;
+      padding-top: 0.5rem; border-top: 1px dashed #2a2a3a;
     }
-    .text-line.speaker {
-      background: linear-gradient(145deg, #15151f, #101018);
-      border-color: #2f2f4a;
-    }
-    .text-line.speaker .en {
-      color: #8b8bff;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .text-line.speaker .fa {
-      color: #a0a0e0;
-      font-weight: 600;
-    }
+    .text-line.speaker { background: linear-gradient(145deg, #15151f, #101018); border-color: #2f2f4a; }
+    .text-line.speaker .en { color: #8b8bff; font-weight: 600; font-size: 0.9rem; }
+    .text-line.speaker .fa { color: #a0a0e0; font-weight: 600; }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0a0a0f; }
     ::-webkit-scrollbar-thumb { background: #2b2b3a; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f5a; }
+
     @media (max-width: 700px) {
       body { padding: 1rem; }
       .archive-header h1 { font-size: 1.4rem; }
@@ -253,6 +280,8 @@
       .word-title { font-size: 1.3rem; }
       .word-fa { font-size: 0.8rem; padding: 0.2rem 0.7rem; }
       .section-card { padding: 1.5rem 1.2rem; }
+      .level-card { padding: 1.6rem 1.2rem; }
+      .level-title { font-size: 1.25rem; }
       .text-line { padding: 1rem; }
       .text-line .en { font-size: 0.92rem; }
       .text-line .fa { font-size: 0.88rem; }
@@ -267,20 +296,45 @@
   <div class="archive-container">
     <header class="archive-header">
       <h1>
-        <i class="fas fa-archive"></i> 
-        آرشیو واژگان | <span style="font-weight: 300; font-size: 1rem; color: #a0a0c0; margin-right: 0.5rem;">Forgiven & Beyond</span>
+        <i class="fas fa-archive"></i>
+        آرشیو واژگان | <span style="font-weight: 300; font-size: 1rem; color: #a0a0c0;">Forgiven &amp; Beyond</span>
       </h1>
       <div class="badge">
         <i class="fas fa-database"></i> <span id="totalCount">۰ کلمه</span>
       </div>
     </header>
 
+    <!-- ===== سطح ۱: انتخاب ترم ===== -->
+    <div class="levels-view" id="levelsView">
+      <h2><i class="fas fa-graduation-cap"></i> ترم را انتخاب کنید</h2>
+      <div class="levels-grid">
+        <div class="level-card" data-level="old">
+          <div class="level-icon"><i class="fas fa-history"></i></div>
+          <div class="level-title">ترم قبلی</div>
+          <div class="level-meta"><i class="fas fa-layer-group"></i> <span id="oldCount">۰ کلمه</span></div>
+        </div>
+        <div class="level-card new-level" data-level="new">
+          <div class="level-icon"><i class="fas fa-sparkles"></i></div>
+          <div class="level-title">ترم جدید</div>
+          <div class="level-sub">آقای شفیعی</div>
+          <div class="level-meta"><i class="fas fa-layer-group"></i> <span id="newCount">۰ کلمه</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== سطح ۲: انتخاب بخش ===== -->
     <div class="sections-view" id="sectionsView">
+      <div class="back-bar">
+        <button class="back-btn" id="backBtnLevels">
+          <i class="fas fa-arrow-right"></i> بازگشت به انتخاب ترم
+        </button>
+        <div class="current-section-title" id="currentLevelTitle"></div>
+      </div>
       <h2><i class="fas fa-folder-open"></i> بخش‌ها را انتخاب کنید</h2>
       <div class="sections-grid" id="sectionsGrid"></div>
     </div>
 
-    <!-- WORD LIST VIEW -->
+    <!-- ===== سطح ۳: نمایش کلمات ===== -->
     <div class="words-view" id="wordsView">
       <div class="back-bar">
         <button class="back-btn" id="backBtn">
@@ -303,7 +357,7 @@
       <div class="word-count-info" id="countInfo"></div>
     </div>
 
-    <!-- TEXT VIEW (translation sections) -->
+    <!-- ===== نمای متن ===== -->
     <div class="text-view" id="textView">
       <div class="back-bar">
         <button class="back-btn" id="backBtnText">
@@ -318,6 +372,16 @@
   <script>
     (function() {
       // ============================================================
+      // LEVELS
+      // ============================================================
+      const LEVEL_OLD = "old";
+      const LEVEL_NEW = "new";
+      const LEVEL_LABELS = {
+        [LEVEL_OLD]: "ترم قبلی",
+        [LEVEL_NEW]: "ترم جدید (آقای شفیعی)"
+      };
+
+      // ============================================================
       // SECTION NAMES
       // ============================================================
       const SEC_COLLOQUIAL = "Colloquial English 4 & 5";
@@ -327,14 +391,101 @@
       const SEC_P48_49 = "Pages 48-49";
       const SEC_P50_51 = "Pages 50-51";
       const SEC_P52_53 = "Pages 52-53";
-      const SEC_TRANS_521 = "ترجمه انگلیسی به فارسی listening 5.21";
-      const SEC_TRANS_522 = "ترجمه انگلیسی به فارسی listening 5.22";
-      const SEC_TRANS_523 = "ترجمه انگلیسی به فارسی listening 5.23";
+      const SEC_ICHECKER_53 = "I Checker 5.3";
+      const SEC_ICHECKER_55 = "I Checker 5.5";
+      const SEC_LISTEN_51 = "Listening 5.1";
+      const SEC_LISTEN_52 = "Listening 5.2";
+      const SEC_LISTEN_513 = "Listening 5.13";
+      const SEC_LISTEN_514 = "Listening 5.14";
+      const SEC_LISTEN_515 = "Listening 5.15";
+      const SEC_LISTEN_516 = "Listening 5.16";
+      const SEC_LISTEN_525 = "Listening 5.25";
+      const SEC_TRANS_521 = "ترجمه 5.21";
+      const SEC_TRANS_522 = "ترجمه 5.22";
+      const SEC_TRANS_523 = "ترجمه 5.23";
+
+      // بخش جدید ترم جدید
+      const SEC_REVIEW_65 = "Review and Check 65";
+const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
+      // ============================================================
+      // تعریف بخش‌ها (با سطح و نوع)
+      // ============================================================
+      const sections = [
+        // --- ترم قبلی: کلمات ---
+        { id: SEC_COLLOQUIAL, level: LEVEL_OLD, type: "words", icon: "fa-comments" },
+        { id: SEC_WORKBOOK_5A, level: LEVEL_OLD, type: "words", icon: "fa-book" },
+        { id: SEC_WORKBOOK_5B, level: LEVEL_OLD, type: "words", icon: "fa-book-open" },
+        { id: SEC_P46_47, level: LEVEL_OLD, type: "words", icon: "fa-file-alt" },
+        { id: SEC_P48_49, level: LEVEL_OLD, type: "words", icon: "fa-file-alt" },
+        { id: SEC_P50_51, level: LEVEL_OLD, type: "words", icon: "fa-file-alt" },
+        { id: SEC_P52_53, level: LEVEL_OLD, type: "words", icon: "fa-file-alt" },
+        { id: SEC_ICHECKER_53, level: LEVEL_OLD, type: "words", icon: "fa-check-circle" },
+        { id: SEC_ICHECKER_55, level: LEVEL_OLD, type: "words", icon: "fa-check-circle" },
+        { id: SEC_LISTEN_51, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_52, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_513, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_514, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_515, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_516, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        { id: SEC_LISTEN_525, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
+        // --- ترم قبلی: متن ---
+        { id: SEC_TRANS_521, level: LEVEL_OLD, type: "text", icon: "fa-language" },
+        { id: SEC_TRANS_522, level: LEVEL_OLD, type: "text", icon: "fa-language" },
+        { id: SEC_TRANS_523, level: LEVEL_OLD, type: "text", icon: "fa-language" },
+       // --- ترم جدید ---
+{ id: SEC_REVIEW_65, level: LEVEL_NEW, type: "words", icon: "fa-star" },
+{ id: SEC_TEXT_SCHOOL_PRINCIPAL, level: LEVEL_NEW, type: "text", icon: "fa-language" }
 
       // ============================================================
-      // VOCABULARY DATA
+      // داده‌های بخش Review and Check 65 (ترم جدید)
       // ============================================================
-      const rawData = [
+      const REVIEW_65_WORDS = [
+  { word: "Principal", fa: "مدیر مدرسه، سرپرست", syn: "head, headmaster, director, chief", def: "The person in charge of a school or organization." },
+  { word: "Education", fa: "آموزش، تحصیلات", syn: "schooling, teaching, instruction, learning", def: "The process of receiving or giving systematic instruction." },
+  { word: "Transformed", fa: "دگرگون کرد، متحول کرد", syn: "changed, converted, altered, revolutionized", def: "Changed completely in form, appearance, or nature." },
+  { word: "Academic", fa: "علمی، دانشگاهی؛ اهل درس", syn: "scholarly, educational, intellectual, studious", def: "Relating to education or scholarship; good at studying." },
+  { word: "Plodder", fa: "آدم کند و پرتلاش، زحمتکش بی‌استعداد", syn: "slow worker, hard trier, slogger", def: "A person who works slowly and steadily but without brilliance." },
+  { word: "Fixed period", fa: "دوره ثابت، مدت معین", syn: "set time, fixed term, limited period", def: "A specific and unchangeable length of time." },
+  { word: "Essential", fa: "ضروری، اساسی", syn: "necessary, vital, crucial, fundamental", def: "Absolutely necessary; extremely important." },
+  { word: "Every single one of them", fa: "هر یک از آن‌ها، تک‌تک آن‌ها", syn: "each one, all of them, every last one", def: "Used to emphasize every individual in a group." },
+  { word: "Responsible", fa: "مسئول، پاسخگو", syn: "accountable, liable, in charge, dependable", def: "Having a duty to deal with something; being the cause of something." },
+  { word: "Situations", fa: "موقعیت‌ها، وضعیت‌ها", syn: "circumstances, conditions, cases, scenarios", def: "Sets of circumstances in which one finds oneself." },
+  { word: "Arise", fa: "پیش آمدن، بروز کردن، به وجود آمدن", syn: "occur, emerge, appear, come up", def: "To come into being or emerge, especially of a problem." },
+  { word: "Be it with antisocial behavior", fa: "خواه مربوط به رفتار ضداجتماعی باشد", syn: "whether it involves antisocial behavior, including antisocial conduct", def: "Used to introduce examples, including antisocial behavior." },
+  { word: "Turning up", fa: "ظاهر شدن، حاضر شدن", syn: "arriving, appearing, showing up", def: "Arriving or appearing unexpectedly." },
+  { word: "Policy", fa: "سیاست، خط‌مشی، رویه", syn: "rule, guideline, procedure, protocol", def: "A course or principle of action adopted by an organization." },
+  { word: "Remaining", fa: "ماندن، باقی ماندن", syn: "staying, continuing, lingering", def: "Continuing to exist or stay in a particular state." },
+  { word: "Non-confrontational", fa: "غیرتقابلی، بدون درگیری", syn: "peaceful, non-aggressive, conciliatory, calm", def: "Avoiding confrontation or conflict." },
+  { word: "Shout", fa: "فریاد زدن، داد زدن", syn: "yell, scream, holler, cry out", def: "To say something very loudly." },
+  { word: "Visible", fa: "قابل مشاهده، در دیدرس", syn: "noticeable, seeable, apparent, observable", def: "Able to be seen or noticed." },
+  { word: "Niggling", fa: "آزاردهنده، مدام فکر را مشغول کردن", syn: "bothering, worrying, nagging, troubling", def: "Causing slight but persistent annoyance or worry." },
+  { word: "Fester", fa: "چرک کردن، بدتر شدن (مشکل/احساس)", syn: "worsen, intensify, rot, inflame", def: "To become worse over time, especially of a problem or feeling." },
+  { word: "Solution", fa: "راه‌حل، حل", syn: "answer, remedy, resolution, fix", def: "A means of solving a problem or dealing with a difficult situation." },
+  { word: "Wrestling coach", fa: "مربی کشتی", syn: "wrestling trainer, wrestling instructor", def: "A person who trains wrestlers." },
+  { word: "My heart is usually racing pretty fast", fa: "قلبم معمولاً خیلی تند می‌زند", syn: "my heart beats fast, my heart pounds rapidly", def: "My heart beats very quickly, usually from excitement or nerves." },
+  { word: "Referee", fa: "داور", syn: "umpire, judge, arbiter", def: "An official who watches a game or match closely to enforce the rules." },
+  { word: "Constantly", fa: "به‌طور مداوم، دائم", syn: "continuously, continually, persistently", def: "Continuously over a period of time." },
+  { word: "Junior", fa: "جوان‌تر، پایین‌رتبه‌تر (در ورزش/مدرسه)", syn: "younger, lower-level, subordinate", def: "Of a lower rank or younger age, especially in sports or school." },
+  { word: "Varsity", fa: "تیم اصلی دانشگاه/مدرسه", syn: "first team, senior team, main team", def: "The main team representing a university or school." },
+  { word: "Resting", fa: "استراحت کردن، تکیه دادن", syn: "reposing, relaxing, leaning, lying", def: "Relaxing or being supported by something." },
+  { word: "Schoolwork", fa: "تکالیف مدرسه، کار درسی", syn: "homework, assignments, coursework", def: "Work done for school, especially homework." },
+  { word: "Schedules", fa: "برنامه‌ها، زمان‌بندی‌ها", syn: "timetables, plans, agendas, calendars", def: "Plans for carrying out a process or procedure." },
+  { word: "Dentist", fa: "دندان‌پزشک", syn: "dental doctor, orthodontist", def: "A person qualified to treat the teeth and gums." },
+  { word: "Go with the flow", fa: "همراه جریان شدن، با شرایط کنار آمدن", syn: "adapt, accept the situation, be flexible", def: "To be relaxed and accept a situation rather than trying to control it." },
+  { word: "Surrounded", fa: "احاطه شده، محاصره شده", syn: "encircled, enclosed, ringed, besieged", def: "All around a particular place or thing." },
+  { word: "Showing effort", fa: "تلاش نشان دادن", syn: "making an effort, trying hard, exerting oneself", def: "Demonstrating that one is trying hard." },
+  { word: "Staying focused", fa: "متمرکز ماندن", syn: "remaining attentive, keeping concentration", def: "Continuing to pay attention to a task." },
+  { word: "Discourage", fa: "دلسرد کردن، discouraging", syn: "dishearten, demotivate, deter, put off", def: "To cause someone to lose confidence or enthusiasm." },
+  { word: "Rest up", fa: "استراحت کردن، خوب استراحت کردن", syn: "recover, relax, take a rest", def: "To rest in order to recover from effort or injury." },
+  { word: "Season-ending", fa: "پایان‌دهنده فصل (مسابقات)", syn: "end-of-season, season-final, concluding the season", def: "Causing the end of a sports season, especially due to injury." },
+  { word: "Attitude", fa: "نگرش، طرز فکر", syn: "mindset, outlook, disposition, approach", def: "A settled way of thinking or feeling about something." },
+  { word: "I can handle anything", fa: "می‌توانم از عهده هر چیزی برآیم", syn: "I can deal with anything, I can manage everything", def: "I am capable of dealing with any situation." }
+];
+
+      // ============================================================
+      // VOCABULARY DATA (ترم قبلی) — همان داده‌های قبلی
+      // ============================================================
+      const rawDataOld = [
         // ==================== Colloquial English 4 & 5 ====================
         { word: "Forgiven", fa: "بخشیده‌شده", syn: "pardoned, excused, absolved, forgiven", def: "Having been pardoned or excused for a mistake or wrongdoing.", section: SEC_COLLOQUIAL },
         { word: "Turned up", fa: "ظاهر شد، حاضر شد؛ بالا بردن (صدا/دما)", syn: "arrived, appeared, showed up, increased", def: "Arrived or appeared at a place; also to increase the level of something.", section: SEC_COLLOQUIAL },
@@ -622,11 +773,203 @@
         { word: "Embroider", fa: "گلدوزی کردن", syn: "stitch, decorate, sew, embellish", def: "To decorate fabric with needlework.", section: SEC_P52_53 },
         { word: "Sari", fa: "ساری (لباس سنتی هندی)", syn: "traditional Indian dress, saree", def: "A traditional garment worn by women in South Asia.", section: SEC_P52_53 },
         { word: "Amass", fa: "جمع کردن، انباشتن", syn: "accumulate, gather, collect, hoard", def: "To gather together or accumulate a large amount.", section: SEC_P52_53 },
-        { word: "Middleman", fa: "واسطه، دلال", syn: "intermediary, broker, go-between, agent", def: "A person who buys from producers and sells to retailers.", section: SEC_P52_53 }
+        { word: "Middleman", fa: "واسطه، دلال", syn: "intermediary, broker, go-between, agent", def: "A person who buys from producers and sells to retailers.", section: SEC_P52_53 },
+
+        // ==================== I Checker 5.3 ====================
+        { word: "Time flies", fa: "زمان به سرعت می‌گذرد", syn: "time passes quickly, time goes by fast", def: "Used to say that time passes very quickly.", section: SEC_ICHECKER_53 },
+        { word: "Seemed", fa: "به نظر می‌رسید", syn: "appeared, looked, gave the impression", def: "Past tense of seem; gave the impression of being.", section: SEC_ICHECKER_53 },
+        { word: "Crawl by", fa: "به کندی گذشتن (زمان)", syn: "pass slowly, drag on, go by slowly", def: "To pass very slowly, especially of time.", section: SEC_ICHECKER_53 },
+        { word: "Whirl", fa: "گرداب، چرخش؛ چرخیدن", syn: "spin, swirl, rotate, turmoil", def: "To move rapidly in a circle; a state of confusion or busy activity.", section: SEC_ICHECKER_53 },
+        { word: "Neuroscientist", fa: "عصب‌شناس", syn: "brain scientist, neurologist", def: "A scientist who studies the nervous system and brain.", section: SEC_ICHECKER_53 },
+        { word: "Published", fa: "منتشر شده", syn: "issued, printed, released, publicized", def: "Made available to the public in print or online.", section: SEC_ICHECKER_53 },
+        { word: "Phenomenon", fa: "پدیده", syn: "occurrence, event, fact, happening", def: "A fact or situation that is observed to exist or happen.", section: SEC_ICHECKER_53 },
+        { word: "Expert", fa: "متخصص، کارشناس", syn: "specialist, authority, professional", def: "A person with comprehensive knowledge of a particular field.", section: SEC_ICHECKER_53 },
+        { word: "Theory", fa: "نظریه", syn: "hypothesis, concept, idea, thesis", def: "A system of ideas intended to explain something.", section: SEC_ICHECKER_53 },
+        { word: "Perceive", fa: "ادراک کردن، درک کردن", syn: "notice, sense, recognize, observe", def: "To become aware of or understand something.", section: SEC_ICHECKER_53 },
+        { word: "Essentially", fa: "اساساً، در اصل", syn: "fundamentally, basically, in essence", def: "In essence; fundamentally.", section: SEC_ICHECKER_53 },
+        { word: "Organize", fa: "سازمان دادن، مرتب کردن", syn: "arrange, structure, coordinate, order", def: "To arrange or put into a structured order.", section: SEC_ICHECKER_53 },
+        { word: "Receive", fa: "دریافت کردن", syn: "get, obtain, accept, take in", def: "To be given or paid something.", section: SEC_ICHECKER_53 },
+        { word: "Process it", fa: "آن را پردازش کردن", syn: "handle it, deal with it, work it through", def: "To deal with or handle information or a situation.", section: SEC_ICHECKER_53 },
+        { word: "Conversely", fa: "برعکس، در مقابل", syn: "on the contrary, inversely, oppositely", def: "In the opposite way or manner.", section: SEC_ICHECKER_53 },
+        { word: "Perception", fa: "ادراک، برداشت", syn: "awareness, understanding, view, impression", def: "The ability to see, hear, or become aware through the senses.", section: SEC_ICHECKER_53 },
+        { word: "Brand", fa: "برند، نشان تجاری", syn: "trademark, label, make, logo", def: "A type of product made by a particular company.", section: SEC_ICHECKER_53 },
+        { word: "Constantly", fa: "به‌طور مداوم، دائم", syn: "continuously, continually, persistently", def: "Continuously over a period of time.", section: SEC_ICHECKER_53 },
+        { word: "Courses", fa: "دوره‌ها، درس‌ها", syn: "classes, lessons, programs, studies", def: "Series of lessons or lectures on a particular subject.", section: SEC_ICHECKER_53 },
+        { word: "Environment", fa: "محیط، محیط زیست", syn: "surroundings, setting, habitat, atmosphere", def: "The surroundings or conditions in which someone operates.", section: SEC_ICHECKER_53 },
+        { word: "Mass of information", fa: "انبوهی از اطلاعات", syn: "huge amount of information, wealth of data", def: "A very large amount of information.", section: SEC_ICHECKER_53 },
+        { word: "Rushing", fa: "شتاب کردن، عجله کردن", syn: "hurrying, dashing, speeding, racing", def: "Moving or doing something with urgent haste.", section: SEC_ICHECKER_53 },
+        { word: "Texture", fa: "بافت، ساختار", syn: "feel, consistency, grain, surface", def: "The feel or appearance of a surface or substance.", section: SEC_ICHECKER_53 },
+        { word: "Suppose", fa: "فرض کردن، گمان کردن", syn: "assume, presume, imagine, believe", def: "To think or assume that something is true.", section: SEC_ICHECKER_53 },
+        { word: "Effort", fa: "تلاش، کوشش", syn: "attempt, exertion, endeavor, work", def: "A vigorous or determined attempt.", section: SEC_ICHECKER_53 },
+        { word: "Spontaneous", fa: "خودجوش، خودبه‌خود", syn: "unplanned, natural, impulsive, unforced", def: "Happening or arising without apparent external cause.", section: SEC_ICHECKER_53 },
+
+        // ==================== I Checker 5.5 ====================
+        { word: "Experimented", fa: "آزمایش کرد، تجربه کرد", syn: "tested, tried out, explored", def: "Performed a scientific procedure to make a discovery.", section: SEC_ICHECKER_55 },
+        { word: "As if", fa: "انگار که، مثل اینکه", syn: "as though, like, seemingly", def: "As would be the case if; in a way that suggests something.", section: SEC_ICHECKER_55 },
+        { word: "As though", fa: "انگار که، مثل اینکه", syn: "as if, like, seemingly", def: "As if; as would be the case if.", section: SEC_ICHECKER_55 },
+        { word: "Creeping up", fa: "بی‌سر‌و‌صدا نزدیک شدن، خزیدن بالا", syn: "sneaking up, approaching slowly, stealing up", def: "Moving slowly and quietly toward something.", section: SEC_ICHECKER_55 },
+        { word: "Thermostat", fa: "ترموستات، دماسنج تنظیم‌کننده", syn: "temperature regulator, climate control", def: "A device that automatically regulates temperature.", section: SEC_ICHECKER_55 },
+        { word: "Microwave", fa: "مایکروویو، مایکروفر", syn: "microwave oven, oven", def: "An oven that uses microwaves to cook or heat food quickly.", section: SEC_ICHECKER_55 },
+        { word: "Heat it up", fa: "آن را گرم کردن", syn: "warm it up, reheat, heat", def: "To make something warm or hot.", section: SEC_ICHECKER_55 },
+        { word: "Otherwise", fa: "در غیر این صورت، وگرنه", syn: "or else, if not, alternatively", def: "In circumstances different from those mentioned; if not.", section: SEC_ICHECKER_55 },
+        { word: "Monkey-saving", fa: "صرفه‌جویی در وقت/انرژی (عامیانه)", syn: "time-saving, effort-saving, efficient", def: "Saving effort or time in a clever or easy way (informal).", section: SEC_ICHECKER_55 },
+        { word: "Radical", fa: "بنیادین، رادیکال، اساسی", syn: "fundamental, extreme, revolutionary, drastic", def: "Affecting the fundamental nature of something; far-reaching.", section: SEC_ICHECKER_55 },
+        { word: "Cut up", fa: "تکه‌تکه کردن، خرد کردن", syn: "chop, slice, dice, divide", def: "To cut into pieces.", section: SEC_ICHECKER_55 },
+        { word: "Credit card", fa: "کارت اعتباری", syn: "bank card, charge card, plastic card", def: "A plastic card used to buy goods on credit.", section: SEC_ICHECKER_55 },
+        { word: "To some extent", fa: "تا حدی، تاحدی", syn: "partly, somewhat, to a degree", def: "Partly; to a certain degree.", section: SEC_ICHECKER_55 },
+        { word: "Bravest", fa: "شجاع‌ترین", syn: "most courageous, boldest, most fearless", def: "Superlative of brave; most courageous.", section: SEC_ICHECKER_55 },
+        { word: "Empty", fa: "خالی، تهی", syn: "vacant, blank, hollow, bare", def: "Containing nothing; not filled or occupied.", section: SEC_ICHECKER_55 },
+        { word: "Snacks on impulse", fa: "تنقلات را از روی هوس/بی‌فکر خوردن", syn: "impulse snacking, eating snacks impulsively", def: "Eating snacks spontaneously without planning.", section: SEC_ICHECKER_55 },
+
+        // ==================== Listening 5.1 ====================
+        { word: "Mindfulness", fa: "ذهن‌آگاهی، حضور ذهن", syn: "awareness, attentiveness, consciousness", def: "The quality of being conscious or aware in the present moment.", section: SEC_LISTEN_51 },
+        { word: "Enhance", fa: "افزایش دادن، بهبود بخشیدن", syn: "improve, boost, strengthen, augment", def: "To increase or improve the quality or value of something.", section: SEC_LISTEN_51 },
+        { word: "Captivating", fa: "مسحورکننده، جذاب", syn: "enchanting, fascinating, charming, engaging", def: "Capable of attracting and holding attention.", section: SEC_LISTEN_51 },
+        { word: "Unwrapping", fa: "باز کردن (بسته‌بندی)، آشکار کردن", syn: "opening, uncovering, revealing", def: "Removing the wrapping from something.", section: SEC_LISTEN_51 },
+        { word: "Flavorful", fa: "خوش‌طعم، پرطعم", syn: "tasty, delicious, savory, rich", def: "Full of flavor; having a strong, pleasant taste.", section: SEC_LISTEN_51 },
+        { word: "Organic", fa: "ارگانیک، طبیعی", syn: "natural, chemical-free, wholesome", def: "Produced without the use of chemicals or artificial substances.", section: SEC_LISTEN_51 },
+        { word: "Fair-trade", fa: "تجارت منصفانه", syn: "ethical trade, equitable trade", def: "Trade in which producers in developing countries receive fair prices.", section: SEC_LISTEN_51 },
+        { word: "Consume", fa: "مصرف کردن، خوردن", syn: "eat, use up, devour, ingest", def: "To eat, drink, or use up a resource.", section: SEC_LISTEN_51 },
+        { word: "Rarely", fa: "به‌ندرت", syn: "seldom, infrequently, hardly ever", def: "Not often; on few occasions.", section: SEC_LISTEN_51 },
+        { word: "Unwrap", fa: "باز کردن، از بسته خارج کردن", syn: "open, uncover, undo, remove wrapping", def: "To remove the wrapping from something.", section: SEC_LISTEN_51 },
+        { word: "Whole", fa: "کامل، تمام، دست‌نخورده", syn: "entire, complete, intact, full", def: "Complete; not divided or broken.", section: SEC_LISTEN_51 },
+        { word: "Unfold", fa: "باز شدن، آشکار شدن", syn: "open out, spread out, reveal, develop", def: "To open or spread out from a folded state; to reveal.", section: SEC_LISTEN_51 },
+        { word: "Notice", fa: "متوجه شدن، توجه کردن", syn: "observe, perceive, detect, recognize", def: "To become aware of something through observation.", section: SEC_LISTEN_51 },
+        { word: "Inhaling", fa: "استنشاق کردن، نفس کشیدن", syn: "breathing in, sniffing, drawing in", def: "Drawing air or scent into the lungs.", section: SEC_LISTEN_51 },
+        { word: "Aroma", fa: "عطر، رایحه", syn: "fragrance, scent, smell, perfume", def: "A pleasant, distinctive smell.", section: SEC_LISTEN_51 },
+        { word: "Letting it sweep over", fa: "اجازه دادن که بر تو جاری شود", syn: "letting it wash over, allowing it to flow over", def: "Allowing a feeling or sensation to pass over you without resistance.", section: SEC_LISTEN_51 },
+        { word: "Piece", fa: "تکه، قطعه", syn: "bit, fragment, portion, chunk", def: "A portion or part of something.", section: SEC_LISTEN_51 },
+        { word: "Tongue", fa: "زبان", syn: "organ of taste, lingual organ", def: "The fleshy organ in the mouth used for tasting and speaking.", section: SEC_LISTEN_51 },
+        { word: "Chew", fa: "جویدن", syn: "masticate, grind, bite, crunch", def: "To bite and grind food with the teeth.", section: SEC_LISTEN_51 },
+        { word: "Gently", fa: "به‌آرامی، ملایم", syn: "softly, lightly, carefully, tenderly", def: "In a mild, careful, or tender manner.", section: SEC_LISTEN_51 },
+        { word: "Escorting", fa: "همراهی کردن، اسکورت کردن", syn: "accompanying, guiding, ushering, conducting", def: "Accompanying someone or something to guide or protect them.", section: SEC_LISTEN_51 },
+        { word: "Present", fa: "حاضر، موجود؛ ارائه دادن", syn: "current, existing, here; offer, show", def: "Being in a particular place; to show or offer something.", section: SEC_LISTEN_51 },
+        { word: "Melted", fa: "ذوب شده، آب شده", syn: "dissolved, liquefied, softened", def: "Become liquid by heat.", section: SEC_LISTEN_51 },
+        { word: "Swallowing", fa: "بلعیدن، فرو دادن", syn: "gulping, ingesting, absorbing", def: "Causing food or drink to pass down the throat.", section: SEC_LISTEN_51 },
+        { word: "Deliberately", fa: "عمداً، آگاهانه", syn: "intentionally, on purpose, consciously", def: "Consciously and intentionally; on purpose.", section: SEC_LISTEN_51 },
+        { word: "Trickle", fa: "چکیدن، جاری شدن آرام", syn: "drip, flow slowly, seep, dribble", def: "To flow in a small, slow stream.", section: SEC_LISTEN_51 },
+        { word: "Throat", fa: "گلو، حلق", syn: "gullet, pharynx, windpipe", def: "The passage from the mouth to the stomach or lungs.", section: SEC_LISTEN_51 },
+        { word: "Pace", fa: "سرعت، گام؛ با سرعت حرکت کردن", syn: "speed, rate, tempo, step", def: "The speed at which something happens; to walk back and forth.", section: SEC_LISTEN_51 },
+        { word: "Miss", fa: "از دست دادن، دلتنگی کردن", syn: "overlook, lose, long for, yearn for", def: "To fail to notice or experience something; to feel sad about absence.", section: SEC_LISTEN_51 },
+        { word: "Day-to-day", fa: "روزمره، روزانه", syn: "everyday, daily, routine, ordinary", def: "Happening on a daily basis; ordinary and routine.", section: SEC_LISTEN_51 },
+
+        // ==================== Listening 5.2 ====================
+        { word: "Stuck", fa: "گیر کرده، متوقف‌شده", syn: "trapped, jammed, caught, immobilized", def: "Unable to move or progress.", section: SEC_LISTEN_52 },
+        { word: "One line loading at a time", fa: "بارگذاری یک خط در هر لحظه", syn: "loading slowly, line-by-line loading", def: "Loading very slowly, one line at a time.", section: SEC_LISTEN_52 },
+        { word: "Pixel by pixel", fa: "پیکسل به پیکسل، ذره‌ذره", syn: "bit by bit, very slowly, gradually", def: "Very slowly, one small unit at a time.", section: SEC_LISTEN_52 },
+        { word: "Sort of", fa: "تا حدودی، یه جورایی", syn: "somewhat, kind of, rather", def: "To some extent; in a way.", section: SEC_LISTEN_52 },
+        { word: "Invariably", fa: "همیشه، به‌طور تغییرناپذیر", syn: "always, consistently, invariably, without exception", def: "In every case or on every occasion; always.", section: SEC_LISTEN_52 },
+        { word: "Pretty", fa: "خیلی، نسبتاً؛ زیبا", syn: "quite, fairly, rather; attractive", def: "To a moderately high degree; attractive.", section: SEC_LISTEN_52 },
+        { word: "Patient", fa: "صبور، بیمار", syn: "tolerant, calm, forbearing; sick person", def: "Able to accept delays without annoyance; a person receiving medical care.", section: SEC_LISTEN_52 },
+        { word: "Disregard", fa: "نادیده گرفتن، بی‌توجهی", syn: "ignore, overlook, neglect, dismiss", def: "To pay no attention to; ignore.", section: SEC_LISTEN_52 },
+        { word: "Cut in", fa: "وسط حرف پریدن، قطع کردن", syn: "interrupt, break in, butt in", def: "To interrupt a conversation or activity.", section: SEC_LISTEN_52 },
+        { word: "Appointment", fa: "قرار ملاقات، نوبت", syn: "meeting, engagement, reservation, schedule", def: "An arrangement to meet someone at a particular time.", section: SEC_LISTEN_52 },
+        { word: "Specific", fa: "مشخص، خاص", syn: "particular, precise, definite, exact", def: "Clearly defined or identified; particular.", section: SEC_LISTEN_52 },
+        { word: "Previous", fa: "قبلی، پیشین", syn: "earlier, prior, former, preceding", def: "Existing or occurring before in time or order.", section: SEC_LISTEN_52 },
+        { word: "Preening", fa: "خودآرایی کردن، بال و پر مرتب کردن", syn: "grooming, primping, tidying oneself", def: "Spending time making oneself look attractive; (of a bird) cleaning feathers.", section: SEC_LISTEN_52 },
+        { word: "Emergencies", fa: "موارد اضطراری", syn: "crises, urgent situations, critical events", def: "Serious, unexpected, and dangerous situations requiring immediate action.", section: SEC_LISTEN_52 },
+        { word: "Punctual", fa: "وقت‌شناس، سر وقت", syn: "on time, timely, prompt, exact", def: "Happening or doing something at the agreed or proper time.", section: SEC_LISTEN_52 },
+        { word: "Insane", fa: "دیوانه، مجنون", syn: "crazy, mad, deranged, lunatic", def: "In a state of mind that prevents normal perception or behavior.", section: SEC_LISTEN_52 },
+        { word: "Precise", fa: "دقیق، مشخص", syn: "exact, accurate, specific, definite", def: "Marked by exactness and accuracy.", section: SEC_LISTEN_52 },
+        { word: "Abide", fa: "تحمل کردن، پایبند بودن", syn: "tolerate, endure, comply with, obey", def: "To accept or act in accordance with; to tolerate.", section: SEC_LISTEN_52 },
+        { word: "Check-in", fa: "پذیرش، ثبت‌نام ورود", syn: "registration, arrival desk, sign-in", def: "The act of registering on arrival at a hotel, airport, etc.", section: SEC_LISTEN_52 },
+        { word: "For-ev-er", fa: "برای همیشه (با تأکید کشیده)", syn: "eternally, endlessly, for all time", def: "For all future time; eternally (emphasized).", section: SEC_LISTEN_52 },
+
+        // ==================== Listening 5.13 ====================
+        { word: "Microfinance", fa: "تأمین مالی خرد", syn: "microcredit, small-scale finance", def: "Financial services, including small loans, for low-income people.", section: SEC_LISTEN_513 },
+        { word: "Several", fa: "چندین، چندتا", syn: "multiple, a few, numerous, various", def: "More than two but not many; a number of.", section: SEC_LISTEN_513 },
+        { word: "Massive", fa: "عظیم، بسیار بزرگ", syn: "huge, enormous, immense, vast", def: "Very large in size, quantity, or extent.", section: SEC_LISTEN_513 },
+        { word: "Realization", fa: "درک، پی بردن، تحقق", syn: "awareness, understanding, recognition, achievement", def: "The act of becoming fully aware of something; the achievement of something desired.", section: SEC_LISTEN_513 },
+        { word: "Economist", fa: "اقتصاددان", syn: "financial expert, economic analyst", def: "An expert in economics.", section: SEC_LISTEN_513 },
+        { word: "Obvious", fa: "واضح، آشکار", syn: "clear, evident, apparent, plain", def: "Easily perceived or understood; clear.", section: SEC_LISTEN_513 },
+        { word: "Access", fa: "دسترسی، دسترسی داشتن", syn: "entry, admittance, availability, reach", def: "The means or opportunity to approach or enter a place.", section: SEC_LISTEN_513 },
+        { word: "Innovation", fa: "نوآوری، ابتکار", syn: "invention, novelty, creativity, breakthrough", def: "The action or process of innovating; a new method or idea.", section: SEC_LISTEN_513 },
+        { word: "Brilliant", fa: "درخشان، نابغه", syn: "excellent, outstanding, genius, superb", def: "Exceptionally clever or talented; very bright.", section: SEC_LISTEN_513 },
+        { word: "Hindsight", fa: "درک پس از واقعه، پسنگر", syn: "retrospect, afterthought, retrospective understanding", def: "Understanding of a situation only after it has happened.", section: SEC_LISTEN_513 },
+        { word: "Collateral", fa: "وثیقه، ضمانت", syn: "security, guarantee, pledge, assurance", def: "Something pledged as security for repayment of a loan.", section: SEC_LISTEN_513 },
+        { word: "Figure out", fa: "فهمیدن، سر در آوردن", syn: "understand, work out, solve, decipher", def: "To discover or understand something through reasoning.", section: SEC_LISTEN_513 },
+        { word: "Basically", fa: "اساساً، در اصل", syn: "fundamentally, essentially, in essence", def: "In the most essential respects; fundamentally.", section: SEC_LISTEN_513 },
+        { word: "Responsible", fa: "مسئول، پاسخگو", syn: "accountable, liable, in charge, dependable", def: "Having a duty to deal with something; being the cause of something.", section: SEC_LISTEN_513 },
+        { word: "Loan", fa: "وام، قرض", syn: "advance, credit, borrowing, mortgage", def: "A sum of money lent that is expected to be paid back.", section: SEC_LISTEN_513 },
+        { word: "Accountable", fa: "پاسخگو، مسئول", syn: "responsible, answerable, liable", def: "Required or expected to justify actions or decisions.", section: SEC_LISTEN_513 },
+        { word: "Came up with", fa: "ارائه داد، به فکر رسید", syn: "devised, invented, proposed, thought of", def: "Produced or suggested an idea or plan.", section: SEC_LISTEN_513 },
+        { word: "Gather", fa: "جمع کردن، گردآوری کردن", syn: "collect, assemble, accumulate, amass", def: "To come together or bring things together.", section: SEC_LISTEN_513 },
+        { word: "Lump sum", fa: "مبلغ یکجا، پرداخت یک‌جا", syn: "one-time payment, bulk payment, single payment", def: "A single payment made at one time rather than in installments.", section: SEC_LISTEN_513 },
+        { word: "Break up", fa: "تقسیم کردن، جدا شدن", syn: "divide, split, separate, disband", def: "To separate into smaller parts; to end a relationship.", section: SEC_LISTEN_513 },
+        { word: "Payment", fa: "پرداخت، مبلغ پرداختی", syn: "installment, remittance, fee, transaction", def: "The act of paying; a sum of money paid.", section: SEC_LISTEN_513 },
+        { word: "Income", fa: "درآمد", syn: "earnings, revenue, salary, wages", def: "Money received, especially on a regular basis, for work or investments.", section: SEC_LISTEN_513 },
+        { word: "Feasible", fa: "عملی، امکان‌پذیر", syn: "possible, achievable, viable, practicable", def: "Possible to do easily or conveniently; likely to succeed.", section: SEC_LISTEN_513 },
+        { word: "Micro-credit", fa: "اعتبار خرد، وام کوچک", syn: "micro-loan, small credit, microfinance", def: "Very small loans given to people in poverty to start businesses.", section: SEC_LISTEN_513 },
+        { word: "Incentive", fa: "انگیزه، مشوق", syn: "motivation, stimulus, encouragement, inducement", def: "A thing that motivates or encourages someone to do something.", section: SEC_LISTEN_513 },
+        { word: "Encouraged", fa: "تشویق شد، ترغیب شد", syn: "motivated, supported, inspired, urged", def: "Given support, confidence, or hope.", section: SEC_LISTEN_513 },
+        { word: "Eligible", fa: "واجد شرایط، مناسب", syn: "qualified, entitled, suitable, fit", def: "Having the right to do or obtain something; satisfying the conditions.", section: SEC_LISTEN_513 },
+
+        // ==================== Listening 5.14 ====================
+        { word: "Individual", fa: "فرد، شخص؛ فردی", syn: "person, single, separate, distinct", def: "A single human being; single or separate.", section: SEC_LISTEN_514 },
+        { word: "Gets us up in", fa: "ما را در ... بیدار می‌کند / ما را در ... بالا می‌آورد", syn: "wakes us up in, gets us going in", def: "Wakes us up or gets us started in (a place or situation).", section: SEC_LISTEN_514 },
+        { word: "DR", fa: "دکتر (اختصاری)", syn: "Doctor, physician, medical professional", def: "Abbreviation for Doctor.", section: SEC_LISTEN_514 },
+        { word: "Established", fa: "تأسیس شده، مستقر", syn: "founded, set up, created, instituted", def: "Having been set up or created; recognized and respected.", section: SEC_LISTEN_514 },
+        { word: "Successive", fa: "پیاپی، متوالی", syn: "consecutive, sequential, following, continuous", def: "Following one another in uninterrupted succession.", section: SEC_LISTEN_514 },
+        { word: "Factory", fa: "کارخانه، کارگاه", syn: "plant, mill, workshop, manufacturing site", def: "A building where goods are manufactured.", section: SEC_LISTEN_514 },
+        { word: "Cantina", fa: "کانتین، بوفه", syn: "canteen, cafeteria, snack bar", def: "A small place selling food and drinks, often in a workplace.", section: SEC_LISTEN_514 },
+        { word: "Took out", fa: "برداشت کرد، خارج کرد؛ وام گرفت", syn: "withdrew, removed, obtained (a loan)", def: "Removed or withdrew something; obtained a loan.", section: SEC_LISTEN_514 },
+        { word: "Ensure", fa: "تضمین کردن، اطمینان حاصل کردن", syn: "guarantee, make sure, secure, confirm", def: "To make certain that something will occur or be the case.", section: SEC_LISTEN_514 },
+        { word: "Counter", fa: "پیشخوان، باجه؛ مقابله کردن", syn: "desk, table, booth; oppose, counteract", def: "A flat surface for serving customers; to oppose or respond to.", section: SEC_LISTEN_514 },
+        { word: "Rental", fa: "اجاره، مبلغ اجاره", syn: "lease, hire, tenancy, rent", def: "The act of renting something; an amount paid as rent.", section: SEC_LISTEN_514 },
+
+        // ==================== Listening 5.15 ====================
+        { word: "Cultural", fa: "فرهنگی", syn: "social, societal, traditional, ethnic", def: "Relating to the ideas, customs, and social behavior of a society.", section: SEC_LISTEN_515 },
+        { word: "Fairly", fa: "نسبتاً، منصفانه", syn: "quite, rather, reasonably, justly", def: "To a moderately high degree; in a fair manner.", section: SEC_LISTEN_515 },
+        { word: "Took care", fa: "مراقبت کرد، رسیدگی کرد", syn: "looked after, attended to, handled", def: "Looked after or dealt with something or someone.", section: SEC_LISTEN_515 },
+        { word: "Roof over", fa: "سرپناه، سقفی بالای سر", syn: "shelter, housing, cover", def: "A place to live; shelter.", section: SEC_LISTEN_515 },
+        { word: "Socio-coming", fa: "اجتماعی‌گرا (عامیانه/غیرمعمول)", syn: "sociable, community-oriented", def: "Relating to social coming-together or social orientation (informal).", section: SEC_LISTEN_515 },
+        { word: "Considered", fa: "در نظر گرفته شده، محسوب", syn: "regarded, deemed, thought of, believed", def: "Thought of in a particular way; regarded as.", section: SEC_LISTEN_515 },
+        { word: "Proper", fa: "مناسب، درست", syn: "appropriate, correct, suitable, right", def: "Correct or appropriate; conforming to standards.", section: SEC_LISTEN_515 },
+        { word: "Primarily", fa: "عمدتاً، در درجه اول", syn: "mainly, chiefly, mostly, principally", def: "For the most part; mainly.", section: SEC_LISTEN_515 },
+        { word: "Extra", fa: "اضافه، بیشتر", syn: "additional, more, spare, supplementary", def: "Added to an existing or usual amount or number.", section: SEC_LISTEN_515 },
+
+        // ==================== Listening 5.16 ====================
+        { word: "Up-and-coming", fa: "نوظهور، در حال پیشرفت", syn: "promising, rising, emerging, talented", def: "Likely to become successful in the near future.", section: SEC_LISTEN_516 },
+        { word: "Gleaming", fa: "درخشان، براق", syn: "shining, glistening, sparkling, bright", def: "Reflecting light, typically because very clean or polished.", section: SEC_LISTEN_516 },
+        { word: "Cyber city", fa: "شهر سایبری، شهر دیجیتال", syn: "digital city, smart city, tech city", def: "A city with advanced digital and technological infrastructure.", section: SEC_LISTEN_516 },
+        { word: "Slums", fa: "حلبی‌آبادها، محله‌های فقیرنشین", syn: "shantytowns, ghettos, impoverished areas", def: "Overcrowded urban areas characterized by poor housing.", section: SEC_LISTEN_516 },
+        { word: "Affluent", fa: "ثروتمند، مرفه", syn: "wealthy, rich, prosperous, well-off", def: "Having a great deal of money; wealthy.", section: SEC_LISTEN_516 },
+        { word: "Dropped out", fa: "ترک تحصیل کرد، انصراف داد", syn: "quit, withdrew, left school", def: "Left school or a course before finishing.", section: SEC_LISTEN_516 },
+        { word: "Push", fa: "فشار دادن، هل دادن؛ تلاش", syn: "shove, press, force; effort, drive", def: "To exert force on something; a determined effort.", section: SEC_LISTEN_516 },
+        { word: "Embroider", fa: "گلدوزی کردن", syn: "stitch, decorate, sew, embellish", def: "To decorate fabric with needlework.", section: SEC_LISTEN_516 },
+        { word: "Amass", fa: "جمع کردن، انباشتن", syn: "accumulate, gather, collect, hoard", def: "To gather together or accumulate a large amount.", section: SEC_LISTEN_516 },
+        { word: "Sari", fa: "ساری (لباس سنتی هندی)", syn: "traditional Indian dress, saree", def: "A traditional garment worn by women in South Asia.", section: SEC_LISTEN_516 },
+        { word: "Middleman", fa: "واسطه، دلال", syn: "intermediary, broker, go-between, agent", def: "A person who buys from producers and sells to retailers.", section: SEC_LISTEN_516 },
+        { word: "Handing", fa: "دادن، تحویل دادن", syn: "giving, passing, delivering, presenting", def: "Passing or giving something to someone.", section: SEC_LISTEN_516 },
+        { word: "Double", fa: "دو برابر، دوگانه", syn: "twice, duplicate, twofold, paired", def: "Twice as much or as many; consisting of two parts.", section: SEC_LISTEN_516 },
+
+        // ==================== Listening 5.25 ====================
+        { word: "Stressful", fa: "پراسترس، استرس‌زا", syn: "demanding, taxing, trying, nerve-wracking", def: "Causing mental or emotional stress.", section: SEC_LISTEN_525 },
+        { word: "Compared", fa: "مقایسه شده، در مقایسه با", syn: "contrasted, likened, measured against", def: "Examined in order to note similarities or differences.", section: SEC_LISTEN_525 },
+        { word: "Earphones", fa: "هدفون، گوشی", syn: "headphones, earbuds, earphones", def: "Small devices worn in or over the ears for listening.", section: SEC_LISTEN_525 },
+        { word: "I'm up against", fa: "با ... درگیرم، با ... روبه‌رو هستم", syn: "facing, confronting, dealing with", def: "Facing or dealing with a difficult situation or opponent.", section: SEC_LISTEN_525 },
+        { word: "Deadlinesl", fa: "مهلت‌ها (احتمالاً typo: deadlines)", syn: "due dates, time limits, cutoffs", def: "The latest times by which something must be done (likely a typo for deadlines).", section: SEC_LISTEN_525 },
+        { word: "Commute", fa: "رفت‌وآمد روزانه (بین خانه و محل کار)", syn: "travel, journey, daily trip", def: "To travel regularly between home and work.", section: SEC_LISTEN_525 },
+        { word: "Cozy", fa: "دنج، راحت و گرم", syn: "comfortable, snug, warm, homely", def: "Giving a feeling of comfort, warmth, and relaxation.", section: SEC_LISTEN_525 },
+        { word: "Fortunate", fa: "خوش‌شانس، خوشبخت", syn: "lucky, blessed, privileged, favored", def: "Favored by or involving good luck; lucky.", section: SEC_LISTEN_525 },
+        { word: "De-stress", fa: "از استرس خارج شدن، آرام شدن", syn: "relax, unwind, calm down, relieve stress", def: "To relax and reduce stress.", section: SEC_LISTEN_525 },
+        { word: "Illusory", fa: "توهمی، فریبنده", syn: "deceptive, misleading, false, unreal", def: "Based on illusion; not real.", section: SEC_LISTEN_525 },
+        { word: "Cosmos", fa: "کیهان، جهان هستی", syn: "universe, cosmos, creation, space", def: "The universe seen as a well-ordered whole.", section: SEC_LISTEN_525 },
+        { word: "Cosmological", fa: "کیهان‌شناختی", syn: "astronomical, universal, cosmic", def: "Relating to the origin and development of the universe.", section: SEC_LISTEN_525 },
+        { word: "Command", fa: "دستور، فرمان؛ فرمان دادن", syn: "order, instruct, direct, dictate", def: "To give an authoritative order; an order given with authority.", section: SEC_LISTEN_525 },
+        { word: "Navigate", fa: "مسیریابی کردن، هدایت کردن", syn: "steer, guide, pilot, find one's way", def: "To plan and direct the course of a ship, aircraft, or journey.", section: SEC_LISTEN_525 },
+        { word: "Meditate", fa: "مدیتیشن کردن، مراقبه کردن", syn: "reflect, contemplate, ponder, focus", def: "To focus one's mind for a period of time, in silence or with chanting.", section: SEC_LISTEN_525 },
+        { word: "Definitely", fa: "قطعاً، حتماً", syn: "certainly, surely, absolutely, unquestionably", def: "Without doubt; certainly.", section: SEC_LISTEN_525 },
+        { word: "Contagious", fa: "واگیردار، مسری", syn: "infectious, spreading, communicable, catching", def: "Spread from one person to another; infectious.", section: SEC_LISTEN_525 },
+        { word: "Tension", fa: "تنش، کشش", syn: "stress, strain, pressure, anxiety", def: "Mental or emotional strain; a state of being stretched tight.", section: SEC_LISTEN_525 },
+        { word: "Metaphor", fa: "استعاره، مجاز", syn: "analogy, symbol, figure of speech, image", def: "A figure of speech in which a word or phrase is applied to something it is not literally applicable.", section: SEC_LISTEN_525 },
+        { word: "Conscious", fa: "هوشیار، آگاه", syn: "aware, awake, mindful, alert", def: "Aware of and responding to one's surroundings; awake.", section: SEC_LISTEN_525 },
+        { word: "Concentrate", fa: "تمرکز کردن", syn: "focus, pay attention, apply oneself", def: "To focus all one's attention on something.", section: SEC_LISTEN_525 },
+        { word: "Bearable", fa: "تحمل‌پذیر، قابل تحمل", syn: "tolerable, endurable, manageable, sustainable", def: "Able to be endured or tolerated.", section: SEC_LISTEN_525 }
       ];
 
       // ============================================================
-      // TEXT SECTIONS (ترجمه‌ها)
+      // متن‌های ترجمه (ترم قبلی)
       // ============================================================
       const textSections = {
         [SEC_TRANS_521]: [
@@ -640,376 +983,312 @@
           { en: "...it really divides our attention and it produces a stress response that is often ongoing, continuous within us.", fa: "...این واقعاً توجه ما را تقسیم می‌کند و واکنش استرسی ایجاد می‌کند که اغلب درون ما مداوم و پیوسته است." },
           { en: "And all of that stuff can take away the time to just relax, uh, take a walk, not think about who's trying to communicate with us, and not needing to be on all of the time.", fa: "و تمام این چیزها می‌توانند زمانی را که برای فقط استراحت کردن لازم است از ما بگیرند، قدم زدن، فکر نکردن به اینکه چه کسی سعی دارد با ما ارتباط برقرار کند، و نیازی به همیشه در دسترس بودن نداشتن." },
           { en: "So, uh, so I think there are just more chances to be stressed today, uh, and therefore we need to really pay more attention to reducing stress.", fa: "بنابراین، فکر می‌کنم امروزه فقط شانس‌های بیشتری برای استرس داشتن وجود دارد، و در نتیجه ما واقعاً باید توجه بیشتری به کاهش استرس داشته باشیم." },
-          { speaker: true, en: "I: Can you tell us something about the effects of stress on the body and mind?", fa: "مصاحبه‌کننده: آیا می‌توانید کمی در مورد اثرات استرس بر بدن و ذهن برای ما بگویید؟" },
-          { en: "J: Stress impacts the body because it produces wear and tear...", fa: "جردن: استرس بر بدن تأثیر می‌گذارد زیرا فرسودگی ایجاد می‌کند..." },
-          { en: "...and when we are constantly stressed, our organs, our immune system, become the punching bags of our stress response.", fa: "...و وقتی ما دائماً استرس داریم، اندام‌های ما و سیستم ایمنی بدن ما، تبدیل به کیسه بوکس (هدف ضربات) واکنش استرسی ما می‌شوند." },
-          { en: "Stress is really important, and, in fact, it can be a lifesaver, but when it kicks into action all the time, it, uh, has a corrosive effect on us.", fa: "استرس واقعاً مهم است و در واقع می‌تواند نجات‌دهنده زندگی باشد، اما وقتی دائماً فعال می‌شود، تأثیر مخرب روی ما دارد." },
-          { en: "So, for example, our immune systems are weakened when we are under a lot of stress, and especially for a long period of time.", fa: "بنابراین، به عنوان مثال، سیستم ایمنی بدن ما زمانی که تحت استرس زیادی هستیم، به‌ویژه برای یک دوره طولانی، تضعیف می‌شود." },
-          { en: "When our immune systems are weaker, it opens us up to be more susceptible to illnesses in the environment.", fa: "وقتی سیستم ایمنی بدن ما ضعیف‌تر است، باعث می‌شود ما بیشتر مستعد ابتلا به بیماری‌های موجود در محیط باشیم." },
-          { en: "Uh, stress contributes to high blood pressure, which contributes to heart problems and stroke.", fa: "استرس به فشار خون بالا کمک می‌کند، که آن هم به مشکلات قلبی و سکته مغزی منجر می‌شود." },
-          { en: "Stress impacts our sleep, so when we get stressed during the day it often makes it more difficult for us to fall asleep at night or to stay asleep or to have a quality night's sleep...", fa: "استرس بر خواب ما تأثیر می‌گذارد، بنابراین وقتی در طول روز استرس داریم، اغلب شب‌ها برایمان سخت‌تر می‌شود که بخوابیم یا خواب بمانیم یا خواب با کیفیتی داشته باشیم..." },
-          { en: "...and if we don't get a good night's sleep, then we are tired the next day, which makes us more stressed in many cases...", fa: "...و اگر خواب خوبی در شب نداشته باشیم، روز بعد خسته هستیم، که در بسیاری از موارد ما را پراسترس‌تر می‌کند..." },
-          { en: "...so it becomes a stress–poor-sleep cycle that is stressful and tiring.", fa: "...بنابراین به یک چرخه «استرس و خواب ضعیف» تبدیل می‌شود که پراسترس و خسته‌کننده است." },
-          { en: "So these are all reasons to really pay attention to our stress levels and to take action to reduce the stress.", fa: "بنابراین این‌ها همه دلایلی هستند برای اینکه واقعاً به سطح استرس خود توجه کنیم و برای کاهش استرس دست به اقدام بزنیم." }
+          { speaker: true, en: "I: Can you tell us something about the effects of stress on the body and mind?", fa: "مصاحبه‌کننده: می‌توانید درباره تأثیرات استرس بر جسم و ذهن چیزی بگویید؟" }
         ],
-        [SEC_TRANS_522]: [
-          { speaker: true, en: "Interviewer: How can you help people deal with stress and how long does it take to find a solution?", fa: "مصاحبه‌کننده: چگونه می‌توانید به مردم کمک کنید تا با استرس کنار بیایند و پیدا کردن یک راه‌حل چقدر طول می‌کشد؟" },
-          { en: "Jordan: The great thing about stress management is that it's like a salad bar.", fa: "جردن: نکته عالی در مورد مدیریت استرس این است که مانند یک میز سالاد است." },
-          { en: "There are 30 different choices on a salad bar and some of us like most of the things that are offered, but some of us don't like everything...", fa: "در یک میز سالاد ۳۰ انتخاب مختلف وجود دارد و برخی از ما بیشتر چیزهایی که ارائه می‌شود را دوست داریم، اما برخی از ما همه چیز را دوست نداریم..." },
-          { en: "...but we get to choose what works for us and what we enjoy.", fa: "...اما ما می‌توانیم انتخاب کنیم چه چیزی برای ما کار می‌کند و از چه چیزی لذت می‌بریم." },
-          { en: "Same thing with stress management—there are more than 30 different ways you can manage stress, there are probably, uh, 30 million and counting...", fa: "در مورد مدیریت استرس هم همین‌طور است—بیش از ۳۰ روش مختلف برای مدیریت استرس وجود دارد، احتمالاً ۳۰ میلیون و همچنان در حال افزایش است..." },
-          { en: "...and we should pick the techniques, many of them easy and simple and fun, that we like, and therefore we'll be more likely to use them on an ongoing basis.", fa: "...و ما باید تکنیک‌هایی را انتخاب کنیم، که بسیاری از آن‌ها آسان، ساده و سرگرم‌کننده هستند، که ما دوستشان داریم، و بنابراین احتمال بیشتری دارد که به طور مستمر از آن‌ها استفاده کنیم." },
-          { en: "So stress management can take as little as ten seconds.", fa: "بنابراین مدیریت استرس می‌تواند فقط ده ثانیه طول بکشد." },
-          { en: "You can look at a beautiful picture that you took on your last vacation, you can put it on your computer screen, you can put it next to your bed, you can put it on your desk...", fa: "شما می‌توانید به یک عکس زیبا که در آخرین تعطیلات خود گرفته‌اید نگاه کنید، می‌توانید آن را روی صفحه کامپیوتر خود قرار دهید، می‌توانید آن را کنار تختتان بگذارید، می‌توانید آن را روی میز کارتان بگذارید..." },
-          { en: "...and just focusing on that photo of the ocean or a mountain or a beach can alleviate stressed feelings immediately.", fa: "...و فقط تمرکز کردن روی آن عکس از اقیانوس یا کوه یا ساحل می‌تواند فوراً احساسات استرسی را تسکین دهد." },
-          { en: "We can do one-minute breathing exercises, we can exercise, we can take a ten-minute walk around the block, we can meditate each day.", fa: "ما می‌توانیم تمرینات تنفسی یک‌دقیقه‌ای انجام دهیم، می‌توانیم ورزش کنیم، می‌توانیم ده دقیقه دور محله قدم بزنیم، می‌توانیم هر روز مدیتیشن کنیم." },
-          { en: "So there are many different ways to prevent and reduce the stress that we're experiencing. The key is to do it on a regular basis.", fa: "بنابراین راه‌های مختلف زیادی برای پیشگیری و کاهش استرسی که تجربه می‌کنیم وجود دارد. کلید کار این است که آن را به طور منظم انجام دهید." },
-          { speaker: true, en: "I: Are the solutions to stress physical, mental, or both?", fa: "مصاحبه‌کننده: آیا راه‌حل‌های استرس فیزیکی هستند، ذهنی، یا هر دو؟" },
-          { en: "J: Stress management involves both the mind and the body, they make great partners when we're trying to feel better and to cut down on the stress that we're experiencing.", fa: "جردن: مدیریت استرس هم شامل ذهن و هم بدن می‌شود، آن‌ها زمانی که سعی می‌کنیم احساس بهتری داشته باشیم و استرسی که تجربه می‌کنیم را کاهش دهیم، شرکای عالی‌ای هستند." },
-          { en: "I once worked in a school where a student identified his stressor as riding on the subway.", fa: "من یک بار در مدرسه‌ای کار می‌کردم که دانش‌آموزی عامل استرس خود را سوار شدن به مترو تشخیص داده بود." },
-          { en: "He felt very stressed going to school every day and very stressed when it was time to go home...", fa: "او هر روز برای رفتن به مدرسه احساس استرس زیادی می‌کرد و هنگام بازگشت به خانه هم بسیار پراسترس بود..." },
-          { en: "...because the subway made him feel very closed in and like he wanted to escape, he couldn't stand the, the crowds.", fa: "...زیرا مترو باعث می‌شد احساس خفگی کند و انگار می‌خواست فرار کند، او طاقت جمعیت را نداشت." },
-          { en: "And then we opened up to the rest of the group and we asked them for different ways that this student might think about this stressor...", fa: "و سپس ما این موضوع را با بقیه گروه مطرح کردیم و از آن‌ها راه‌های مختلفی پرسیدیم که این دانش‌آموز ممکن است درباره این عامل استرس‌زا فکر کند..." },
-          { en: "...and different ways that he might act to try and reduce it.", fa: "...و راه‌های مختلفی که او ممکن است برای تلاش و کاهش آن عمل کند." },
-          { en: "And the group came up with all sorts of great possibilities, including that he ride in a different car, in the first car or the last car...", fa: "و گروه همه نوع احتمالات عالی را مطرح کردند، از جمله اینکه او سوار واگن دیگری شود، در واگن اول یا واگن آخر..." },
-          { en: "...because it's often less crowded compared to the center car, which is where he always used to ride.", fa: "...زیرا اغلب در مقایسه با واگن مرکزی (که او همیشه سوار آن می‌شد) شلوغی کمتری دارد." },
-          { en: "And he liked that idea, and I heard from the principal of the school a few weeks later that he in fact had started riding in the first car...", fa: "و او آن ایده را دوست داشت، و چند هفته بعد از مدیر مدرسه شنیدم که او در واقع شروع به سوار شدن در واگن اول کرده بود..." },
-          { en: "...and for the first time in his subway-taking life, he didn't feel stressed, he didn't feel anxious, because the car was less crowded and he felt so much better.", fa: "...و برای اولین بار در زندگی مترو سوار شدنش، احساس استرس نداشت، احساس اضطراب نداشت، زیرا واگن شلوغی کمتری داشت و او احساس بسیار بهتری داشت." },
-          { en: "And you might think, \"Well, that's such an easy answer, why didn't he think of that himself?\"", fa: "و ممکن است فکر کنید: «خب، این که پاسخ خیلی آسانی است، چرا خودش به آن فکر نکرد؟»" },
-          { en: "The truth is, and I think we all identify with this, we get into very fixed ways, habits almost, of thinking and acting...", fa: "حقیقت این است، و فکر می‌کنم همه ما با این موضوع همذات‌پنداری می‌کنیم، که ما به روش‌های بسیار ثابت، تقریباً عادت‌های فکری و رفتاری فرو می‌رویم..." },
-          { en: "...because we, we deal with our stressors and have dealt with them in similar ways for a long, long time, so we lose the perspective...", fa: "...زیرا ما برای مدت طولانی و بسیار طولانی با استرس‌زاهای خود به روش‌های مشابه برخورد کرده‌ایم، بنابراین دیدگاه خود را از دست می‌دهیم..." },
-          { en: "...we don't take as much time to think about how we could deal with our stressors in different ways.", fa: "...زمان زیادی را صرف فکر کردن درباره اینکه چگونه می‌توانیم به روش‌های مختلف با استرس‌زاهای خود برخورد کنیم، نمی‌کنیم." },
-          { en: "So this is an example of how the mind and body and actions and thoughts can work together to really make a big difference in the way we feel.", fa: "بنابراین این مثالی است از اینکه چگونه ذهن و بدن و اعمال و افکار می‌توانند با هم کار کنند تا واقعاً تفاوت بزرگی در احساس ما ایجاد کنند." }
-        ],
-        [SEC_TRANS_523]: [
-          { speaker: true, en: "Interviewer: Are some age groups more susceptible to stress than others?", fa: "مصاحبه‌کننده: آیا برخی از گروه‌های سنی بیشتر از بقیه مستعد استرس هستند؟" },
-          { en: "Jordan: Stress is a very democratic occurrence, so older people are stressed, college students are stressed, babies get stressed, 30-somethings get stressed, men are stressed, women are stressed...", fa: "جردن: استرس یک اتفاق بسیار دموکراتیک است (بین همه یکسان است)، بنابراین افراد مسن استرس دارند، دانشجویان استرس دارند، نوزادان استرس می‌گیرند، افراد سی‌ساله استرس دارند، مردان استرس دارند، زنان استرس دارند..." },
-          { en: "...so, uh, it's hard to say if one group is more stressed than another.", fa: "...بنابراین سخت است گفت که آیا یک گروه بیشتر از گروه دیگر استرس دارند." },
-          { speaker: true, en: "I: What makes students stressed? How does stress affect their lives or their studies, and what are the most stressful times in a typical student's life?", fa: "مصاحبه‌کننده: چه چیزی باعث استرس دانشجویان می‌شود؟ استرس چگونه بر زندگی یا تحصیل آن‌ها تأثیر می‌گذارد، و پراسترس‌ترین زمان‌ها در زندگی یک دانشجوی معمولی چه زمانی است؟" },
-          { en: "J: College, and being a student can be really fun and exciting and rewarding.", fa: "جردن: دانشگاه و دانشجو بودن می‌تواند واقعاً سرگرم‌کننده، هیجان‌انگیز و ارزشمند باشد." },
-          { en: "There are also a lot of stressors associated with it: there's the studying, there's the pressure to do well on exams so that you can get a better job and perhaps make more money.", fa: "همچنین استرس‌زاهای زیادی با آن همراه است: درس خواندن وجود دارد، فشار برای عملکرد خوب در امتحانات وجود دارد تا بتوانید شغل بهتری پیدا کنید و شاید پول بیشتری دربیاورید." },
-          { en: "You are in a different environment that doesn't have the same support that you used to have, especially if you were back home.", fa: "شما در محیط متفاوتی هستید که همان حمایتی را که قبلاً داشتید (به‌ویژه اگر در خانه بودید) ندارد." },
-          { en: "Uh, there is the social stress of needing to meet new people...", fa: "یک استرس اجتماعی برای نیاز به ملاقات با افراد جدید وجود دارد..." },
-          { en: "...and also for a lot of young people, especially those in their teens and twenties, we see a lot of mental, uh, health issues arise...", fa: "...و همچنین برای بسیاری از جوانان، به‌ویژه کسانی که در نوجوانی و بیست‌سالگی هستند، شاهد بروز بسیاری از مشکلات سلامت روان هستیم..." },
-          { en: "...and there's a greater need to get help for, uh, them while in school, but if you're not with your usual support network it's even more challenging sometimes to do so.", fa: "...و نیاز بیشتری به دریافت کمک برای آن‌ها در دوران دانشگاه وجود دارد، اما اگر با شبکه حمایتی معمول خود نباشید، گاهی اوقات انجام این کار چالش‌برانگیزتر است." },
-          { en: "Stress makes it difficult to study, to focus, to concentrate.", fa: "استرس مطالعه کردن، تمرکز کردن و دقت کردن را دشوار می‌کند." },
-          { en: "When you're sitting down to take an exam and you studied really hard for the exam, and then all of a sudden, you're having trouble remembering what you studied...", fa: "وقتی برای شرکت در یک امتحان می‌نشینید و برای امتحان خیلی سخت درس خوانده‌اید، و سپس ناگهان در به یاد آوردن آنچه مطالعه کرده‌اید دچار مشکل می‌شوید..." },
-          { en: "...stress can play a big role in making it more difficult for us to recall information.", fa: "...استرس می‌تواند نقش بزرگی در سخت‌تر کردن بازیابی اطلاعات برای ما ایفا کند." },
-          { en: "If you're doing a presentation, public speaking, that can be very stressful for a lot of students as well as professionals. In fact, still, public speaking is feared more than death by most people.", fa: "اگر در حال ارائه دادن یا صحبت در جمع هستید، این می‌تواند برای بسیاری از دانشجویان و همچنین متخصصان بسیار پراسترس باشد. در واقع، هنوز هم صحبت در جمع برای بیشتر مردم ترسناک‌تر از مرگ است." },
-          { en: "Then there's the financial stress of being in school, not only, uh, not having a lot of money to spend on things that you want to do, fun activities...", fa: "سپس استرس مالی تحصیل وجود دارد، نه تنها نداشتن پول زیاد برای خرج کردن روی چیزهایی که می‌خواهید انجام دهید (فعالیت‌های سرگرم‌کننده)..." },
-          { en: "...but what awaits you when you graduate, which for many, uh, students is a lot of financial, uh, stress and loans to repay.", fa: "...بلکه آنچه پس از فارغ‌التحصیلی در انتظار شماست، که برای بسیاری از دانشجویان به معنای استرس مالی زیاد و وام‌هایی است که باید بازپرداخت شوند." },
-          { en: "So being a student—great fun, and also can provide a lot of—great stress.", fa: "بنابراین دانشجو بودن—بسیار سرگرم‌کننده، و همچنین می‌تواند استرس زیادی را به همراه داشته باشد." },
-          { speaker: true, en: "I: You set up Stressbusters as an anti-stress program for students. Can you tell us something about it and how it works?", fa: "مصاحبه‌کننده: شما برنامه \"استرس‌باسترز\" (استرس‌شکن‌ها) را به عنوان یک برنامه ضد استرس برای دانشجویان راه‌اندازی کردید. می‌توانید کمی در مورد آن و نحوه کارکردش برای ما بگویید؟" },
-          { en: "J: We train teams of students to provide five-minute free back rubs at events all over campus, all year long...", fa: "جردن: ما تیم‌هایی از دانشجویان را آموزش می‌دهیم تا در رویدادهای سراسر محوطه دانشگاه، در طول سال، ماساژ پشت رایگان پنج دقیقه‌ای ارائه دهند..." },
-          { en: "...and people on campus come to the events, and not only do they get an amazing stress-relieving back rub...", fa: "...و افراد در دانشگاه به این رویدادها می‌آیند، و نه تنها یک ماساژ پشت شگفت‌انگیز کاهش‌دهنده استرس دریافت می‌کنند..." },
-          { en: "...but they also learn about other stress reduction and wellness resources on campus that we train our students to provide.", fa: "...بلکه در مورد سایر منابع کاهش استرس و سلامت در دانشگاه که ما دانشجویانمان را برای ارائه آن‌ها آموزش داده‌ایم، یاد می‌گیرند." },
-          { en: "And we have seen incredible reductions in feelings of stress, tension, anxiety, lowering of feelings of being overwhelmed, from before someone has the Stressbusters experience to after.", fa: "و ما کاهش باورنکردنی در احساس استرس، تنش، اضطراب و کاهش احساس غرق شدن (تحت فشار بیش از حد بودن) را از قبل از اینکه کسی تجربه استرس‌باسترز را داشته باشد تا بعد از آن، مشاهده کرده‌ایم." },
-          { en: "We also find students telling us that they're better able to cope with their stressors...", fa: "همچنین متوجه می‌شویم که دانشجویان به ما می‌گویند که بهتر می‌توانند با استرس‌زاهای خود کنار بیایند..." },
-          { en: "...and they're better able to complete the tasks that they have at hand after they have one of our Stressbusters experiences.", fa: "...و بهتر می‌توانند وظایفی را که در دست دارند پس از داشتن یکی از تجربیات استرس‌باسترز ما به پایان برسانند." }
-        ]
-      };
+        [SEC_TRANS_522]: [],
+         [SEC_TRANS_523]: [],
+
+  [SEC_TEXT_SCHOOL_PRINCIPAL]: [
+    { speaker: true, en: "The school principal", fa: "مدیر مدرسه" },
+    { en: "Education transformed my life. I wasn't academic, I was a plodder.", fa: "آموزش زندگی من را دگرگون کرد. من اهل درس نبودم، آدمی کند و پرتلاش بودم." },
+    { en: "I had the most fantastic teachers.", fa: "من فوق‌العاده‌ترین معلم‌ها را داشتم." },
+    { en: "In a way, that's where the stress and worry of this job comes from, the knowledge that a school can make a huge difference to the lives of young people.", fa: "به یک معنا، استرس و نگرانی این شغل از همین‌جا می‌آید؛ این آگاهی که یک مدرسه می‌تواند تفاوت عظیمی در زندگی جوانان ایجاد کند." },
+    { en: "Children are here for only a fixed period; any time that is lost, they'll never get back.", fa: "کودکان فقط برای یک دوره ثابت اینجا هستند؛ هر زمانی که از دست برود، هرگز بازنمی‌گردد." },
+    { en: "There are 1,100 people in the building whose jobs are all essential to the running of the school, and I need to make sure that every single one of them is doing what they need to be doing.", fa: "۱۱۰۰ نفر در این ساختمان هستند که شغل همه آن‌ها برای اداره مدرسه ضروری است، و من باید مطمئن شوم که تک‌تک آن‌ها کاری را که باید انجام می‌دهند، انجام می‌دهند." },
+    { en: "Our cleaners are as important as our teaching staff.", fa: "نظافتچی‌های ما به همان اندازه کادر آموزشی ما مهم هستند." },
+    { en: "Nothing can prepare you for being responsible for it all.", fa: "هیچ چیز نمی‌تواند شما را برای مسئول بودن در قبال همه این‌ها آماده کند." },
+    { en: "However, most stressful situations that arise, be it with antisocial behavior or angry parents turning up, we have systems to deal with them.", fa: "با این حال، بیشتر موقعیت‌های پراسترسی که پیش می‌آید، خواه مربوط به رفتار ضداجتماعی باشد یا ظاهر شدن والدین عصبانی، ما سیستم‌هایی برای مقابله با آن‌ها داریم." },
+    { en: "When I arrived in 2012, I introduced a policy for both teachers and students of always remaining calm and non-confrontational.", fa: "وقتی در سال ۲۰۱۲ آمدم، سیاستی برای معلمان و دانش‌آموزان معرفی کردم که همیشه آرام و غیرتقابلی بمانند." },
+    { en: "The minute you shout, people don't listen to you; they just focus on the noise you're creating.", fa: "همین که فریاد بزنید، مردم به شما گوش نمی‌دهند؛ آن‌ها فقط روی سروصدایی که ایجاد می‌کنید تمرکز می‌کنند." },
+    { en: "The other thing that helps me remain calm is being highly visible, so that everyone—parents and those in school—can talk to me as soon as something is niggling them.", fa: "چیز دیگری که به من کمک می‌کند آرام بمانم، بسیار در دیدرس بودن است، تا همه — والدین و کسانی که در مدرسه هستند — به محض اینکه چیزی آزارشان می‌دهد بتوانند با من صحبت کنند." },
+    { en: "It's when things fester that they create the most stress.", fa: "وقتی مشکلات بدتر می‌شوند و می‌چرکند، بیشترین استرس را ایجاد می‌کنند." },
+    { en: "So I'm at the school gate at the start and end of every day.", fa: "بنابراین من در ابتدا و انتهای هر روز دم در مدرسه هستم." },
+    { en: "I'm an organized person; I won't leave my office without getting everything ready for the next morning.", fa: "من آدم سازمان‌یافته‌ای هستم؛ بدون آماده کردن همه‌چیز برای صبح روز بعد، دفترم را ترک نمی‌کنم." },
+    { en: "One rule I try to stick to is that I do my work at work; I'll stay late to get it finished, but I won't take it home.", fa: "یک قاعده‌ای که سعی می‌کنم به آن پایبند باشم این است که کارم را سر کار انجام دهم؛ تا دیروقت می‌مانم تا تمامش کنم، اما آن را به خانه نمی‌برم." },
+    { en: "And I run. If there's something I need to deal with, I can usually find a solution on my run, and by the time I get home I'm relaxed.", fa: "و من می‌دوم. اگر چیزی باشد که باید با آن کنار بیایم، معمولاً می‌توانم در حین دویدن راه‌حلی پیدا کنم، و تا وقتی به خانه می‌رسم آرام شده‌ام." },
+    { speaker: true, en: "The high school wrestling coach", fa: "مربی کشتی دبیرستان" },
+    { en: "When I'm watching one of my guys wrestle a match, my heart is usually racing pretty fast.", fa: "وقتی می‌بینم یکی از بچه‌هایم در یک مسابقه کشتی می‌گیرد، قلبم معمولاً خیلی تند می‌زند." },
+    { en: "I can get pretty worked up if I think the referee made a bad call, but most of the time I can stay calm and in control.", fa: "اگر فکر کنم داور تصمیم بدی گرفته، ممکن است خیلی عصبانی شوم، اما بیشتر اوقات می‌توانم آرام و مسلط بمانم." },
+    { en: "I'm no use to my guys if I'm constantly yelling at the referee.", fa: "اگر مدام سر داور فریاد بزنم، برای بچه‌هایم بی‌فایده‌ام." },
+    { en: "As a junior varsity wrestling coach, I have a lot of responsibility resting on my shoulders.", fa: "به عنوان مربی کشتی تیم اصلی جوانان، مسئولیت زیادی روی دوشم سنگینی می‌کند." },
+    { en: "I'm teaching my guys how to wrestle, how to balance practice with schoolwork.", fa: "من به بچه‌هایم کشتی گرفتن را یاد می‌دهم، اینکه چگونه تمرین را با تکالیف مدرسه متعادل کنند." },
+    { en: "I also have to deal with the kids' schedules—who can't make a practice because their mom scheduled a dentist appointment, who can't come to an important match on a Saturday because he's going to a family wedding.", fa: "من همچنین باید با برنامه‌های بچه‌ها سر و کله بزنم — کی به خاطر قرار دندان‌پزشکی که مادرش تنظیم کرده نمی‌تواند به تمرین بیاید، کی به خاطر عروسی خانوادگی نمی‌تواند شنبه به یک مسابقه مهم بیاید." },
+    { en: "Most of these things are beyond my control and there's really nothing I can do about them, so I just try to just go with the flow.", fa: "بیشتر این چیزها از کنترل من خارج است و واقعاً کاری نمی‌توانم درباره‌شان بکنم، پس فقط سعی می‌کنم با جریان همراه شوم." },
+    { en: "The best way for me to stay calm while surrounded by 23 energetic boys is to remind myself that they wouldn't be on the team if they weren't interested in the sport.", fa: "بهترین راه برای اینکه در میان ۲۳ پسر پرانرژی آرام بمانم این است که به خودم یادآوری کنم که اگر به این ورزش علاقه نداشتند، در تیم نبودند." },
+    { en: "When the kids are showing effort and staying focused in practices, I won't discourage them by yelling or being mean.", fa: "وقتی بچه‌ها در تمرین‌ها تلاش نشان می‌دهند و متمرکز می‌مانند، با فریاد زدن یا بدرفتاری دلسردشان نمی‌کنم." },
+    { en: "I don't expect from them to do moves they're not ready for yet.", fa: "از آن‌ها انتظار ندارم حرکاتی را انجام دهند که هنوز برایش آماده نیستند." },
+    { en: "When I was a wrestler in college, there was a period when I was injured and I felt I was letting my coaches down.", fa: "وقتی در دانشگاه کشتی‌گیر بودم، دوره‌ای بود که مصدوم شدم و حس می‌کردم مربیانم را ناامید می‌کنم." },
+    { en: "Then one of them told me the best thing I could do was to give my injury time to heal.", fa: "بعد یکی از آن‌ها به من گفت بهترین کاری که می‌توانم بکنم این است که به آسیبم زمان بدهم تا بهبود یابد." },
+    { en: "He told me to go home, rest up, and leave all my stress in the car.", fa: "او به من گفت برو خانه، خوب استراحت کن، و همه استرست را در ماشین بگذار." },
+    { en: "And I did.", fa: "و من همین کار را کردم." },
+    { en: "So, I guess the point is whether I'm dealing with 23 high school kids or a season-ending injury, as long as I'm calm and I have a good attitude, I can handle anything.", fa: "پس فکر می‌کنم نکته این است که چه با ۲۳ نوجوان دبیرستانی سر و کار داشته باشم چه با مصدومیتی که فصل را تمام می‌کند، تا زمانی که آرام باشم و نگرش خوبی داشته باشم، می‌توانم از عهده هر چیزی برآیم." }
+  ]
+};
+      
 
       // ============================================================
-      // WORDS (for vocabulary sections)
+      // ساخت داده نهایی (ادغام ترم قبلی + ترم جدید)
       // ============================================================
-      const words = rawData.map((item, index) => ({
-        ...item,
-        id: index,
-        favorite: index % 5 === 0,
-        date: Date.now() - index * 86400000
-      }));
+      const rawData = [
+        // ترم قبلی
+        ...rawDataOld.map(w => ({ ...w, level: LEVEL_OLD })),
+        // ترم جدید
+        ...REVIEW_65_WORDS.map(w => ({ ...w, section: SEC_REVIEW_65, level: LEVEL_NEW }))
+      ];
+
+      // ============================================================
+      // HELPERS
+      // ============================================================
+      function toPersianNum(n) {
+        return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      }
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      let currentLevel = null;
+      let currentSection = null;
+      let currentFilter = "all";
+      let searchQuery = "";
 
       // ============================================================
       // DOM
       // ============================================================
-      const sectionsView = document.getElementById('sectionsView');
-      const wordsView = document.getElementById('wordsView');
-      const textView = document.getElementById('textView');
-      const sectionsGrid = document.getElementById('sectionsGrid');
-      const grid = document.getElementById('wordGrid');
-      const searchInput = document.getElementById('searchInput');
-      const totalCountSpan = document.getElementById('totalCount');
-      const countInfo = document.getElementById('countInfo');
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const backBtn = document.getElementById('backBtn');
-      const backBtnText = document.getElementById('backBtnText');
-      const currentSectionTitle = document.getElementById('currentSectionTitle');
-      const currentTextTitle = document.getElementById('currentTextTitle');
-      const textContent = document.getElementById('textContent');
+      const levelsView = document.getElementById("levelsView");
+      const sectionsView = document.getElementById("sectionsView");
+      const wordsView = document.getElementById("wordsView");
+      const textView = document.getElementById("textView");
 
-      let currentSection = null;
-      let currentFilter = 'all';
-      let searchQuery = '';
-      let allSections = [];
+      const sectionsGrid = document.getElementById("sectionsGrid");
+      const wordGrid = document.getElementById("wordGrid");
+      const textContent = document.getElementById("textContent");
 
-      // ============================================================
-      // UTILITIES
-      // ============================================================
-      function toPersianNumber(num) {
-        const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-        return String(num).replace(/\d/g, d => faDigits[d]);
-      }
+      const currentLevelTitle = document.getElementById("currentLevelTitle");
+      const currentSectionTitle = document.getElementById("currentSectionTitle");
+      const currentTextTitle = document.getElementById("currentTextTitle");
+      const countInfo = document.getElementById("countInfo");
 
-      function refreshSections() {
-        const vocabSections = [...new Set(words.map(w => w.section))];
-        const textSecs = Object.keys(textSections);
-        // ترتیب: اول بخش‌های ترجمه، بعد واژگان
-        allSections = [...textSecs, ...vocabSections.sort()];
-      }
-
-      function updateTotalCount() {
-        totalCountSpan.textContent = toPersianNumber(words.length) + ' کلمه';
-      }
-
-      function isTextSection(name) {
-        return name in textSections;
-      }
-
-      // ============================================================
-      // SECTIONS HOME
-      // ============================================================
-      function renderSectionsHome() {
-        if (allSections.length === 0) {
-          sectionsGrid.innerHTML = `
-            <div class="empty-state">
-              <i class="fas fa-folder-open"></i>
-              <div>هنوز هیچ بخشی وجود ندارد.</div>
-            </div>
-          `;
-          return;
-        }
-
-        let html = '';
-        allSections.forEach(sec => {
-          const isText = isTextSection(sec);
-          let count, metaLabel, iconClass;
-          if (isText) {
-            count = textSections[sec].length;
-            metaLabel = `${toPersianNumber(count)} جمله`;
-            iconClass = 'fa-file-lines';
-          } else {
-            count = words.filter(w => w.section === sec).length;
-            metaLabel = `${toPersianNumber(count)} کلمه`;
-            iconClass = 'fa-folder';
-          }
-          html += `
-            <div class="section-card ${isText ? 'type-text' : ''}" data-section="${sec}">
-              <div class="section-card-icon"><i class="fas ${iconClass}"></i></div>
-              <div class="section-card-title">${sec}</div>
-              <div class="section-card-meta">
-                <i class="fas ${isText ? 'fa-align-right' : 'fa-book'}"></i>
-                <span>${metaLabel}</span>
-              </div>
-              <i class="fas fa-arrow-left section-card-arrow"></i>
-            </div>
-          `;
-        });
-        sectionsGrid.innerHTML = html;
-
-        sectionsGrid.querySelectorAll('.section-card').forEach(card => {
-          card.addEventListener('click', () => openSection(card.dataset.section));
-        });
-      }
-
-      // ============================================================
-      // OPEN / CLOSE
-      // ============================================================
-      function openSection(sectionName) {
-        currentSection = sectionName;
-        sectionsView.style.display = 'none';
-
-        if (isTextSection(sectionName)) {
-          openTextView(sectionName);
-        } else {
-          openWordsView(sectionName);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function openWordsView(sectionName) {
-        currentFilter = 'all';
-        searchQuery = '';
-        searchInput.value = '';
-        filterBtns.forEach(b => b.classList.remove('active'));
-        document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
-
-        const count = words.filter(w => w.section === sectionName).length;
-        currentSectionTitle.innerHTML = `
-          <i class="fas fa-folder"></i> ${sectionName}
-          <span class="count-pill">${toPersianNumber(count)} کلمه</span>
-        `;
-
-        textView.classList.remove('active');
-        wordsView.classList.add('active');
-        renderWords();
-      }
-
-      function openTextView(sectionName) {
-        const data = textSections[sectionName];
-        currentTextTitle.innerHTML = `
-          <i class="fas fa-file-lines"></i> ${sectionName}
-          <span class="count-pill">${toPersianNumber(data.length)} جمله</span>
-        `;
-
-        let html = '';
-        data.forEach(line => {
-          html += `
-            <div class="text-line ${line.speaker ? 'speaker' : ''}">
-              <div class="en">${line.en}</div>
-              <div class="fa">${line.fa}</div>
-            </div>
-          `;
-        });
-        textContent.innerHTML = html;
-
-        wordsView.classList.remove('active');
-        textView.classList.add('active');
-      }
-
-      function closeSection() {
-        currentSection = null;
-        wordsView.classList.remove('active');
-        textView.classList.remove('active');
-        sectionsView.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      backBtn.addEventListener('click', closeSection);
-      backBtnText.addEventListener('click', closeSection);
-
-      // ============================================================
-      // RENDER WORDS
-      // ============================================================
-      function renderWords() {
-        if (!currentSection || isTextSection(currentSection)) return;
-
-        let filtered = words.filter(w => w.section === currentSection);
-
-        if (searchQuery.trim() !== '') {
-          const q = searchQuery.trim().toLowerCase();
-          filtered = filtered.filter(w =>
-            w.word.toLowerCase().includes(q) ||
-            w.fa.includes(q) ||
-            w.syn.toLowerCase().includes(q) ||
-            w.def.toLowerCase().includes(q)
-          );
-        }
-
-        if (currentFilter === 'favorite') {
-          filtered = filtered.filter(w => w.favorite === true);
-        } else if (currentFilter === 'recent') {
-          filtered.sort((a, b) => b.date - a.date);
-        }
-
-        if (currentFilter === 'all' && !searchQuery) {
-          filtered.sort((a, b) => a.word.localeCompare(b.word));
-        }
-
-        const sectionTotal = words.filter(w => w.section === currentSection).length;
-        countInfo.textContent = `نمایش ${toPersianNumber(filtered.length)} کلمه از ${toPersianNumber(sectionTotal)} کلمه`;
-
-        if (filtered.length === 0) {
-          grid.innerHTML = `
-            <div class="empty-state">
-              <i class="fas fa-search"></i>
-              <div>هیچ کلمه‌ای مطابق جستجو یا فیلتر پیدا نشد.</div>
-            </div>
-          `;
-          return;
-        }
-
-        let html = '';
-        filtered.forEach(w => {
-          const synList = w.syn.split(',').map(s => s.trim()).filter(Boolean);
-          const synTags = synList.map(s => `<span class="synonym-tag">${s}</span>`).join('');
-
-          html += `
-            <div class="word-card" data-id="${w.id}">
-              <div class="word-header">
-                <div class="word-title">${w.word}</div>
-                <div class="word-fa" title="${w.fa}">${w.fa}</div>
-              </div>
-              <div class="word-synonyms">
-                <strong><i class="fas fa-link"></i> مترادف‌ها:</strong> 
-                ${synTags || '<span class="synonym-tag">—</span>'}
-              </div>
-              <div class="word-def">
-                <i class="fas fa-book-open"></i> ${w.def}
-              </div>
-              <div class="card-footer">
-                <span><i class="far fa-star"></i> ${w.favorite ? 'برگزیده' : 'عادی'}</span>
-              </div>
-            </div>
-          `;
-        });
-
-        grid.innerHTML = html;
-      }
-
-      // ============================================================
-      // EVENTS
-      // ============================================================
-      let searchTimeout;
-      searchInput.addEventListener('input', (e) => {
-        clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => {
-          searchQuery = e.target.value;
-          renderWords();
-        }, 200);
-      });
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentFilter = btn.dataset.filter;
-          renderWords();
-        });
-      });
-
-      // ============================================================
-      // PUBLIC API
-      // ============================================================
-      window.addWordsToArchive = function(newWordsArray, sectionName) {
-        if (!Array.isArray(newWordsArray)) return;
-        const targetSection = sectionName || 'Uncategorized';
-        const startId = words.length;
-        newWordsArray.forEach((item, idx) => {
-          if (item.word && item.fa && item.def) {
-            words.push({
-              id: startId + idx,
-              word: item.word,
-              fa: item.fa,
-              syn: item.syn || '—',
-              def: item.def,
-              section: item.section || targetSection,
-              favorite: false,
-              date: Date.now()
-            });
-          }
-        });
-        refreshSections();
-        updateTotalCount();
-        renderSectionsHome();
-        if (currentSection && !isTextSection(currentSection)) renderWords();
-      };
+      const searchInput = document.getElementById("searchInput");
+      const totalCount = document.getElementById("totalCount");
+      const oldCount = document.getElementById("oldCount");
+      const newCount = document.getElementById("newCount");
 
       // ============================================================
       // INIT
       // ============================================================
-      refreshSections();
-      updateTotalCount();
-      renderSectionsHome();
+      function init() {
+        // شمارش کل
+        totalCount.textContent = toPersianNum(rawData.length) + " کلمه";
+        oldCount.textContent = toPersianNum(rawData.filter(w => w.level === LEVEL_OLD).length) + " کلمه";
+        newCount.textContent = toPersianNum(rawData.filter(w => w.level === LEVEL_NEW).length) + " کلمه";
 
-      console.log('✅ آرشیو آماده است — بخش‌ها:');
-      allSections.forEach(s => {
-        if (isTextSection(s)) {
-          console.log(`   📄 ${s} — ${textSections[s].length} جمله (ترجمه)`);
-        } else {
-          const c = words.filter(w => w.section === s).length;
-          console.log(`   📁 ${s} — ${c} کلمه`);
+        // رویداد کارت‌های سطح
+        document.querySelectorAll(".level-card").forEach(card => {
+          card.addEventListener("click", () => {
+            currentLevel = card.dataset.level;
+            showSectionsView();
+          });
+        });
+
+        // دکمه بازگشت به سطح
+        document.getElementById("backBtnLevels").addEventListener("click", () => {
+          sectionsView.style.display = "none";
+          levelsView.style.display = "block";
+          currentLevel = null;
+        });
+
+        // دکمه بازگشت به بخش‌ها
+        document.getElementById("backBtn").addEventListener("click", () => {
+          wordsView.classList.remove("active");
+          sectionsView.style.display = "block";
+          currentSection = null;
+          searchQuery = "";
+          searchInput.value = "";
+        });
+
+        // دکمه بازگشت از متن
+        document.getElementById("backBtnText").addEventListener("click", () => {
+          textView.classList.remove("active");
+          sectionsView.style.display = "block";
+          currentSection = null;
+        });
+
+        // جستجو
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value.trim().toLowerCase();
+          renderWords();
+        });
+
+        // فیلترها
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter;
+            renderWords();
+          });
+        });
+      }
+
+      // ============================================================
+      // نمایش بخش‌های یک سطح
+      // ============================================================
+      function showSectionsView() {
+        levelsView.style.display = "none";
+        sectionsView.style.display = "block";
+        wordsView.classList.remove("active");
+        textView.classList.remove("active");
+
+        currentLevelTitle.innerHTML = `<i class="fas fa-graduation-cap"></i> ${LEVEL_LABELS[currentLevel]}`;
+
+        const levelSections = sections.filter(s => s.level === currentLevel);
+        sectionsGrid.innerHTML = "";
+
+        levelSections.forEach(sec => {
+          const card = document.createElement("div");
+          card.className = "section-card" + (sec.type === "text" ? " type-text" : "");
+
+          let countText;
+          if (sec.type === "text") {
+            countText = toPersianNum((textSections[sec.id] || []).length) + " خط";
+          } else {
+            const c = rawData.filter(w => w.section === sec.id).length;
+            countText = toPersianNum(c) + " کلمه";
+          }
+
+          card.innerHTML = `
+            <div class="section-card-icon"><i class="fas ${sec.icon}"></i></div>
+            <div class="section-card-title">${sec.id}</div>
+            <div class="section-card-meta"><i class="fas fa-list"></i> ${countText}</div>
+            <div class="section-card-arrow"><i class="fas fa-arrow-left"></i></div>
+          `;
+
+          card.addEventListener("click", () => {
+            currentSection = sec;
+            if (sec.type === "text") {
+              showTextView(sec);
+            } else {
+              showWordsView(sec);
+            }
+          });
+
+          sectionsGrid.appendChild(card);
+        });
+      }
+
+      // ============================================================
+      // نمایش کلمات یک بخش
+      // ============================================================
+      function showWordsView(sec) {
+        sectionsView.style.display = "none";
+        wordsView.classList.add("active");
+        textView.classList.remove("active");
+
+        const words = rawData.filter(w => w.section === sec.id);
+        currentSectionTitle.innerHTML = `
+          <i class="fas ${sec.icon}"></i> ${sec.id}
+          <span class="count-pill">${toPersianNum(words.length)} کلمه</span>
+        `;
+        searchQuery = "";
+        searchInput.value = "";
+        renderWords();
+      }
+
+      function renderWords() {
+        if (!currentSection) return;
+
+        let words = rawData.filter(w => w.section === currentSection.id);
+
+        // جستجو
+        if (searchQuery) {
+          words = words.filter(w =>
+            w.word.toLowerCase().includes(searchQuery) ||
+            (w.fa || "").includes(searchQuery) ||
+            (w.syn || "").toLowerCase().includes(searchQuery) ||
+            (w.def || "").toLowerCase().includes(searchQuery)
+          );
         }
-      });
+
+        // فیلتر (نمایشی — فعلاً همه)
+        if (currentFilter === "favorite" || currentFilter === "recent") {
+          words = [];
+        }
+
+        wordGrid.innerHTML = "";
+
+        if (words.length === 0) {
+          wordGrid.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-search"></i>
+              کلمه‌ای با این مشخصات یافت نشد.
+            </div>
+          `;
+          countInfo.textContent = "";
+          return;
+        }
+
+        words.forEach(w => {
+          const card = document.createElement("div");
+          card.className = "word-card";
+
+          const synTags = (w.syn || "").split(",").map(s => s.trim()).filter(Boolean)
+            .map(s => `<span class="synonym-tag">${s}</span>`).join("");
+
+          card.innerHTML = `
+            <div class="word-header">
+              <div class="word-title">${w.word}</div>
+              <div class="word-fa">${w.fa || ""}</div>
+            </div>
+            ${synTags ? `<div class="word-synonyms"><strong>مترادف‌ها</strong>${synTags}</div>` : ""}
+            <div class="word-def"><i class="fas fa-book-open"></i>${w.def || ""}</div>
+            <div class="card-footer">
+              <span><i class="fas fa-folder"></i> ${w.section}</span>
+            </div>
+          `;
+          wordGrid.appendChild(card);
+        });
+
+        countInfo.textContent = `${toPersianNum(words.length)} کلمه نمایش داده شد`;
+      }
+
+      // ============================================================
+      // نمایش متن
+      // ============================================================
+      function showTextView(sec) {
+        sectionsView.style.display = "none";
+        textView.classList.add("active");
+        wordsView.classList.remove("active");
+
+        const lines = textSections[sec.id] || [];
+        currentTextTitle.innerHTML = `
+          <i class="fas ${sec.icon}"></i> ${sec.id}
+          <span class="count-pill">${toPersianNum(lines.length)} خط</span>
+        `;
+
+        textContent.innerHTML = "";
+        if (lines.length === 0) {
+          textContent.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-language"></i>
+              ترجمه‌ای برای این بخش ثبت نشده است.
+            </div>
+          `;
+          return;
+        }
+
+        lines.forEach(line => {
+          const div = document.createElement("div");
+          div.className = "text-line" + (line.speaker ? " speaker" : "");
+          div.innerHTML = `
+            <div class="en">${line.en}</div>
+            <div class="fa">${line.fa}</div>
+          `;
+          textContent.appendChild(div);
+        });
+      }
+
+      // اجرا
+      init();
     })();
   </script>
 </body>
