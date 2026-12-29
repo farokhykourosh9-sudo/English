@@ -29,8 +29,6 @@
       display: flex; align-items: center; gap: 0.5rem;
     }
     .badge i { font-size: 0.8rem; color: #8b8bff; }
-
-    /* ===== نمای انتخاب سطح ===== */
     .levels-view { display: block; animation: fadeIn 0.3s ease; }
     .levels-view h2 {
       font-weight: 500; font-size: 1.3rem; color: #c0c0e0; margin-bottom: 1.5rem;
@@ -80,8 +78,6 @@
     }
     .level-meta i { color: #8b8bff; font-size: 0.8rem; }
     .level-card.new-level .level-meta i { color: #ffb86b; }
-
-    /* ===== نمای بخش‌ها ===== */
     .sections-view { display: none; animation: fadeIn 0.3s ease; }
     .sections-view h2 {
       font-weight: 500; font-size: 1.3rem; color: #c0c0e0; margin-bottom: 1.5rem;
@@ -129,8 +125,6 @@
       font-size: 0.9rem; transition: all 0.25s;
     }
     .section-card:hover .section-card-arrow { color: #8b8bff; transform: translateX(-4px); }
-
-    /* ===== نمای کلمات ===== */
     .words-view { display: none; animation: fadeIn 0.3s ease; }
     .words-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -241,8 +235,6 @@
       text-align: center; font-size: 0.8rem; color: #4e4e6e;
       margin: 1.2rem 0 0.5rem; letter-spacing: 0.4px;
     }
-
-    /* ===== نمای متن ===== */
     .text-view { display: none; animation: fadeIn 0.3s ease; }
     .text-view.active { display: block; }
     .text-content {
@@ -267,12 +259,10 @@
     .text-line.speaker { background: linear-gradient(145deg, #15151f, #101018); border-color: #2f2f4a; }
     .text-line.speaker .en { color: #8b8bff; font-weight: 600; font-size: 0.9rem; }
     .text-line.speaker .fa { color: #a0a0e0; font-weight: 600; }
-
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0a0a0f; }
     ::-webkit-scrollbar-thumb { background: #2b2b3a; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f5a; }
-
     @media (max-width: 700px) {
       body { padding: 1rem; }
       .archive-header h1 { font-size: 1.4rem; }
@@ -303,8 +293,6 @@
         <i class="fas fa-database"></i> <span id="totalCount">۰ کلمه</span>
       </div>
     </header>
-
-    <!-- ===== سطح ۱: انتخاب ترم ===== -->
     <div class="levels-view" id="levelsView">
       <h2><i class="fas fa-graduation-cap"></i> ترم را انتخاب کنید</h2>
       <div class="levels-grid">
@@ -321,8 +309,6 @@
         </div>
       </div>
     </div>
-
-    <!-- ===== سطح ۲: انتخاب بخش ===== -->
     <div class="sections-view" id="sectionsView">
       <div class="back-bar">
         <button class="back-btn" id="backBtnLevels">
@@ -333,8 +319,6 @@
       <h2><i class="fas fa-folder-open"></i> بخش‌ها را انتخاب کنید</h2>
       <div class="sections-grid" id="sectionsGrid"></div>
     </div>
-
-    <!-- ===== سطح ۳: نمایش کلمات ===== -->
     <div class="words-view" id="wordsView">
       <div class="back-bar">
         <button class="back-btn" id="backBtn">
@@ -356,8 +340,6 @@
       <div class="word-grid" id="wordGrid"></div>
       <div class="word-count-info" id="countInfo"></div>
     </div>
-
-    <!-- ===== نمای متن ===== -->
     <div class="text-view" id="textView">
       <div class="back-bar">
         <button class="back-btn" id="backBtnText">
@@ -371,9 +353,6 @@
 
   <script>
     (function() {
-      // ============================================================
-      // LEVELS
-      // ============================================================
       const LEVEL_OLD = "old";
       const LEVEL_NEW = "new";
       const LEVEL_LABELS = {
@@ -381,9 +360,6 @@
         [LEVEL_NEW]: "ترم جدید (آقای شفیعی)"
       };
 
-      // ============================================================
-      // SECTION NAMES
-      // ============================================================
       const SEC_COLLOQUIAL = "Colloquial English 4 & 5";
       const SEC_WORKBOOK_5A = "Workbook 5A";
       const SEC_WORKBOOK_5B = "Workbook 5B";
@@ -404,14 +380,11 @@
       const SEC_TRANS_522 = "ترجمه 5.22";
       const SEC_TRANS_523 = "ترجمه 5.23";
 
-      // بخش جدید ترم جدید
       const SEC_REVIEW_65 = "Review and Check 65";
-const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
-      // ============================================================
-      // تعریف بخش‌ها (با سطح و نوع)
-      // ============================================================
+      const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
+      const SEC_LISTEN_61 = "Listening 6.1";
+      
       const sections = [
-        // --- ترم قبلی: کلمات ---
         { id: SEC_COLLOQUIAL, level: LEVEL_OLD, type: "words", icon: "fa-comments" },
         { id: SEC_WORKBOOK_5A, level: LEVEL_OLD, type: "words", icon: "fa-book" },
         { id: SEC_WORKBOOK_5B, level: LEVEL_OLD, type: "words", icon: "fa-book-open" },
@@ -428,63 +401,57 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
         { id: SEC_LISTEN_515, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
         { id: SEC_LISTEN_516, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
         { id: SEC_LISTEN_525, level: LEVEL_OLD, type: "words", icon: "fa-headphones" },
-        // --- ترم قبلی: متن ---
         { id: SEC_TRANS_521, level: LEVEL_OLD, type: "text", icon: "fa-language" },
         { id: SEC_TRANS_522, level: LEVEL_OLD, type: "text", icon: "fa-language" },
         { id: SEC_TRANS_523, level: LEVEL_OLD, type: "text", icon: "fa-language" },
-       // --- ترم جدید ---
-{ id: SEC_REVIEW_65, level: LEVEL_NEW, type: "words", icon: "fa-star" },
-{ id: SEC_TEXT_SCHOOL_PRINCIPAL, level: LEVEL_NEW, type: "text", icon: "fa-language" }
+        { id: SEC_REVIEW_65, level: LEVEL_NEW, type: "words", icon: "fa-star" },
+        { id: SEC_TEXT_SCHOOL_PRINCIPAL, level: LEVEL_NEW, type: "text", icon: "fa-language" },
+        { id: SEC_LISTEN_61, level: LEVEL_NEW, type: "text", icon: "fa-headphones" }
+      ];
 
-      // ============================================================
-      // داده‌های بخش Review and Check 65 (ترم جدید)
-      // ============================================================
       const REVIEW_65_WORDS = [
-  { word: "Principal", fa: "مدیر مدرسه، سرپرست", syn: "head, headmaster, director, chief", def: "The person in charge of a school or organization." },
-  { word: "Education", fa: "آموزش، تحصیلات", syn: "schooling, teaching, instruction, learning", def: "The process of receiving or giving systematic instruction." },
-  { word: "Transformed", fa: "دگرگون کرد، متحول کرد", syn: "changed, converted, altered, revolutionized", def: "Changed completely in form, appearance, or nature." },
-  { word: "Academic", fa: "علمی، دانشگاهی؛ اهل درس", syn: "scholarly, educational, intellectual, studious", def: "Relating to education or scholarship; good at studying." },
-  { word: "Plodder", fa: "آدم کند و پرتلاش، زحمتکش بی‌استعداد", syn: "slow worker, hard trier, slogger", def: "A person who works slowly and steadily but without brilliance." },
-  { word: "Fixed period", fa: "دوره ثابت، مدت معین", syn: "set time, fixed term, limited period", def: "A specific and unchangeable length of time." },
-  { word: "Essential", fa: "ضروری، اساسی", syn: "necessary, vital, crucial, fundamental", def: "Absolutely necessary; extremely important." },
-  { word: "Every single one of them", fa: "هر یک از آن‌ها، تک‌تک آن‌ها", syn: "each one, all of them, every last one", def: "Used to emphasize every individual in a group." },
-  { word: "Responsible", fa: "مسئول، پاسخگو", syn: "accountable, liable, in charge, dependable", def: "Having a duty to deal with something; being the cause of something." },
-  { word: "Situations", fa: "موقعیت‌ها، وضعیت‌ها", syn: "circumstances, conditions, cases, scenarios", def: "Sets of circumstances in which one finds oneself." },
-  { word: "Arise", fa: "پیش آمدن، بروز کردن، به وجود آمدن", syn: "occur, emerge, appear, come up", def: "To come into being or emerge, especially of a problem." },
-  { word: "Be it with antisocial behavior", fa: "خواه مربوط به رفتار ضداجتماعی باشد", syn: "whether it involves antisocial behavior, including antisocial conduct", def: "Used to introduce examples, including antisocial behavior." },
-  { word: "Turning up", fa: "ظاهر شدن، حاضر شدن", syn: "arriving, appearing, showing up", def: "Arriving or appearing unexpectedly." },
-  { word: "Policy", fa: "سیاست، خط‌مشی، رویه", syn: "rule, guideline, procedure, protocol", def: "A course or principle of action adopted by an organization." },
-  { word: "Remaining", fa: "ماندن، باقی ماندن", syn: "staying, continuing, lingering", def: "Continuing to exist or stay in a particular state." },
-  { word: "Non-confrontational", fa: "غیرتقابلی، بدون درگیری", syn: "peaceful, non-aggressive, conciliatory, calm", def: "Avoiding confrontation or conflict." },
-  { word: "Shout", fa: "فریاد زدن، داد زدن", syn: "yell, scream, holler, cry out", def: "To say something very loudly." },
-  { word: "Visible", fa: "قابل مشاهده، در دیدرس", syn: "noticeable, seeable, apparent, observable", def: "Able to be seen or noticed." },
-  { word: "Niggling", fa: "آزاردهنده، مدام فکر را مشغول کردن", syn: "bothering, worrying, nagging, troubling", def: "Causing slight but persistent annoyance or worry." },
-  { word: "Fester", fa: "چرک کردن، بدتر شدن (مشکل/احساس)", syn: "worsen, intensify, rot, inflame", def: "To become worse over time, especially of a problem or feeling." },
-  { word: "Solution", fa: "راه‌حل، حل", syn: "answer, remedy, resolution, fix", def: "A means of solving a problem or dealing with a difficult situation." },
-  { word: "Wrestling coach", fa: "مربی کشتی", syn: "wrestling trainer, wrestling instructor", def: "A person who trains wrestlers." },
-  { word: "My heart is usually racing pretty fast", fa: "قلبم معمولاً خیلی تند می‌زند", syn: "my heart beats fast, my heart pounds rapidly", def: "My heart beats very quickly, usually from excitement or nerves." },
-  { word: "Referee", fa: "داور", syn: "umpire, judge, arbiter", def: "An official who watches a game or match closely to enforce the rules." },
-  { word: "Constantly", fa: "به‌طور مداوم، دائم", syn: "continuously, continually, persistently", def: "Continuously over a period of time." },
-  { word: "Junior", fa: "جوان‌تر، پایین‌رتبه‌تر (در ورزش/مدرسه)", syn: "younger, lower-level, subordinate", def: "Of a lower rank or younger age, especially in sports or school." },
-  { word: "Varsity", fa: "تیم اصلی دانشگاه/مدرسه", syn: "first team, senior team, main team", def: "The main team representing a university or school." },
-  { word: "Resting", fa: "استراحت کردن، تکیه دادن", syn: "reposing, relaxing, leaning, lying", def: "Relaxing or being supported by something." },
-  { word: "Schoolwork", fa: "تکالیف مدرسه، کار درسی", syn: "homework, assignments, coursework", def: "Work done for school, especially homework." },
-  { word: "Schedules", fa: "برنامه‌ها، زمان‌بندی‌ها", syn: "timetables, plans, agendas, calendars", def: "Plans for carrying out a process or procedure." },
-  { word: "Dentist", fa: "دندان‌پزشک", syn: "dental doctor, orthodontist", def: "A person qualified to treat the teeth and gums." },
-  { word: "Go with the flow", fa: "همراه جریان شدن، با شرایط کنار آمدن", syn: "adapt, accept the situation, be flexible", def: "To be relaxed and accept a situation rather than trying to control it." },
-  { word: "Surrounded", fa: "احاطه شده، محاصره شده", syn: "encircled, enclosed, ringed, besieged", def: "All around a particular place or thing." },
-  { word: "Showing effort", fa: "تلاش نشان دادن", syn: "making an effort, trying hard, exerting oneself", def: "Demonstrating that one is trying hard." },
-  { word: "Staying focused", fa: "متمرکز ماندن", syn: "remaining attentive, keeping concentration", def: "Continuing to pay attention to a task." },
-  { word: "Discourage", fa: "دلسرد کردن، discouraging", syn: "dishearten, demotivate, deter, put off", def: "To cause someone to lose confidence or enthusiasm." },
-  { word: "Rest up", fa: "استراحت کردن، خوب استراحت کردن", syn: "recover, relax, take a rest", def: "To rest in order to recover from effort or injury." },
-  { word: "Season-ending", fa: "پایان‌دهنده فصل (مسابقات)", syn: "end-of-season, season-final, concluding the season", def: "Causing the end of a sports season, especially due to injury." },
-  { word: "Attitude", fa: "نگرش، طرز فکر", syn: "mindset, outlook, disposition, approach", def: "A settled way of thinking or feeling about something." },
-  { word: "I can handle anything", fa: "می‌توانم از عهده هر چیزی برآیم", syn: "I can deal with anything, I can manage everything", def: "I am capable of dealing with any situation." }
-];
+        { word: "Principal", fa: "مدیر مدرسه، سرپرست", syn: "head, headmaster, director, chief", def: "The person in charge of a school or organization." },
+        { word: "Education", fa: "آموزش، تحصیلات", syn: "schooling, teaching, instruction, learning", def: "The process of receiving or giving systematic instruction." },
+        { word: "Transformed", fa: "دگرگون کرد، متحول کرد", syn: "changed, converted, altered, revolutionized", def: "Changed completely in form, appearance, or nature." },
+        { word: "Academic", fa: "علمی، دانشگاهی؛ اهل درس", syn: "scholarly, educational, intellectual, studious", def: "Relating to education or scholarship; good at studying." },
+        { word: "Plodder", fa: "آدم کند و پرتلاش، زحمتکش بی‌استعداد", syn: "slow worker, hard trier, slogger", def: "A person who works slowly and steadily but without brilliance." },
+        { word: "Fixed period", fa: "دوره ثابت، مدت معین", syn: "set time, fixed term, limited period", def: "A specific and unchangeable length of time." },
+        { word: "Essential", fa: "ضروری، اساسی", syn: "necessary, vital, crucial, fundamental", def: "Absolutely necessary; extremely important." },
+        { word: "Every single one of them", fa: "هر یک از آن‌ها، تک‌تک آن‌ها", syn: "each one, all of them, every last one", def: "Used to emphasize every individual in a group." },
+        { word: "Responsible", fa: "مسئول، پاسخگو", syn: "accountable, liable, in charge, dependable", def: "Having a duty to deal with something; being the cause of something." },
+        { word: "Situations", fa: "موقعیت‌ها، وضعیت‌ها", syn: "circumstances, conditions, cases, scenarios", def: "Sets of circumstances in which one finds oneself." },
+        { word: "Arise", fa: "پیش آمدن، بروز کردن، به وجود آمدن", syn: "occur, emerge, appear, come up", def: "To come into being or emerge, especially of a problem." },
+        { word: "Be it with antisocial behavior", fa: "خواه مربوط به رفتار ضداجتماعی باشد", syn: "whether it involves antisocial behavior, including antisocial conduct", def: "Used to introduce examples, including antisocial behavior." },
+        { word: "Turning up", fa: "ظاهر شدن، حاضر شدن", syn: "arriving, appearing, showing up", def: "Arriving or appearing unexpectedly." },
+        { word: "Policy", fa: "سیاست، خط‌مشی، رویه", syn: "rule, guideline, procedure, protocol", def: "A course or principle of action adopted by an organization." },
+        { word: "Remaining", fa: "ماندن، باقی ماندن", syn: "staying, continuing, lingering", def: "Continuing to exist or stay in a particular state." },
+        { word: "Non-confrontational", fa: "غیرتقابلی، بدون درگیری", syn: "peaceful, non-aggressive, conciliatory, calm", def: "Avoiding confrontation or conflict." },
+        { word: "Shout", fa: "فریاد زدن، داد زدن", syn: "yell, scream, holler, cry out", def: "To say something very loudly." },
+        { word: "Visible", fa: "قابل مشاهده، در دیدرس", syn: "noticeable, seeable, apparent, observable", def: "Able to be seen or noticed." },
+        { word: "Niggling", fa: "آزاردهنده، مدام فکر را مشغول کردن", syn: "bothering, worrying, nagging, troubling", def: "Causing slight but persistent annoyance or worry." },
+        { word: "Fester", fa: "چرک کردن، بدتر شدن (مشکل/احساس)", syn: "worsen, intensify, rot, inflame", def: "To become worse over time, especially of a problem or feeling." },
+        { word: "Solution", fa: "راه‌حل، حل", syn: "answer, remedy, resolution, fix", def: "A means of solving a problem or dealing with a difficult situation." },
+        { word: "Wrestling coach", fa: "مربی کشتی", syn: "wrestling trainer, wrestling instructor", def: "A person who trains wrestlers." },
+        { word: "My heart is usually racing pretty fast", fa: "قلبم معمولاً خیلی تند می‌زند", syn: "my heart beats fast, my heart pounds rapidly", def: "My heart beats very quickly, usually from excitement or nerves." },
+        { word: "Referee", fa: "داور", syn: "umpire, judge, arbiter", def: "An official who watches a game or match closely to enforce the rules." },
+        { word: "Constantly", fa: "به‌طور مداوم، دائم", syn: "continuously, continually, persistently", def: "Continuously over a period of time." },
+        { word: "Junior", fa: "جوان‌تر، پایین‌رتبه‌تر (در ورزش/مدرسه)", syn: "younger, lower-level, subordinate", def: "Of a lower rank or younger age, especially in sports or school." },
+        { word: "Varsity", fa: "تیم اصلی دانشگاه/مدرسه", syn: "first team, senior team, main team", def: "The main team representing a university or school." },
+        { word: "Resting", fa: "استراحت کردن، تکیه دادن", syn: "reposing, relaxing, leaning, lying", def: "Relaxing or being supported by something." },
+        { word: "Schoolwork", fa: "تکالیف مدرسه، کار درسی", syn: "homework, assignments, coursework", def: "Work done for school, especially homework." },
+        { word: "Schedules", fa: "برنامه‌ها، زمان‌بندی‌ها", syn: "timetables, plans, agendas, calendars", def: "Plans for carrying out a process or procedure." },
+        { word: "Dentist", fa: "دندان‌پزشک", syn: "dental doctor, orthodontist", def: "A person qualified to treat the teeth and gums." },
+        { word: "Go with the flow", fa: "همراه جریان شدن، با شرایط کنار آمدن", syn: "adapt, accept the situation, be flexible", def: "To be relaxed and accept a situation rather than trying to control it." },
+        { word: "Surrounded", fa: "احاطه شده، محاصره شده", syn: "encircled, enclosed, ringed, besieged", def: "All around a particular place or thing." },
+        { word: "Showing effort", fa: "تلاش نشان دادن", syn: "making an effort, trying hard, exerting oneself", def: "Demonstrating that one is trying hard." },
+        { word: "Staying focused", fa: "متمرکز ماندن", syn: "remaining attentive, keeping concentration", def: "Continuing to pay attention to a task." },
+        { word: "Discourage", fa: "دلسرد کردن", syn: "dishearten, demotivate, deter, put off", def: "To cause someone to lose confidence or enthusiasm." },
+        { word: "Rest up", fa: "استراحت کردن، خوب استراحت کردن", syn: "recover, relax, take a rest", def: "To rest in order to recover from effort or injury." },
+        { word: "Season-ending", fa: "پایان‌دهنده فصل (مسابقات)", syn: "end-of-season, season-final, concluding the season", def: "Causing the end of a sports season, especially due to injury." },
+        { word: "Attitude", fa: "نگرش، طرز فکر", syn: "mindset, outlook, disposition, approach", def: "A settled way of thinking or feeling about something." },
+        { word: "I can handle anything", fa: "می‌توانم از عهده هر چیزی برآیم", syn: "I can deal with anything, I can manage everything", def: "I am capable of dealing with any situation." }
+      ];
 
-      // ============================================================
-      // VOCABULARY DATA (ترم قبلی) — همان داده‌های قبلی
-      // ============================================================
       const rawDataOld = [
         // ==================== Colloquial English 4 & 5 ====================
         { word: "Forgiven", fa: "بخشیده‌شده", syn: "pardoned, excused, absolved, forgiven", def: "Having been pardoned or excused for a mistake or wrongdoing.", section: SEC_COLLOQUIAL },
@@ -969,7 +936,7 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
       ];
 
       // ============================================================
-      // متن‌های ترجمه (ترم قبلی)
+      // متن‌های ترجمه (ترم قبلی + ترم جدید)
       // ============================================================
       const textSections = {
         [SEC_TRANS_521]: [
@@ -986,53 +953,106 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
           { speaker: true, en: "I: Can you tell us something about the effects of stress on the body and mind?", fa: "مصاحبه‌کننده: می‌توانید درباره تأثیرات استرس بر جسم و ذهن چیزی بگویید؟" }
         ],
         [SEC_TRANS_522]: [],
-         [SEC_TRANS_523]: [],
+        [SEC_TRANS_523]: [],
 
-  [SEC_TEXT_SCHOOL_PRINCIPAL]: [
-    { speaker: true, en: "The school principal", fa: "مدیر مدرسه" },
-    { en: "Education transformed my life. I wasn't academic, I was a plodder.", fa: "آموزش زندگی من را دگرگون کرد. من اهل درس نبودم، آدمی کند و پرتلاش بودم." },
-    { en: "I had the most fantastic teachers.", fa: "من فوق‌العاده‌ترین معلم‌ها را داشتم." },
-    { en: "In a way, that's where the stress and worry of this job comes from, the knowledge that a school can make a huge difference to the lives of young people.", fa: "به یک معنا، استرس و نگرانی این شغل از همین‌جا می‌آید؛ این آگاهی که یک مدرسه می‌تواند تفاوت عظیمی در زندگی جوانان ایجاد کند." },
-    { en: "Children are here for only a fixed period; any time that is lost, they'll never get back.", fa: "کودکان فقط برای یک دوره ثابت اینجا هستند؛ هر زمانی که از دست برود، هرگز بازنمی‌گردد." },
-    { en: "There are 1,100 people in the building whose jobs are all essential to the running of the school, and I need to make sure that every single one of them is doing what they need to be doing.", fa: "۱۱۰۰ نفر در این ساختمان هستند که شغل همه آن‌ها برای اداره مدرسه ضروری است، و من باید مطمئن شوم که تک‌تک آن‌ها کاری را که باید انجام می‌دهند، انجام می‌دهند." },
-    { en: "Our cleaners are as important as our teaching staff.", fa: "نظافتچی‌های ما به همان اندازه کادر آموزشی ما مهم هستند." },
-    { en: "Nothing can prepare you for being responsible for it all.", fa: "هیچ چیز نمی‌تواند شما را برای مسئول بودن در قبال همه این‌ها آماده کند." },
-    { en: "However, most stressful situations that arise, be it with antisocial behavior or angry parents turning up, we have systems to deal with them.", fa: "با این حال، بیشتر موقعیت‌های پراسترسی که پیش می‌آید، خواه مربوط به رفتار ضداجتماعی باشد یا ظاهر شدن والدین عصبانی، ما سیستم‌هایی برای مقابله با آن‌ها داریم." },
-    { en: "When I arrived in 2012, I introduced a policy for both teachers and students of always remaining calm and non-confrontational.", fa: "وقتی در سال ۲۰۱۲ آمدم، سیاستی برای معلمان و دانش‌آموزان معرفی کردم که همیشه آرام و غیرتقابلی بمانند." },
-    { en: "The minute you shout, people don't listen to you; they just focus on the noise you're creating.", fa: "همین که فریاد بزنید، مردم به شما گوش نمی‌دهند؛ آن‌ها فقط روی سروصدایی که ایجاد می‌کنید تمرکز می‌کنند." },
-    { en: "The other thing that helps me remain calm is being highly visible, so that everyone—parents and those in school—can talk to me as soon as something is niggling them.", fa: "چیز دیگری که به من کمک می‌کند آرام بمانم، بسیار در دیدرس بودن است، تا همه — والدین و کسانی که در مدرسه هستند — به محض اینکه چیزی آزارشان می‌دهد بتوانند با من صحبت کنند." },
-    { en: "It's when things fester that they create the most stress.", fa: "وقتی مشکلات بدتر می‌شوند و می‌چرکند، بیشترین استرس را ایجاد می‌کنند." },
-    { en: "So I'm at the school gate at the start and end of every day.", fa: "بنابراین من در ابتدا و انتهای هر روز دم در مدرسه هستم." },
-    { en: "I'm an organized person; I won't leave my office without getting everything ready for the next morning.", fa: "من آدم سازمان‌یافته‌ای هستم؛ بدون آماده کردن همه‌چیز برای صبح روز بعد، دفترم را ترک نمی‌کنم." },
-    { en: "One rule I try to stick to is that I do my work at work; I'll stay late to get it finished, but I won't take it home.", fa: "یک قاعده‌ای که سعی می‌کنم به آن پایبند باشم این است که کارم را سر کار انجام دهم؛ تا دیروقت می‌مانم تا تمامش کنم، اما آن را به خانه نمی‌برم." },
-    { en: "And I run. If there's something I need to deal with, I can usually find a solution on my run, and by the time I get home I'm relaxed.", fa: "و من می‌دوم. اگر چیزی باشد که باید با آن کنار بیایم، معمولاً می‌توانم در حین دویدن راه‌حلی پیدا کنم، و تا وقتی به خانه می‌رسم آرام شده‌ام." },
-    { speaker: true, en: "The high school wrestling coach", fa: "مربی کشتی دبیرستان" },
-    { en: "When I'm watching one of my guys wrestle a match, my heart is usually racing pretty fast.", fa: "وقتی می‌بینم یکی از بچه‌هایم در یک مسابقه کشتی می‌گیرد، قلبم معمولاً خیلی تند می‌زند." },
-    { en: "I can get pretty worked up if I think the referee made a bad call, but most of the time I can stay calm and in control.", fa: "اگر فکر کنم داور تصمیم بدی گرفته، ممکن است خیلی عصبانی شوم، اما بیشتر اوقات می‌توانم آرام و مسلط بمانم." },
-    { en: "I'm no use to my guys if I'm constantly yelling at the referee.", fa: "اگر مدام سر داور فریاد بزنم، برای بچه‌هایم بی‌فایده‌ام." },
-    { en: "As a junior varsity wrestling coach, I have a lot of responsibility resting on my shoulders.", fa: "به عنوان مربی کشتی تیم اصلی جوانان، مسئولیت زیادی روی دوشم سنگینی می‌کند." },
-    { en: "I'm teaching my guys how to wrestle, how to balance practice with schoolwork.", fa: "من به بچه‌هایم کشتی گرفتن را یاد می‌دهم، اینکه چگونه تمرین را با تکالیف مدرسه متعادل کنند." },
-    { en: "I also have to deal with the kids' schedules—who can't make a practice because their mom scheduled a dentist appointment, who can't come to an important match on a Saturday because he's going to a family wedding.", fa: "من همچنین باید با برنامه‌های بچه‌ها سر و کله بزنم — کی به خاطر قرار دندان‌پزشکی که مادرش تنظیم کرده نمی‌تواند به تمرین بیاید، کی به خاطر عروسی خانوادگی نمی‌تواند شنبه به یک مسابقه مهم بیاید." },
-    { en: "Most of these things are beyond my control and there's really nothing I can do about them, so I just try to just go with the flow.", fa: "بیشتر این چیزها از کنترل من خارج است و واقعاً کاری نمی‌توانم درباره‌شان بکنم، پس فقط سعی می‌کنم با جریان همراه شوم." },
-    { en: "The best way for me to stay calm while surrounded by 23 energetic boys is to remind myself that they wouldn't be on the team if they weren't interested in the sport.", fa: "بهترین راه برای اینکه در میان ۲۳ پسر پرانرژی آرام بمانم این است که به خودم یادآوری کنم که اگر به این ورزش علاقه نداشتند، در تیم نبودند." },
-    { en: "When the kids are showing effort and staying focused in practices, I won't discourage them by yelling or being mean.", fa: "وقتی بچه‌ها در تمرین‌ها تلاش نشان می‌دهند و متمرکز می‌مانند، با فریاد زدن یا بدرفتاری دلسردشان نمی‌کنم." },
-    { en: "I don't expect from them to do moves they're not ready for yet.", fa: "از آن‌ها انتظار ندارم حرکاتی را انجام دهند که هنوز برایش آماده نیستند." },
-    { en: "When I was a wrestler in college, there was a period when I was injured and I felt I was letting my coaches down.", fa: "وقتی در دانشگاه کشتی‌گیر بودم، دوره‌ای بود که مصدوم شدم و حس می‌کردم مربیانم را ناامید می‌کنم." },
-    { en: "Then one of them told me the best thing I could do was to give my injury time to heal.", fa: "بعد یکی از آن‌ها به من گفت بهترین کاری که می‌توانم بکنم این است که به آسیبم زمان بدهم تا بهبود یابد." },
-    { en: "He told me to go home, rest up, and leave all my stress in the car.", fa: "او به من گفت برو خانه، خوب استراحت کن، و همه استرست را در ماشین بگذار." },
-    { en: "And I did.", fa: "و من همین کار را کردم." },
-    { en: "So, I guess the point is whether I'm dealing with 23 high school kids or a season-ending injury, as long as I'm calm and I have a good attitude, I can handle anything.", fa: "پس فکر می‌کنم نکته این است که چه با ۲۳ نوجوان دبیرستانی سر و کار داشته باشم چه با مصدومیتی که فصل را تمام می‌کند، تا زمانی که آرام باشم و نگرش خوبی داشته باشم، می‌توانم از عهده هر چیزی برآیم." }
-  ]
-};
-      
+        [SEC_TEXT_SCHOOL_PRINCIPAL]: [
+          { speaker: true, en: "The school principal", fa: "مدیر مدرسه" },
+          { en: "Education transformed my life. I wasn't academic, I was a plodder.", fa: "آموزش زندگی من را دگرگون کرد. من اهل درس نبودم، آدمی کند و پرتلاش بودم." },
+          { en: "I had the most fantastic teachers.", fa: "من فوق‌العاده‌ترین معلم‌ها را داشتم." },
+          { en: "In a way, that's where the stress and worry of this job comes from, the knowledge that a school can make a huge difference to the lives of young people.", fa: "به یک معنا، استرس و نگرانی این شغل از همین‌جا می‌آید؛ این آگاهی که یک مدرسه می‌تواند تفاوت عظیمی در زندگی جوانان ایجاد کند." },
+          { en: "Children are here for only a fixed period; any time that is lost, they'll never get back.", fa: "کودکان فقط برای یک دوره ثابت اینجا هستند؛ هر زمانی که از دست برود، هرگز بازنمی‌گردد." },
+          { en: "There are 1,100 people in the building whose jobs are all essential to the running of the school, and I need to make sure that every single one of them is doing what they need to be doing.", fa: "۱۱۰۰ نفر در این ساختمان هستند که شغل همه آن‌ها برای اداره مدرسه ضروری است، و من باید مطمئن شوم که تک‌تک آن‌ها کاری را که باید انجام می‌دهند، انجام می‌دهند." },
+          { en: "Our cleaners are as important as our teaching staff.", fa: "نظافتچی‌های ما به همان اندازه کادر آموزشی ما مهم هستند." },
+          { en: "Nothing can prepare you for being responsible for it all.", fa: "هیچ چیز نمی‌تواند شما را برای مسئول بودن در قبال همه این‌ها آماده کند." },
+          { en: "However, most stressful situations that arise, be it with antisocial behavior or angry parents turning up, we have systems to deal with them.", fa: "با این حال، بیشتر موقعیت‌های پراسترسی که پیش می‌آید، خواه مربوط به رفتار ضداجتماعی باشد یا ظاهر شدن والدین عصبانی، ما سیستم‌هایی برای مقابله با آن‌ها داریم." },
+          { en: "When I arrived in 2012, I introduced a policy for both teachers and students of always remaining calm and non-confrontational.", fa: "وقتی در سال ۲۰۱۲ آمدم، سیاستی برای معلمان و دانش‌آموزان معرفی کردم که همیشه آرام و غیرتقابلی بمانند." },
+          { en: "The minute you shout, people don't listen to you; they just focus on the noise you're creating.", fa: "همین که فریاد بزنید، مردم به شما گوش نمی‌دهند؛ آن‌ها فقط روی سروصدایی که ایجاد می‌کنید تمرکز می‌کنند." },
+          { en: "The other thing that helps me remain calm is being highly visible, so that everyone—parents and those in school—can talk to me as soon as something is niggling them.", fa: "چیز دیگری که به من کمک می‌کند آرام بمانم، بسیار در دیدرس بودن است، تا همه — والدین و کسانی که در مدرسه هستند — به محض اینکه چیزی آزارشان می‌دهد بتوانند با من صحبت کنند." },
+          { en: "It's when things fester that they create the most stress.", fa: "وقتی مشکلات بدتر می‌شوند و می‌چرکند، بیشترین استرس را ایجاد می‌کنند." },
+          { en: "So I'm at the school gate at the start and end of every day.", fa: "بنابراین من در ابتدا و انتهای هر روز دم در مدرسه هستم." },
+          { en: "I'm an organized person; I won't leave my office without getting everything ready for the next morning.", fa: "من آدم سازمان‌یافته‌ای هستم؛ بدون آماده کردن همه‌چیز برای صبح روز بعد، دفترم را ترک نمی‌کنم." },
+          { en: "One rule I try to stick to is that I do my work at work; I'll stay late to get it finished, but I won't take it home.", fa: "یک قاعده‌ای که سعی می‌کنم به آن پایبند باشم این است که کارم را سر کار انجام دهم؛ تا دیروقت می‌مانم تا تمامش کنم، اما آن را به خانه نمی‌برم." },
+          { en: "And I run. If there's something I need to deal with, I can usually find a solution on my run, and by the time I get home I'm relaxed.", fa: "و من می‌دوم. اگر چیزی باشد که باید با آن کنار بیایم، معمولاً می‌توانم در حین دویدن راه‌حلی پیدا کنم، و تا وقتی به خانه می‌رسم آرام شده‌ام." },
+          { speaker: true, en: "The high school wrestling coach", fa: "مربی کشتی دبیرستان" },
+          { en: "When I'm watching one of my guys wrestle a match, my heart is usually racing pretty fast.", fa: "وقتی می‌بینم یکی از بچه‌هایم در یک مسابقه کشتی می‌گیرد، قلبم معمولاً خیلی تند می‌زند." },
+          { en: "I can get pretty worked up if I think the referee made a bad call, but most of the time I can stay calm and in control.", fa: "اگر فکر کنم داور تصمیم بدی گرفته، ممکن است خیلی عصبانی شوم، اما بیشتر اوقات می‌توانم آرام و مسلط بمانم." },
+          { en: "I'm no use to my guys if I'm constantly yelling at the referee.", fa: "اگر مدام سر داور فریاد بزنم، برای بچه‌هایم بی‌فایده‌ام." },
+          { en: "As a junior varsity wrestling coach, I have a lot of responsibility resting on my shoulders.", fa: "به عنوان مربی کشتی تیم اصلی جوانان، مسئولیت زیادی روی دوشم سنگینی می‌کند." },
+          { en: "I'm teaching my guys how to wrestle, how to balance practice with schoolwork.", fa: "من به بچه‌هایم کشتی گرفتن را یاد می‌دهم، اینکه چگونه تمرین را با تکالیف مدرسه متعادل کنند." },
+          { en: "I also have to deal with the kids' schedules—who can't make a practice because their mom scheduled a dentist appointment, who can't come to an important match on a Saturday because he's going to a family wedding.", fa: "من همچنین باید با برنامه‌های بچه‌ها سر و کله بزنم — کی به خاطر قرار دندان‌پزشکی که مادرش تنظیم کرده نمی‌تواند به تمرین بیاید، کی به خاطر عروسی خانوادگی نمی‌تواند شنبه به یک مسابقه مهم بیاید." },
+          { en: "Most of these things are beyond my control and there's really nothing I can do about them, so I just try to just go with the flow.", fa: "بیشتر این چیزها از کنترل من خارج است و واقعاً کاری نمی‌توانم درباره‌شان بکنم، پس فقط سعی می‌کنم با جریان همراه شوم." },
+          { en: "The best way for me to stay calm while surrounded by 23 energetic boys is to remind myself that they wouldn't be on the team if they weren't interested in the sport.", fa: "بهترین راه برای اینکه در میان ۲۳ پسر پرانرژی آرام بمانم این است که به خودم یادآوری کنم که اگر به این ورزش علاقه نداشتند، در تیم نبودند." },
+          { en: "When the kids are showing effort and staying focused in practices, I won't discourage them by yelling or being mean.", fa: "وقتی بچه‌ها در تمرین‌ها تلاش نشان می‌دهند و متمرکز می‌مانند، با فریاد زدن یا بدرفتاری دلسردشان نمی‌کنم." },
+          { en: "I don't expect from them to do moves they're not ready for yet.", fa: "از آن‌ها انتظار ندارم حرکاتی را انجام دهند که هنوز برایش آماده نیستند." },
+          { en: "When I was a wrestler in college, there was a period when I was injured and I felt I was letting my coaches down.", fa: "وقتی در دانشگاه کشتی‌گیر بودم، دوره‌ای بود که مصدوم شدم و حس می‌کردم مربیانم را ناامید می‌کنم." },
+          { en: "Then one of them told me the best thing I could do was to give my injury time to heal.", fa: "بعد یکی از آن‌ها به من گفت بهترین کاری که می‌توانم بکنم این است که به آسیبم زمان بدهم تا بهبود یابد." },
+          { en: "He told me to go home, rest up, and leave all my stress in the car.", fa: "او به من گفت برو خانه، خوب استراحت کن، و همه استرست را در ماشین بگذار." },
+          { en: "And I did.", fa: "و من همین کار را کردم." },
+                   { en: "So, I guess the point is whether I'm dealing with 23 high school kids or a season-ending injury, as long as I'm calm and I have a good attitude, I can handle anything.", fa: "پس فکر می‌کنم نکته این است که چه با ۲۳ نوجوان دبیرستانی سر و کار داشته باشم چه با مصدومیتی که فصل را تمام می‌کند، تا زمانی که آرام باشم و نگرش خوبی داشته باشم، می‌توانم از عهده هر چیزی برآیم." }
+        ],
+
+        [SEC_LISTEN_61]: [
+          { en: "Hi, I'm Louise. I work for a local newspaper here in London.", fa: "سلام، من لوئیز هستم. من برای یک روزنامه محلی اینجا در لندن کار می‌کنم." },
+          { en: "I love writing and I really enjoy interviewing, but there's one thing about my job I really hate – and that's public speaking.", fa: "من عاشق نوشتن هستم و واقعاً از مصاحبه کردن لذت می‌برم، اما یک چیز در شغلم وجود دارد که واقعاً از آن متنفرم — و آن صحبت کردن در جمع است." },
+          { en: "The problem is that no matter what work you do, speaking in public is almost impossible to avoid.", fa: "مشکل این است که مهم نیست چه کاری انجام می‌دهید، صحبت کردن در جمع تقریباً غیرقابل اجتناب است." },
+          { en: "These days, most roles require communication skills.", fa: "این روزها، بیشتر مشاغل به مهارت‌های ارتباطی نیاز دارند." },
+          { en: "From small presentations to big conference speeches, you need to be able to deliver a message clearly and confidently.", fa: "از ارائه‌های کوچک تا سخنرانی‌های بزرگ کنفرانسی، شما باید بتوانید پیامی را به‌وضوح و با اطمینان منتقل کنید." },
+          { en: "But for people like me this isn't easy. I find speaking in public terrifying.", fa: "اما برای افرادی مثل من این کار آسان نیست. من صحبت کردن در جمع را وحشتناک می‌یابم." },
+          { en: "I become tense and nervous and find it very difficult to relax.", fa: "من مضطرب و عصبی می‌شوم و آرام شدن برایم بسیار دشوار است." },
+          { en: "So that's why I've come here – to the Royal Academy of Dramatic Art.", fa: "به همین دلیل به اینجا آمده‌ام — به آکادمی سلطنتی هنرهای نمایشی." },
+          { en: "RADA first opened in the Haymarket in London in 1904.", fa: "رادا نخستین بار در سال ۱۹۰۴ در های‌مارکت لندن افتتاح شد." },
+          { en: "It offers training for theater specialists, including actors, stage managers, directors, and designers.", fa: "این آکادمی برای متخصصان تئاتر، از جمله بازیگران، مدیران صحنه، کارگردانان و طراحان، آموزش ارائه می‌دهد." },
+          { en: "It has become one of the most famous acting schools in the world and some of the entertainment industry's biggest names have studied here.", fa: "این آکادمی به یکی از مشهورترین مدارس بازیگری در جهان تبدیل شده است و برخی از بزرگ‌ترین نام‌های صنعت سرگرمی در اینجا تحصیل کرده‌اند." },
+          { en: "But what am I doing here? Well, it's about time I overcame my fear of public speaking, and to do this I need to become a good actor.", fa: "اما من اینجا چه می‌کنم؟ خب، وقت آن است که بر ترس خود از صحبت کردن در جمع غلبه کنم، و برای این کار باید یک بازیگر خوب شوم." },
+          { en: "After all, actors and public speakers use a lot of the same skills.", fa: "به‌هرحال، بازیگران و سخنرانان عمومی از بسیاری از مهارت‌های مشترک استفاده می‌کنند." },
+          { en: "Both should tell a story and both should engage an audience.", fa: "هر دو باید داستانی را روایت کنند و هر دو باید مخاطب را درگیر کنند." },
+          { en: "Because of this, RADA runs several public speaking courses into a series of individuals and of course, individuals are never as scary as the mass. Does that make sense?", fa: "به همین دلیل، رادا چندین دوره سخنرانی عمومی را به‌صورت مجموعه‌ای از جلسات فردی برگزار می‌کند و البته، افراد هرگز به اندازه جمعیت ترسناک نیستند. آیا این منطقی است؟" },
+          { en: "People come here to develop an actor's approach to speaking effectively and Sandie – an actor for over 30 years – is going to show us the way.", fa: "مردم به اینجا می‌آیند تا رویکرد یک بازیگر را برای صحبت کردن مؤثر پرورش دهند و سندی — بازیگری با بیش از ۳۰ سال سابقه — قرار است راه را به ما نشان دهد." },
+          { en: "The RADA approach to public speaking can be summarized in three words – think, breathe, speak.", fa: "رویکرد رادا به سخنرانی عمومی را می‌توان در سه کلمه خلاصه کرد — فکر کن، نفس بکش، صحبت کن." },
+          { en: "First, we're going to focus on the 'think' part.", fa: "ابتدا، ما روی بخش «فکر کردن» تمرکز می‌کنیم." },
+          { en: "\"Tell me if anything doesn't make sense.\" \"No, it does and I've always wanted a really grown-up …\"", fa: "«اگر چیزی نامفهوم است به من بگو.» «نه، منطقی است و من همیشه یک ... خیلی بزرگسالانه می‌خواستم …»" },
+          { en: "First, we're going to focus on the \"think\" part.", fa: "ابتدا، ما روی بخش «فکر کردن» تمرکز می‌کنیم." },
+          { en: "\"First of all, I hope you don't mind me asking, but why are you here?\"", fa: "«اول از همه، امیدوارم مشکلی با پرسیدنم نداشته باشی، اما چرا اینجایی؟»" },
+          { en: "\"Um, well I tend to do a lot of one-to-one work with people when I'm interviewing them …\"", fa: "«ام، خب من وقتی با مردم مصاحبه می‌کنم، معمولاً کارهای یک‌به‌یک زیادی با آن‌ها انجام می‌دهم …»" },
+          { en: "At this stage, you talk through your concerns and set an objective for the session.", fa: "در این مرحله، شما درباره نگرانی‌هایتان صحبت می‌کنید و هدفی برای جلسه تعیین می‌کنید." },
+          { en: "\"… there's a big group of people and they're not behind a microphone or TV camera, I get so nervous - even when I'm meeting new people at parties or dinner parties, so it would just be good to learn a few techniques to feel more confident\"", fa: "«… یک گروه بزرگ از مردم هستند و پشت میکروفون یا دوربین تلویزیون نیستند، من خیلی عصبی می‌شوم — حتی وقتی در مهمانی‌ها یا شام‌های رسمی با افراد جدید آشنا می‌شوم، پس یادگیری چند تکنیک برای احساس اعتمادبه‌نفس بیشتر خوب خواهد بود»" },
+          { en: "\"OK, so …\"", fa: "«باشه، خب …»" },
+          { en: "Then you give a presentation in your usual style and get some interesting feedback from Sandie.", fa: "سپس شما یک ارائه به سبک معمول خودتان انجام می‌دهید و بازخورد جالبی از سندی دریافت می‌کنید." },
+          { en: "\"… So, that's about it.\" \"Very, very well done. Thank you very much indeed. Really well done, Lou. How was that for you?", fa: "«… خب، تقریباً همین بود.» «خیلی خیلی خوب انجام دادی. واقعاً ازت ممنونم. واقعاً عالی بود، لو. چطور بود برایت؟" },
+          { en: "So I think you're absolutely charming, Lou. You come across with a real positive energy.", fa: "پس من فکر می‌کنم تو کاملاً جذاب هستی، لو. تو با یک انرژی مثبت واقعی ظاهر می‌شوی." },
+          { en: "You've got a lovely open face. You very clearly are naturally engaging, which means I, as your audience, am naturally engaged.", fa: "تو یک چهره باز و دوست‌داشتنی داری. تو به‌وضوح به‌طور طبیعی گیرا هستی، که یعنی من، به‌عنوان مخاطبت، به‌طور طبیعی درگیر می‌شوم." },
+          { en: "You're friendly, you're affable and you've got a great smile, which is wonderful.", fa: "تو خوش‌برخورد هستی، خوش‌مشرب هستی و لبخند فوق‌العاده‌ای داری، که عالی است." },
+          { en: "Things, small things, that I think you might be able to do differently: so, you were playing with your feet.", fa: "چیزهایی، چیزهای کوچکی که فکر می‌کنم می‌توانی متفاوت انجام دهی: خب، تو داشتی با پاهایت بازی می‌کردی." },
+          { en: "You were playing with your feet like a five-year-old. So, if I say that you were doing that on your heels …\"", fa: "تو مثل یک بچه پنج‌ساله با پاهایت بازی می‌کردی. پس اگر بگویم که داشتی این کار را با پاشنه‌هایت انجام می‌دادی …»" },
+          { en: "\"Right. Oh, yeah.\" \"Do you know what I mean?\" \"Yeah, yeah, yeah.\" \"And then you crossed your legs.\" \"Right.\"", fa: "«درست است. اوه، بله.» «می‌دانی منظورم چیست؟» «بله، بله، بله.» «و بعد پاهایت را روی هم انداختی.» «درست است.»" },
+          { en: "\"Probably the most significant thing that I noticed that you could do differently is to slow down.\"", fa: "«احتمالاً مهم‌ترین چیزی که متوجه شدم می‌توانی متفاوت انجام دهی این است که آرام‌تر صحبت کنی.»" },
+          { en: "\"…see yourself and feel yourself confident and sure …\"", fa: "«… خودت را ببین و خودت را بااعتماد و مطمئن حس کن …»" },
+          { en: "If you can get your body language right, it will help your breathing and controlling your breath is central to good public speaking.", fa: "اگر بتوانی زبان بدنت را درست کنی، به تنفست کمک می‌کند و کنترل نفس برای سخنرانی عمومی خوب حیاتی است." },
+          { en: "You learn to relax and find the power behind the voice through warm-up and breathing exercises.", fa: "شما یاد می‌گیرید آرام شوید و قدرت پشت صدا را از طریق تمرین‌های گرم‌کردن و تنفس پیدا کنید." },
+          { en: "\"I trust, Lou, that you are aware of that amazing range you have. Yes?\" \"Yeah.\"", fa: "«من مطمئنم، لو، که از آن دامنه شگفت‌انگیزی که داری آگاهی. بله؟» «بله.»" },
+          { en: "\"So, you're breathing in, sighing in, pushing out. Pushing all the air right out. Waiting …\"", fa: "«پس، تو نفس می‌کشی، آه می‌کشی، بیرون می‌دهی. همه هوا را کاملاً بیرون می‌دهی. منتظر ماندن …»" },
+          { en: "Once you have mastered the thought and the breath you can finally speak. But this isn't as easy as it sounds.", fa: "وقتی بر فکر و نفس مسلط شدی، سرانجام می‌توانی صحبت کنی. اما این به آن سادگی که به نظر می‌رسد نیست." },
+          { en: "\"Good afternoon.\" \"Brilliant, you've done that really, really well. You've got the hang of that.", fa: "«عصر بخیر.» «عالی، خیلی خیلی خوب انجامش دادی. به آن مسلط شدی." },
+          { en: "So now we're going to get a bit of oomph into our voice by doing it like an opera singer.\" \"Good afternoon.\" \"Good afternoon.\"", fa: "پس حالا می‌خواهیم با انجام دادنش مثل یک خواننده اپرا، کمی قوت به صدایمان بدهیم.» «عصر بخیر.» «عصر بخیر.»" },
+          { en: "It isn't always easy to speak naturally, but eventually - after a lot of practice - the words start to flow. Then you can move on to a full paragraph.", fa: "صحبت کردن طبیعی همیشه آسان نیست، اما در نهایت — پس از تمرین زیاد — کلمات شروع به جاری شدن می‌کنند. سپس می‌توانی به یک پاراگراف کامل بروی." },
+          { en: "\"I'll share some very embarrassing stories and I'll explain the impact that our work has on very lonely people.\"", fa: "«من چند داستان بسیار خجالت‌آور را به اشتراک می‌گذارم و توضیح می‌دهم که کار ما چه تأثیری بر افراد بسیار تنها دارد.»" },
+          { en: "You have to make an impact from the beginning and Sandie gives you the A, B, C, D of the perfect opening. And it's just as important to end on a positive note.", fa: "شما باید از همان ابتدا تأثیر بگذارید و سندی الفبای یک شروع بی‌نقص را به شما می‌دهد. و پایان دادن با یک نکته مثبت هم به همان اندازه مهم است." },
+          { en: "… body language and anticipate finishing by 4 p.m.", fa: "… زبان بدن و پیش‌بینی پایان تا ساعت ۴ بعدازظهر." },
+          { en: "Speaking and communicating are two very different things, and communicating effectively takes skill, perseverance, and lots of hard work.", fa: "صحبت کردن و ارتباط برقرار کردن دو چیز کاملاً متفاوت هستند، و ارتباط مؤثر نیازمند مهارت، پشتکار و کار سخت زیاد است." },
+          { en: "Unfortunately, it isn't as easy as just reading the right words; you need to tell the story, too.", fa: "متأسفانه، به آن سادگی که فقط کلمات درست را بخوانی نیست؛ باید داستان را هم روایت کنی." },
+          { en: "But if you can do this you will draw in your audience, and as they relax, you'll relax, too.", fa: "اما اگر بتوانی این کار را انجام دهی، مخاطبت را جذب می‌کنی، و همان‌طور که آن‌ها آرام می‌شوند، تو هم آرام می‌شوی." },
+          { en: "\"Yeah, I thought your pace was excellent: it was really measured, it was clear. I would have understood exactly what you were about to do, who you were and why you were doing that.", fa: "«بله، فکر می‌کنم سرعت صحبتت عالی بود: واقعاً سنجیده بود، واضح بود. من دقیقاً می‌فهمیدم که چه کاری می‌خواهی انجام دهی، چه کسی هستی و چرا این کار را می‌کنی." },
+          { en: "So, as far as I'm concerned, that was really effective communication.\" \"Thank you.\" \"Pleasure.\"", fa: "پس تا آنجا که به من مربوط است، آن واقعاً ارتباط مؤثر بود.» «متشکرم.» «خواهش می‌کنم.»" },
+          { en: "I still feel nervous about speaking in front of people, but at RADA I enjoyed public speaking for the first time, and the more I enjoyed it, the better I became.", fa: "من هنوز درباره صحبت کردن در مقابل مردم احساس عصبی بودن می‌کنم، اما در رادا برای اولین بار از سخنرانی عمومی لذت بردم، و هرچه بیشتر از آن لذت می‌بردم، بهتر می‌شدم." },
+          { en: "And that's what the RADA technique is all about. It gives you the skills to grow in confidence so, like an actor, you can face your audience with assurance rather than fear.", fa: "و تکنیک رادا دقیقاً همین است. این تکنیک به شما مهارت‌هایی می‌دهد تا اعتمادبه‌نفس‌تان رشد کند، تا مانند یک بازیگر، بتوانید با اطمینان به‌جای ترس با مخاطبانتان روبه‌رو شوید." }
+        ]
+      };
 
       // ============================================================
       // ساخت داده نهایی (ادغام ترم قبلی + ترم جدید)
       // ============================================================
       const rawData = [
-        // ترم قبلی
         ...rawDataOld.map(w => ({ ...w, level: LEVEL_OLD })),
-        // ترم جدید
         ...REVIEW_65_WORDS.map(w => ({ ...w, section: SEC_REVIEW_65, level: LEVEL_NEW }))
       ];
 
@@ -1077,12 +1097,10 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
       // INIT
       // ============================================================
       function init() {
-        // شمارش کل
         totalCount.textContent = toPersianNum(rawData.length) + " کلمه";
         oldCount.textContent = toPersianNum(rawData.filter(w => w.level === LEVEL_OLD).length) + " کلمه";
         newCount.textContent = toPersianNum(rawData.filter(w => w.level === LEVEL_NEW).length) + " کلمه";
 
-        // رویداد کارت‌های سطح
         document.querySelectorAll(".level-card").forEach(card => {
           card.addEventListener("click", () => {
             currentLevel = card.dataset.level;
@@ -1090,14 +1108,12 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
           });
         });
 
-        // دکمه بازگشت به سطح
         document.getElementById("backBtnLevels").addEventListener("click", () => {
           sectionsView.style.display = "none";
           levelsView.style.display = "block";
           currentLevel = null;
         });
 
-        // دکمه بازگشت به بخش‌ها
         document.getElementById("backBtn").addEventListener("click", () => {
           wordsView.classList.remove("active");
           sectionsView.style.display = "block";
@@ -1106,20 +1122,17 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
           searchInput.value = "";
         });
 
-        // دکمه بازگشت از متن
         document.getElementById("backBtnText").addEventListener("click", () => {
           textView.classList.remove("active");
           sectionsView.style.display = "block";
           currentSection = null;
         });
 
-        // جستجو
         searchInput.addEventListener("input", (e) => {
           searchQuery = e.target.value.trim().toLowerCase();
           renderWords();
         });
 
-        // فیلترها
         document.querySelectorAll(".filter-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1199,7 +1212,6 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
 
         let words = rawData.filter(w => w.section === currentSection.id);
 
-        // جستجو
         if (searchQuery) {
           words = words.filter(w =>
             w.word.toLowerCase().includes(searchQuery) ||
@@ -1209,7 +1221,6 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
           );
         }
 
-        // فیلتر (نمایشی — فعلاً همه)
         if (currentFilter === "favorite" || currentFilter === "recent") {
           words = [];
         }
@@ -1287,7 +1298,6 @@ const SEC_TEXT_SCHOOL_PRINCIPAL = "متن The school principal";
         });
       }
 
-      // اجرا
       init();
     })();
   </script>
